@@ -8,15 +8,15 @@
 <link rel="icon" type="image/png" href="../icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F3EEE3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151617" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ambere">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@500&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../config.js"></script>
 <script src="../pricing.js"></script>
@@ -877,6 +877,105 @@
     .home-links{ margin-bottom:0; }
     .home-new{ margin-top:var(--s4); }
   }
+
+  /* =====================================================================
+     «Framed sheet» — a warm stone frame holds the menu; the work sits on a white sheet.
+     Depth from one tone step, no shadows at rest; one deep teal for the active tab and
+     the main figure. Restyle only: every class, id and behaviour above is unchanged.
+     ===================================================================== */
+  :root{
+    --bg:#F4F2EC; --card:#FFFFFF; --cream:#EFECE5; --champagne:#E4E0D8; --line:#E8E6E1; --line-2:#CDCCC8;
+    --ink:#131416; --ink-2:#36383B; --muted:#5D5F60; --gold:#131416; --gold-soft:#EFECE5;
+    --hue:#1B6C80; --seal:#1B6C80; --on-seal:#FFFFFF;
+    --gain:#1E7B4F; --gain-soft:#DCFAE5; --loss:#C4242A; --loss-soft:#FFEDEA;
+    --blue:#1B6C80; --blue-soft:#E3EFF2; --amber:#92400E; --amber-soft:#FFFBEB;
+    --s5:#1B6C80; --s10:#5D5F60; --s30:#B9BBBE;
+    --primary:#131416; --on-primary:#FFFFFF; --primary-soft:rgba(255,255,255,.14);
+    --hero-fg:#131416; --hero-muted:#5D5F60; --hero-gain:#1E7B4F; --hero-loss:#C4242A; --hero-line:#E8E6E1;
+    --input-bg:#FFFFFF; --seg-on:#FFFFFF; --sub:#F4F2EC; --bar-bg:#F4F2EC; --top-bg:#F4F2EC;
+    --warn-line:#F2D9B8; --loss-line:#F3C2BE; --stripe-a:rgba(19,20,22,.18); --stripe-b:#F4F2EC;
+    --r-xl:16px; --r-lg:8px; --r-md:6px; --r-sm:6px;
+    --display:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif; --latin:"IBM Plex Sans",system-ui,sans-serif;
+    --sans:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+    --sidebar:228px;
+  }
+  html[data-theme="dark"]{
+    --bg:#151617; --card:#1D1E20; --cream:#26282A; --champagne:#303235; --line:#2C2E31; --line-2:#45484C;
+    --ink:#ECEDEE; --ink-2:#C9CBCD; --muted:#9EA1A5; --gold:#ECEDEE; --gold-soft:#26282A;
+    --hue:#5FB3C7; --seal:#5FB3C7; --on-seal:#0F1A1D;
+    --gain:#4FBF89; --gain-soft:#14281E; --loss:#F07A76; --loss-soft:#2E1716;
+    --blue:#5FB3C7; --blue-soft:#16282C; --amber:#E3A35A; --amber-soft:#2B2113;
+    --s5:#5FB3C7; --s10:#9EA1A5; --s30:#4A4D51;
+    --primary:#ECEDEE; --on-primary:#151617; --primary-soft:rgba(21,22,23,.12);
+    --hero-fg:#ECEDEE; --hero-muted:#9EA1A5; --hero-gain:#4FBF89; --hero-loss:#F07A76; --hero-line:#2C2E31;
+    --input-bg:#1D1E20; --seg-on:#303235; --sub:#1D1E20; --bar-bg:#151617; --top-bg:#151617;
+    --warn-line:#4A3820; --loss-line:#4A2524; --stripe-a:rgba(236,237,238,.2); --stripe-b:#151617;
+  }
+  body{font-family:var(--sans);font-size:14.5px}
+  .num,b,strong,.stat b,.hero-stat b,.pc-sum b,td{font-variant-numeric:tabular-nums}
+
+  /* type: one family; titles by weight and size, not by a display face */
+  .page-title,.form-top h1,.sheet h2,.cal-head h2,.pc-step h2,.sec-h h2,.fs h2{font-family:var(--sans);font-weight:600;letter-spacing:0}
+  .page-title{font-size:22px;line-height:1.3}
+  .pc-step h2,.sec-h h2,.fs h2{font-size:16px}
+  html[lang="en"] .pc-step h2,html[lang="en"] .sec-h h2,html[lang="en"] .fs h2{font-family:var(--sans);font-size:16px}
+  .lbl-title,html[lang="en"] .lbl-title{font-family:var(--sans);font-weight:600}
+
+  /* cards: white sheet, 1px edge, soft corners, no double rule, no shadow */
+  .label-frame,.pc-sum,.hero-stat{border:1px solid var(--line)!important;outline:none!important;border-radius:var(--r-lg)!important;background:var(--card)}
+  .pc-step,.fs,.pc-details,.setting{border-color:var(--line)}
+  .stats,.kpis{border-radius:var(--r-lg)}
+
+  /* the price: no wax seal; the main figure set large in ink, its label above it */
+  .pc-sum-main > div:first-child{position:static!important;width:auto!important;height:auto!important;border-radius:0!important;background:none!important;color:var(--ink)!important;
+    box-shadow:none!important;display:block!important;text-align:start!important;padding:0 0 14px!important;margin:0 0 14px!important;border-bottom:1px solid var(--line)}
+  .pc-sum-main > div:first-child span{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
+  .pc-sum-main > div:first-child b,.pc-sum-main > div:first-child.long b{color:var(--hue)!important;font-family:var(--sans)!important;font-size:34px!important;font-weight:500!important;line-height:1.15;max-width:none!important}
+  .hero-stat b{font-family:var(--sans);font-weight:500}
+
+  /* controls */
+  .btn,.action,.primary-lg,.link-btn{border-radius:var(--r-md)}
+  .chip,.pill{border-radius:999px}
+  .inp,.search input{border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--input-bg)}
+  .inp:focus,.search input:focus{border-color:var(--hue);outline:2px solid color-mix(in srgb,var(--hue) 25%,transparent);outline-offset:0}
+  .seg{background:var(--cream);border-radius:var(--r-md)}
+  .seg button{border-radius:5px}
+  .seg button[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);box-shadow:none}
+  :focus-visible{outline-color:var(--hue)}
+  ::selection{background:color-mix(in srgb,var(--hue) 22%,transparent)}
+
+  /* tabs: grey chrome; the current one marked by a 2px teal underline */
+  .tab{color:var(--muted)}
+  .tab[aria-current="page"]{color:var(--ink);font-weight:600;background:none}
+  .tab[aria-current="page"]::before{background:var(--hue);height:2px;width:28px;border-radius:2px}
+  .tabbar{background:var(--bar-bg);border-top:1px solid var(--line)}
+
+  /* dialogs float, so they keep a soft shadow */
+  .sheet{border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--card)}
+
+  /* laptop: the frame becomes an L — sidebar menu — and the work sits on one inset white sheet */
+  @media (min-width:960px){
+    body{padding-top:0;background:var(--bg)}
+    .tabbar{inset:0 auto 0 auto;inset-inline-start:0;width:var(--sidebar);height:100vh;border:0;padding:20px 14px;background:var(--bg)}
+    .tabbar-in{max-width:none;height:auto;flex-direction:column;align-items:stretch;gap:2px}
+    .tb-brand{margin:0 0 22px;padding:0 10px;font-family:var(--latin);font-size:20px;font-weight:600}
+    .tb-brand img{width:28px;height:28px;border:0}
+    .tab{justify-content:flex-start;height:40px;padding:0 12px;font-size:14px;border-radius:var(--r-md)}
+    .tab:hover{background:var(--cream)}
+    .tab[aria-current="page"]{background:var(--card)}
+    .tab[aria-current="page"]::before{display:block;top:auto;bottom:6px;inset-inline-start:12px;width:20px}
+    #screenApp{margin:8px;margin-inline-start:var(--sidebar);background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);min-height:calc(100vh - 16px)}
+    .shell{padding:28px 28px 64px}
+    .pc-aside{top:24px}
+    .sumbar{inset-inline-start:var(--sidebar)}
+    .page-title{font-size:22px}
+  }
+  /* leftovers from the label look, softened to the sheet */
+  .date{background:var(--cream);border:0}
+  .date.today{background:var(--hue);color:var(--on-seal)}
+  .tab .dot{background:var(--loss);color:#fff;min-width:18px;height:18px;font-size:11px}
+  .pc-sum-main{border-bottom:0;padding-inline-end:0;min-height:0}
+  .home-label .stats{border-top:1px solid var(--line)!important}
 </style>
 </head>
 <body>
@@ -1024,7 +1123,7 @@
         <div><label for="k_oil">زيت العطر (للمل)</label><input class="inp" id="k_oil" inputmode="decimal" dir="ltr"></div>
         <div><label for="k_alc">كحول العطور (لليتر)</label><input class="inp" id="k_alc" inputmode="decimal" dir="ltr"></div>
         <div class="full"><label for="k_conc">نسبة الزيت بخلطة 5 و10 مل (%)</label><input class="inp" id="k_conc" inputmode="decimal" dir="ltr"><div class="hint">الباقي كحول. مثلاً 25 = ربع زيت وثلاث أرباع كحول.</div></div>
-        <div><label for="k_b5">قنينة 5 مل</label><input class="inp" id="k_b5" inputmode="decimal" dir="ltr"></div>
+        <div><label for="k_b8">قنينة 8 مل</label><input class="inp" id="k_b8" inputmode="decimal" dir="ltr"></div>
         <div><label for="k_b10">قنينة 10 مل العادية (للحبة)</label><input class="inp" id="k_b10" inputmode="decimal" dir="ltr"></div>
         <div><label for="k_b10n">قنينة 10 مل الجديدة (للحبة)</label><input class="inp" id="k_b10n" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 3 د.أ = 0.25 للحبة</div></div>
         <div class="full"><label for="k_b30">قنينة 30 مل (معبّاية جاهزة)</label><input class="inp" id="k_b30" inputmode="decimal" dir="ltr"></div>
@@ -1398,9 +1497,9 @@
   const STATUS = { confirmed:'مؤكد', done:'منفّذ', cancelled:'ملغي' };
   const MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
   const MSHORT = ['ك٢','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','ت١','ت٢','ك١'];
-  const SIZES = [{ key:'5', name:'5 مل', color:'var(--s5)' }, { key:'10', name:'10 مل', color:'var(--s10)' }, { key:'30', name:'30 مل', color:'var(--s30)' }];
-  const SIZE_NAME = { '5':'5 مل', '10':'10 مل', '30':'30 مل' };
-  const SUGGEST_COST = { '5': 0.24, '10': 0.34, '30': 0.83 };   // تكلفة الحبة المقترحة
+  const SIZES = [{ key:'8', name:'8 مل', color:'var(--s5)' }, { key:'10', name:'10 مل', color:'var(--s10)' }, { key:'30', name:'30 مل', color:'var(--s30)' }, { key:'5', name:'5 مل (قديم)', color:'var(--s5)', legacy:true }];   // 5 مل: بس للحجوزات والطلبات القديمة
+  const SIZE_NAME = { '8':'8 مل', '5':'5 مل', '10':'10 مل', '30':'30 مل' };
+  const SUGGEST_COST = { '8': 0.30, '5': 0.24, '10': 0.34, '30': 0.83 };   // تكلفة الحبة المقترحة
   const PARTNERS = [{ name: 'أحمد', share: 0.5 }, { name: 'راما', share: 0.5 }];   // تقسيم الربح 50/50
   const USHER_FEE = 20;                                          // أجرة الـ usher لكل حجز
   let editUsherFee = USHER_FEE;
@@ -1425,7 +1524,7 @@
     "تفاصيل الحساب":"Calculation details","تحويل لحجز ←":"Convert to booking →","الربح هون للحجز لحاله، قبل المصاريف التشغيلية العامة.":"Profit for this booking alone, before general running expenses.","إعادة التعيين":"Reset","تحويل لحجز":"Convert to booking","احسب ربح أي باقة":"Profit for any package","التكاليف":"Costs","تكاليف المواد":"Material costs",
     "زيت العطر (للمل)":"Perfume oil (per ml)","كحول العطور (لليتر)":"Perfume alcohol (per liter)","نسبة الزيت بخلطة 5 و10 مل (%)":"Oil share in the 5 & 10 ml mix (%)",
     "الباقي كحول. مثلاً 25 = ربع زيت وثلاث أرباع كحول.":"The rest is alcohol. e.g. 25 = one quarter oil, three quarters alcohol.",
-    "قنينة 5 مل":"5 ml bottle","قنينة 10 مل":"10 ml bottle","قنينة 30 مل (معبّاية جاهزة)":"30 ml bottle (comes pre-filled)",
+    "قنينة 8 مل":"8 ml bottle","5 مل (قديم)":"5 ml (old)","قنينة 10 مل":"10 ml bottle","قنينة 30 مل (معبّاية جاهزة)":"30 ml bottle (comes pre-filled)",
     "كروت 5 و10 مل (لكل 100)":"5 & 10 ml cards (per 100)","كروت 30 مل (لكل 100)":"30 ml cards (per 100)","توصيل الكروت (للحجز)":"Card delivery (per booking)",
     "أجرة الـ usher":"Usher fee","حفظ التكاليف":"Save costs","القيم الافتراضية":"Default values","الباقة":"Package",
     "حجم التوزيعات الأساسية (البوث + 100)":"Base favor size (booth + 100)","حجم التوزيعات الإضافية":"Additional favor size","عدد التوزيعات الإضافية":"Additional favors",
@@ -1800,7 +1899,7 @@
   /* ---------- FORM: sizes ---------- */
   function buildSizes(){
     $('sizes').innerHTML = SIZES.map(s => `
-      <div class="size" id="sz${s.key}">
+      <div class="size" id="sz${s.key}"${s.legacy ? ' hidden data-legacy' : ''}>
         <button type="button" class="size-head" data-k="${s.key}" aria-expanded="false">
           <span class="size-name"><span class="sdot" style="background:${s.color}"></span>${s.name}</span>
           <span class="size-sum" id="sum${s.key}">اكبس لإضافة</span>
@@ -1823,6 +1922,7 @@
   }
   function toggleSize(k, force){
     const box = $('sz' + k), open = box.classList.toggle('open', force);
+    if (box.hasAttribute('data-legacy')) box.hidden = !open;          // the old 5 ml row shows only when it holds bottles
     box.querySelector('.size-head').setAttribute('aria-expanded', open);
     return open;
   }
@@ -2132,15 +2232,15 @@
   }
 
   /* ================= PROFIT CALCULATOR (single source of truth: pcCompute) ================= */
-  const PRICING = Object.assign({ included: 100, base: { '5': 120, '10': 150, '30': 230 }, extra: { '5': 0.90, '10': 1.00, '30': 2.00 }, decant: { '5': 1.00, '10': 1.50, '30': 2.00 }, maxExtra: 10000 }, window.AMBERE_PRICING || {});
+  const PRICING = Object.assign({ included: 100, base: { '8': 130, '10': 150, '30': 230 }, extra: { '8': 1.30, '10': 1.00, '30': 2.00 }, decant: { '8': 1.30, '10': 1.50, '30': 2.00 }, maxExtra: 10000 }, window.AMBERE_PRICING || {});
   // التكاليف الافتراضية (بتنحفظ بالداتا بيس بإعداد cost_model لما تعدّلها)
-  const COST_DEFAULTS = { oil: 0.065, alc: 3, conc: 25, b5: 0.075, b10: 0.0833, b10n: 0.25, b30: 0.83, c510: 8, c30: 5, del: 2, ush: 20, minp: 45 };
+  const COST_DEFAULTS = { oil: 0.065, alc: 3, conc: 25, b8: 0.08333, b10: 0.0833, b10n: 0.25, b30: 0.83, c510: 8, c30: 5, del: 2, ush: 20, minp: 45 };
   let COSTS = Object.assign({}, COST_DEFAULTS);
 
-  const SIZES_PC = ['5', '10', '30'];
-  const PC = { pkg: { '5': PRICING.included, '10': 0, '30': 0 }, add: { '5': 0, '10': 0, '30': 0 }, usher: false, extras: [], depOn: false, booth: true, b10: 'std', mode: 'pkg', dec: { '5': 0, '10': 0, '30': 0 } };   // mode: 'pkg' باقة مع البوث، 'dec' توزيعات بس
+  const SIZES_PC = ['8', '10', '30'];
+  const PC = { pkg: { '8': PRICING.included, '10': 0, '30': 0 }, add: { '8': 0, '10': 0, '30': 0 }, usher: false, extras: [], depOn: false, booth: true, b10: 'std', mode: 'pkg', dec: { '8': 0, '10': 0, '30': 0 } };   // mode: 'pkg' باقة مع البوث، 'dec' توزيعات بس
   const DEFAULT_DEPOSIT = 20;   // العربون الافتراضي بالدينار
-  const COST_FIELDS = ['oil', 'alc', 'conc', 'b5', 'b10', 'b10n', 'b30', 'c510', 'c30', 'del', 'ush', 'minp'];
+  const COST_FIELDS = ['oil', 'alc', 'conc', 'b8', 'b10', 'b10n', 'b30', 'c510', 'c30', 'del', 'ush', 'minp'];
   let pendingCalcSig = null; const savedCalcSigs = new Set();
   const f3 = x => (Math.round(x * 1000) / 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
   const toF = x => Math.round(Number(x) * 1000);            // دينار ← فلس (رقم صحيح)
@@ -2149,22 +2249,22 @@
   function unitCost(size){
     const k = COSTS, c = Math.min(100, Math.max(0, n(k.conc))) / 100, ml = Number(size);
     if (size === '30') return { liquid: 0, bottle: n(k.b30), card: n(k.c30) / 100 };
-    return { liquid: ml * c * n(k.oil) + ml * (1 - c) * n(k.alc) / 1000, bottle: size === '5' ? n(k.b5) : b10Cost(), card: n(k.c510) / 100 };
+    return { liquid: ml * c * n(k.oil) + ml * (1 - c) * n(k.alc) / 1000, bottle: size === '8' ? n(k.b8) : b10Cost(), card: n(k.c510) / 100 };
   }
   function pcNum(id){ const v = $(id).value; return filled(v) ? n(v) : null; }
   // تكاليف أي توزيعة (كمية لكل حجم) — نفس الحساب للحاسبة وللمقارنة
   function pcCostLines(qty){
     const en = LANG === 'en', k = COSTS, c = Math.min(100, Math.max(0, n(k.conc))) / 100;
-    const pieces = qty['5'] + qty['10'] + qty['30'];
-    const vol = qty['5'] * 5 + qty['10'] * 10;                 // مل خلطة (5 و10 بس، 30 جاهزة)
+    const pieces = qty['8'] + qty['10'] + qty['30'];
+    const vol = qty['8'] * 8 + qty['10'] * 10;                 // مل خلطة (8 و10 بس، 30 جاهزة)
     const lines = [];                                          // [key, label, qty, unitLabel, unit(JOD), totalF]
     const add = (key, label, q, unitTxt, unit) => { if (q > 0) lines.push({ key, label, q, unitTxt, unit, f: Math.round(q * unit * 1000) }); };
     add('oil', en ? 'Perfume oil' : 'زيت العطر', vol * c, en ? 'ml' : 'مل', n(k.oil));
     add('alc', en ? 'Alcohol' : 'كحول', vol * (1 - c), en ? 'ml' : 'مل', n(k.alc) / 1000);
-    add('b5', en ? '5 ml bottles' : 'قناني 5 مل', qty['5'], en ? 'pc' : 'حبة', n(k.b5));
+    add('b8', en ? '8 ml bottles' : 'قناني 8 مل', qty['8'], en ? 'pc' : 'حبة', n(k.b8));
     add('b10', PC.b10 === 'new' ? (en ? '10 ml bottles (new)' : 'قناني 10 مل (الجديدة)') : (en ? '10 ml bottles' : 'قناني 10 مل'), qty['10'], en ? 'pc' : 'حبة', b10Cost());
     add('b30', en ? '30 ml bottles (pre-filled)' : 'قناني 30 مل (جاهزة)', qty['30'], en ? 'pc' : 'حبة', n(k.b30));
-    add('c510', en ? 'Cards 5/10 ml' : 'كروت 5 و10 مل', qty['5'] + qty['10'], en ? 'card' : 'كرت', n(k.c510) / 100);
+    add('c510', en ? 'Cards 8/10 ml' : 'كروت 8 و10 مل', qty['8'] + qty['10'], en ? 'card' : 'كرت', n(k.c510) / 100);
     add('c30', en ? 'Cards 30 ml' : 'كروت 30 مل', qty['30'], en ? 'card' : 'كرت', n(k.c30) / 100);
     if (pieces > 0) add('del', en ? 'Card delivery' : 'توصيل الكروت', 1, en ? 'order' : 'طلب', n(k.del));
     if (PC.usher) add('ush', en ? 'Usher' : 'usher', 1, en ? 'event' : 'مناسبة', n(k.ush));
@@ -2175,7 +2275,7 @@
     const en = LANG === 'en', inc = PRICING.included;
     const dec = PC.mode === 'dec';
     const qty = {}; SIZES_PC.forEach(s => qty[s] = dec ? PC.dec[s] : PC.pkg[s] + PC.add[s]);
-    const pieces = qty['5'] + qty['10'] + qty['30'];
+    const pieces = qty['8'] + qty['10'] + qty['30'];
     const lines = pcCostLines(qty);
     const costF = lines.reduce((t, l) => t + l.f, 0);
     const overheadF = lines.filter(l => l.key === 'del' || l.extra).reduce((t, l) => t + l.f, 0);
@@ -2203,7 +2303,7 @@
   function pcCompare(){
     const inc = PRICING.included, dec = PC.mode === 'dec', total = SIZES_PC.reduce((t, s) => t + (dec ? PC.dec[s] : PC.pkg[s] + PC.add[s]), 0);
     return SIZES_PC.map(s => {
-      const qty = { '5': 0, '10': 0, '30': 0 }; qty[s] = total;
+      const qty = { '8': 0, '10': 0, '30': 0 }; qty[s] = total;
       const priceF = dec ? total * toF(PRICING.decant[s]) : toF(PRICING.base[s]) + Math.max(0, total - inc) * toF(PRICING.extra[s]);
       const costF = pcCostLines(qty).reduce((t, l) => t + l.f, 0);
       return { s, total, priceF, costF, profitF: priceF - costF };
@@ -2261,7 +2361,7 @@
     });
   }
   function setAdd(s, v){ PC.add[s] = Math.max(0, Math.min(PRICING.maxExtra, Math.round(n(v)))); }
-  function setOnly(s, extra){ const z = { '5': 0, '10': 0, '30': 0 }; PC.pkg = { ...z, [s]: PRICING.included }; PC.add = { ...z, [s]: Math.max(0, extra) }; }
+  function setOnly(s, extra){ const z = { '8': 0, '10': 0, '30': 0 }; PC.pkg = { ...z, [s]: PRICING.included }; PC.add = { ...z, [s]: Math.max(0, extra) }; }
 
   /* ---------- saved calculations (settings → saved_calcs, shared by both partners) ---------- */
   let SAVED = [], savedId = null;
@@ -2285,7 +2385,10 @@
              f: Object.fromEntries(PC_FIELDS.map(id => [id, $(id).value])) };
   }
   function pcRestore(st){
-    const z = { '5': 0, '10': 0, '30': 0 };
+    const z = { '8': 0, '10': 0, '30': 0 };
+    // calculations saved before 8 ml replaced 5 ml carry their 5 ml quantities over to 8 ml
+    const mig = o => { if (!o || o['5'] === undefined) return o; const r = { ...o }; r['8'] = (Number(r['8']) || 0) + (Number(r['5']) || 0); delete r['5']; return r; };
+    st = { ...st, pkg: mig(st.pkg), add: mig(st.add), dec: mig(st.dec) };
     Object.assign(PC, { pkg: { ...z, ...st.pkg }, add: { ...z, ...st.add }, usher: !!st.usher, extras: Array.isArray(st.extras) ? st.extras.map(x => ({ ...x })) : [], booth: st.booth !== false, depOn: !!st.depOn, b10: st.b10 === 'new' ? 'new' : 'std', mode: st.mode === 'dec' ? 'dec' : 'pkg', dec: { ...z, ...st.dec } });
     PC_FIELDS.forEach(id => { $(id).value = st.f && st.f[id] !== undefined ? st.f[id] : (id === 'pbDep' ? DEFAULT_DEPOSIT : ''); });
     if (!$('pbType').value) $('pbType').selectedIndex = 0;
@@ -2407,7 +2510,7 @@
     pendingCalcSig = sig;
     setSeg('segBooth', PC.booth && PC.mode !== 'dec' ? 'yes' : 'no'); setSeg('segMode', 'total');
     const overheadEach = r.pieces ? r.overheadF / 1000 / r.pieces : 0;   // التوصيل والمصاريف الإضافية موزعة على الكروت عشان ربح الحجز = ربح الحاسبة
-    ['5', '10', '30'].forEach(sz => {
+    ['8', '10', '30'].forEach(sz => {
       if (!r.qty[sz]) return;
       const u = unitCost(sz);
       field(sz, 'qty').value = r.qty[sz];
@@ -2442,7 +2545,7 @@
   function newReceiptNo(){ const d = new Date(); return `AMB-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`; }
   function quoteData(){
     const r = pcCompute();
-    const favors = ['5', '10', '30'].filter(k => r.qty[k] > 0).map(k => ({ size: `${k} ml`, qty: r.qty[k] }));   // sizes + quantities only
+    const favors = ['8', '10', '30'].filter(k => r.qty[k] > 0).map(k => ({ size: `${k} ml`, qty: r.qty[k] }));   // sizes + quantities only
     return { r, favors, name: $('pbName').value.trim(), phone: $('pbPhone').value.trim(), type: EV_EN[$('pbType').value] || 'Event',
              date: $('pbDate').value, venue: $('pbVenue').value.trim(), booth: PC.booth && PC.mode !== 'dec' };
   }
@@ -2761,10 +2864,10 @@
     if (view === 'req') renderRequests(); if (view === 'home') renderHome();
   }
   function exportCSV(){
-    const head = ['رقم','التاريخ','العميل','الهاتف','القاعة','الحالة','بوث','usher','حبات 5مل','حبات 10مل','حبات 30مل','التكلفة','أجرة usher','المبلغ','الربح','المدفوع','المتبقي','ملاحظات'];
+    const head = ['رقم','التاريخ','العميل','الهاتف','القاعة','الحالة','بوث','usher','حبات 8مل','حبات 5مل (قديم)','حبات 10مل','حبات 30مل','التكلفة','أجرة usher','المبلغ','الربح','المدفوع','المتبقي','ملاحظات'];
     const rows = [...bookings].sort((a, b) => a.wedding_date.localeCompare(b.wedding_date)).map(b => {
       const c = calc(b), q = k => n((b.items || []).find(i => i.size === k)?.qty);
-      return [b.id, b.wedding_date, b.client, b.phone || '', b.venue || '', STATUS[b.status], b.booth ? 'نعم' : 'لا', b.usher ? 'نعم' : 'لا', q('5'), q('10'), q('30'), c.cost.toFixed(2), c.usher.toFixed(2), c.charged.toFixed(2), c.profit.toFixed(2), c.paid.toFixed(2), c.remaining.toFixed(2), b.notes || ''];
+      return [b.id, b.wedding_date, b.client, b.phone || '', b.venue || '', STATUS[b.status], b.booth ? 'نعم' : 'لا', b.usher ? 'نعم' : 'لا', q('8'), q('5'), q('10'), q('30'), c.cost.toFixed(2), c.usher.toFixed(2), c.charged.toFixed(2), c.profit.toFixed(2), c.paid.toFixed(2), c.remaining.toFixed(2), b.notes || ''];
     });
     const ex = [[], ['المصاريف'], ['النوع','البند','الفئة','المبلغ','التاريخ','ملاحظات'], ...expenses.map(e => [e.kind === 'startup' ? 'تأسيسي' : 'تشغيلي', e.title, e.category || '', n(e.amount).toFixed(2), e.spent_on || '', e.notes || ''])];
     const csv = [head, ...rows, ...ex].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
@@ -2877,7 +2980,7 @@
     $('pcExtras').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (!d) return; PC.extras.splice(+d.dataset.del, 1); renderExtras(); renderPcalc(); });
     $('pcReset').addEventListener('click', () => {
       if (!confirm(LANG === 'en' ? 'Reset the calculator? Everything you entered here will be cleared.' : 'ترجّع الحاسبة للبداية؟ كل اللي كتبته هون رح ينمسح.')) return;
-      setOnly('5', 0); Object.assign(PC, { usher: false, extras: [], depOn: false, booth: true, b10: 'std', mode: 'pkg', dec: { '5': 0, '10': 0, '30': 0 } }); savedId = null;
+      setOnly('8', 0); Object.assign(PC, { usher: false, extras: [], depOn: false, booth: true, b10: 'std', mode: 'pkg', dec: { '8': 0, '10': 0, '30': 0 } }); savedId = null;
       ['pcPrice', 'pbName', 'pbPhone', 'pbDate', 'pbVenue', 'pbNotes'].forEach(id => $(id).value = ''); $('pbDep').value = DEFAULT_DEPOSIT; $('pbType').selectedIndex = 0;
       renderExtras(); renderPcalc(); window.scrollTo({ top: 0 });
     });
