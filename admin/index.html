@@ -1376,6 +1376,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
       </button>
       <h1 id="formTitle">حجز جديد</h1>
+      <button class="btn" type="button" id="btnReceipt" hidden>وصل</button>
       <button class="btn primary" type="button" id="btnSaveTop">حفظ</button>
     </div>
 
@@ -1516,7 +1517,7 @@
     "تقسيم الربح بين الشركاء":"Partner profit split","نسبة أحمد %":"Ahmad’s share %","نسبة التقسيم":"Split ratio","الحصص بتنحسب من الربح بعد كل التكاليف، مش من سعر العميل.":"Shares are calculated from profit after all costs, not from the customer price.",
     "حفظ كتقسيم افتراضي":"Save as default split","بيانات الحجز وعرض السعر":"Booking details & quote","اسم العميل":"Client name","نوع المناسبة":"Event type","تاريخ المناسبة":"Event date","المكان":"Venue",
     "عرس":"Wedding","خطوبة":"Engagement","تخرج":"Graduation","حفلة":"Party","مناسبة ثانية":"Other event","العربون المدفوع (د.أ)":"Deposit paid (JOD)","ملاحظات داخلية":"Internal notes","ما بتطلع بعرض السعر":"Not shown on the quote",
-    "إنشاء عرض سعر":"Create quote","إنشاء إيصال حجز":"Create booking receipt","شامل بوث التعطير والتبخير؟":"Includes the perfume & incense station?","نعم، البوث مشمول":"Yes, the station is included","بيانات الحجز والإيصال":"Booking & receipt details","في عربون مدفوع؟":"Deposit paid?",
+    "إنشاء عرض سعر":"Create quote","إنشاء إيصال حجز":"Create booking receipt","وصل":"Receipt","شامل بوث التعطير والتبخير؟":"Includes the perfume & incense station?","نعم، البوث مشمول":"Yes, the station is included","بيانات الحجز والإيصال":"Booking & receipt details","في عربون مدفوع؟":"Deposit paid?",
     "ما في عربون":"No deposit","مبلغ العربون (د.أ)":"Deposit amount (JOD)","المبلغ المتبقي":"Remaining","ما بتطلع بالإيصال":"Not shown on the receipt","طباعة":"Print","جاري تجهيز PDF…":"Preparing PDF…","إغلاق":"Close","PDF / طباعة":"PDF / Print","الباقة الأساسية":"Base package","حجم التوزيعات الإضافية":"Additional favor size","المظهر":"Appearance","فاتح أو داكن":"Light or dark","تلقائي":"Auto","فاتح":"Light","داكن":"Dark",
     "التكاليف":"Costs","السعر على العميل":"Customer price","ربحك":"Your profit","اختار الباقة":"Choose the package","توزيعات إضافية":"Extra favors","اختياري":"optional",
     "كم حبة إضافية؟":"How many extra pieces?","اكتب أي رقم، أو زيد بسرعة:":"Type any number, or add quickly:","مسح":"Clear","تفاصيل الحجز":"Booking details",
@@ -2010,7 +2011,7 @@
     $('form').reset();
     setSeg('segStatus','confirmed'); setSeg('segBooth','yes'); setSeg('segUsher','no'); editUsherFee = USHER_FEE; setSeg('segMode', store.get('ambereMode','total'));
     SIZES.forEach(s => toggleSize(s.key, false));
-    $('btnDelete').hidden = true; $('formBanner').hidden = true;
+    $('btnDelete').hidden = true; $('btnReceipt').hidden = true; $('formBanner').hidden = true;
     $('fDate').removeAttribute('max'); $('fDate').removeAttribute('min');
     $('fDate').removeAttribute('aria-invalid'); $('fClient').removeAttribute('aria-invalid');
     setPaidFull(false); applyMode();
@@ -2052,7 +2053,7 @@
     const c = calc(b);
     $('fPaid').value = n(b.paid) || '';
     setPaidFull(c.charged > 0 && c.paid >= c.charged);
-    $('btnDelete').hidden = false;
+    $('btnDelete').hidden = false; $('btnReceipt').hidden = false;
     const added = b.created_at ? new Date(b.created_at) : null;
     banner(added ? `انضاف ${added.toLocaleDateString('en-GB')}${b.updated_at && b.updated_at !== b.created_at ? ` · آخر تعديل ${new Date(b.updated_at).toLocaleDateString('en-GB')}` : ''}` : '');
     go('form'); applyMode();
@@ -2543,7 +2544,9 @@
   const EV_EN = { 'عرس': 'Wedding', 'خطوبة': 'Engagement', 'تخرج': 'Graduation', 'حفلة': 'Party', 'مناسبة ثانية': 'Event' };
   let receiptNo = '';
   function newReceiptNo(){ const d = new Date(); return `AMB-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`; }
+  let quoteSrc = null;                       // a saved booking's receipt data; null = the calculator
   function quoteData(){
+    if (quoteSrc) return quoteSrc;
     const r = pcCompute();
     const favors = ['8', '10', '30'].filter(k => r.qty[k] > 0).map(k => ({ size: `${k} ml`, qty: r.qty[k] }));   // sizes + quantities only
     return { r, favors, name: $('pbName').value.trim(), phone: $('pbPhone').value.trim(), type: EV_EN[$('pbType').value] || 'Event',
@@ -2558,7 +2561,7 @@
     L.push(`Event: ${q.type}${q.date ? ' · ' + showDate(q.date) : ''}${q.venue ? ' · ' + q.venue : ''}`, '');
     L.push('Perfume favors:'); q.favors.forEach(f => L.push(`• ${f.size} × ${f.qty} pieces`));
     L.push(`Perfume & incense station: ${q.booth ? 'Included' : 'Not included'}`, '');
-    L.push(`Total amount: ${jod(r.finalF)}`, `Deposit: ${r.depF ? 'Paid · ' + jod(r.depF) : 'Not paid'}`, `Remaining balance: ${jod(r.remainF)}`);
+    L.push(`Total amount: ${jod(r.finalF)}`, `${q.depLabel || 'Deposit'}: ${r.depF ? 'Paid · ' + jod(r.depF) : 'Not paid'}`, `Remaining balance: ${jod(r.remainF)}`);
     return L.join('\n');
   }
   function openQuote(){
@@ -2584,16 +2587,26 @@
         <tr><td>Perfume &amp; incense station</td><td class="n"><b>${q.booth ? 'Included ✓' : 'Not included'}</b></td></tr></tbody></table>
       <table><tbody>
         <tr class="qtot"><td>Total amount</td><td class="n">${jod(r.finalF)}</td></tr>
-        ${row('Deposit', r.depF ? `Paid · ${jod(r.depF)}` : 'Not paid')}
+        ${row(q.depLabel || 'Deposit', r.depF ? `Paid · ${jod(r.depF)}` : 'Not paid')}
         ${row('Remaining balance', jod(r.remainF), true)}
       </tbody></table>
       <div class="qfoot">Thank you for choosing Amberé.${contact ? `<br>${contact}` : ''}</div>`;
-    const phone = $('pbPhone').value.trim(), wn = phone ? waNumber(phone) : '';
+    const phone = (q.phone || '').trim(), wn = phone ? waNumber(phone) : '';
     $('qWa').href = `https://wa.me/${wn}?text=${encodeURIComponent(quoteText())}`;
     if (typeof $('quoteDlg').showModal === 'function') $('quoteDlg').showModal(); else $('quoteDlg').setAttribute('open', '');
     $('qPrint').hidden = isIOSApp() || /iPhone|iPad|iPod/.test(navigator.userAgent);
     buildQuotePdf();
   }
+  /* ---------- a receipt for the booking open in the form (what is on screen, saved or not) ---------- */
+  function openBookingReceipt(){
+    const c = collect(), finalF = toF(c.charged || 0), depF = toF(c.paid || 0);
+    quoteSrc = { r: { finalF, depF, remainF: Math.max(0, finalF - depF) },
+                 favors: (c.items || []).map(i => ({ size: `${i.size} ml`, qty: i.qty })),
+                 name: c.client || '', phone: c.phone || '', type: 'Wedding', date: c.wedding_date || '', venue: c.venue || '',
+                 booth: !!c.booth, depLabel: 'Paid so far' };
+    openQuote();
+  }
+
   /* ---------- quote → real PDF (works on iPhone home-screen app, where window.print() is blocked) ---------- */
   const PDF_LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
   let pdfLibsP = null, quotePdf = null, quotePdfName = '', quoteGen = 0;
@@ -2987,7 +3000,8 @@
     $('pbBoothSw').addEventListener('click', () => { PC.booth = !PC.booth; renderPcalc(); });
     $('pbDepSw').addEventListener('click', () => { PC.depOn = !PC.depOn; if (PC.depOn && !filled($('pbDep').value)) $('pbDep').value = DEFAULT_DEPOSIT; renderPcalc(); if (PC.depOn) $('pbDep').focus(); });
     $('pcToBooking').addEventListener('click', pcToBooking);
-    $('pcQuote').addEventListener('click', openQuote);
+    $('pcQuote').addEventListener('click', () => { quoteSrc = null; openQuote(); });
+    $('btnReceipt').addEventListener('click', openBookingReceipt);
     $('qClose').addEventListener('click', () => $('quoteDlg').close());
     $('qPrint').addEventListener('click', () => window.print());
     $('qPdf').addEventListener('click', shareQuotePdf);
