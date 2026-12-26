@@ -1101,7 +1101,7 @@
       <button class="btn" type="button" id="pcSetBtn" aria-expanded="false">التكاليف</button>
     </div>
 
-    <div class="seg pc-mode" id="pcMode" role="group" aria-label="نوع الحساب">
+    <div class="seg pc-mode" id="pcMode" hidden role="group" aria-label="نوع الحساب">
       <button type="button" data-v="pkg" aria-pressed="true">باقة مع البوث</button>
       <button type="button" data-v="dec" aria-pressed="false">توزيعات بس</button>
     </div>
@@ -1131,13 +1131,14 @@
         <div><label for="k_oil">زيت العطر (للمل)</label><input class="inp" id="k_oil" inputmode="decimal" dir="ltr"></div>
         <div><label for="k_alc">كحول العطور (لليتر)</label><input class="inp" id="k_alc" inputmode="decimal" dir="ltr"></div>
         <div class="full"><label for="k_conc">نسبة الزيت بخلطة 5 و10 مل (%)</label><input class="inp" id="k_conc" inputmode="decimal" dir="ltr"><div class="hint">الباقي كحول. مثلاً 25 = ربع زيت وثلاث أرباع كحول.</div></div>
-        <div><label for="k_b8">قنينة 8 مل</label><input class="inp" id="k_b8" inputmode="decimal" dir="ltr"></div>
-        <div><label for="k_b5">قنينة 5 مل</label><input class="inp" id="k_b5" inputmode="decimal" dir="ltr"></div>
-        <div><label for="k_b10">قنينة 10 مل العادية (للحبة)</label><input class="inp" id="k_b10" inputmode="decimal" dir="ltr"></div>
-        <div><label for="k_b10n">قنينة 10 مل الجديدة (للحبة)</label><input class="inp" id="k_b10n" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 3 د.أ = 0.25 للحبة</div></div>
+        <div><label for="k_b5">قنينة 5 مل (للحبة)</label><input class="inp" id="k_b5" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 1 د.أ = 0.0833 للحبة</div></div>
+        <div><label for="k_b8">قنينة 8 مل (للحبة)</label><input class="inp" id="k_b8" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 1 د.أ = 0.0833 للحبة</div></div>
+        <div><label for="k_b10">قنينة 10 مل سوداء (للحبة)</label><input class="inp" id="k_b10" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 1 د.أ = 0.0833 للحبة</div></div>
+        <div><label for="k_b10n">قنينة 10 مل ذهبية (للحبة)</label><input class="inp" id="k_b10n" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 2 د.أ = 0.1667 للحبة</div></div>
         <div class="full"><label for="k_b30">قنينة 30 مل (معبّاية جاهزة)</label><input class="inp" id="k_b30" inputmode="decimal" dir="ltr"></div>
-        <div><label for="k_c510">كروت 5 و10 مل (لكل 100)</label><input class="inp" id="k_c510" inputmode="decimal" dir="ltr"></div>
-        <div><label for="k_c30">كروت 30 مل (لكل 100)</label><input class="inp" id="k_c30" inputmode="decimal" dir="ltr"></div>
+        <div class="full"><label for="k_c510">كروت 5 و8 و10 مل (لكل 100)</label><input class="inp" id="k_c510" inputmode="decimal" dir="ltr"></div>
+        <div><label for="k_bagW">كيس 30 مل أبيض مع الستيكر</label><input class="inp" id="k_bagW" inputmode="decimal" dir="ltr"></div>
+        <div><label for="k_bagG">كيس 30 مل أخضر مع الستيكر</label><input class="inp" id="k_bagG" inputmode="decimal" dir="ltr"></div>
         <div><label for="k_del">توصيل الكروت (للحجز)</label><input class="inp" id="k_del" inputmode="decimal" dir="ltr"></div>
         <div><label for="k_ush">أجرة الـ usher</label><input class="inp" id="k_ush" inputmode="decimal" dir="ltr"></div>
         <div class="full"><label for="k_minp">أقل ربح مقبول للحجز (د.أ)</label><input class="inp" id="k_minp" inputmode="decimal" dir="ltr"><div class="hint">منه بنحسب «أقل سعر تقبله».</div></div>
@@ -1152,7 +1153,6 @@
 
 
     <section class="card pc-step pc-picks">
-      <h2>اختيار سريع</h2>
       <div class="pc-pickrow" id="pcPicks"></div>
       <details class="pc-saved" id="pcSavedBox">
         <summary>الحسابات المحفوظة <span class="pc-sumv" id="pcSavedCount"></span></summary>
@@ -1535,7 +1535,7 @@
     "زيت العطر (للمل)":"Perfume oil (per ml)","كحول العطور (لليتر)":"Perfume alcohol (per liter)","نسبة الزيت بخلطة 5 و10 مل (%)":"Oil share in the 5 & 10 ml mix (%)",
     "الباقي كحول. مثلاً 25 = ربع زيت وثلاث أرباع كحول.":"The rest is alcohol. e.g. 25 = one quarter oil, three quarters alcohol.",
     "قنينة 8 مل":"8 ml bottle","5 مل (قديم)":"5 ml (old)","قنينة 5 مل":"5 ml bottle","قنينة 10 مل":"10 ml bottle","قنينة 30 مل (معبّاية جاهزة)":"30 ml bottle (comes pre-filled)",
-    "كروت 5 و10 مل (لكل 100)":"5 & 10 ml cards (per 100)","كروت 30 مل (لكل 100)":"30 ml cards (per 100)","توصيل الكروت (للحجز)":"Card delivery (per booking)",
+    "كروت 5 و8 و10 مل (لكل 100)":"5, 8 & 10 ml cards (per 100)","كيس 30 مل أبيض مع الستيكر":"30 ml white bag with sticker","كيس 30 مل أخضر مع الستيكر":"30 ml green bag with sticker","قنينة 5 مل (للحبة)":"5 ml bottle (each)","قنينة 8 مل (للحبة)":"8 ml bottle (each)","قنينة 10 مل سوداء (للحبة)":"Black 10 ml bottle (each)","قنينة 10 مل ذهبية (للحبة)":"Gold 10 ml bottle (each)","الدزينة بـ 1 د.أ = 0.0833 للحبة":"1 JOD a dozen = 0.0833 each","الدزينة بـ 2 د.أ = 0.1667 للحبة":"2 JOD a dozen = 0.1667 each","توصيل الكروت (للحجز)":"Card delivery (per booking)",
     "أجرة الـ usher":"Usher fee","حفظ التكاليف":"Save costs","القيم الافتراضية":"Default values","الباقة":"Package",
     "حجم التوزيعات الأساسية (البوث + 100)":"Base favor size (booth + 100)","حجم التوزيعات الإضافية":"Additional favor size","عدد التوزيعات الإضافية":"Additional favors",
     "سعر متفق عليه (اختياري)":"Agreed price (optional)","إذا عملت خصم أو سعر خاص، اكتبه هون. إذا فاضي بنحسب حسب الأسعار.":"If you gave a discount or special price, enter it here. If empty, list prices are used.",
@@ -2246,23 +2246,24 @@
   }
 
   /* ================= PROFIT CALCULATOR (single source of truth: pcCompute) ================= */
-  const PRICING = Object.assign({ included: 100, base: { '8': 130, '10': 150, '30': 230, '5': 100 }, extra: { '8': 1.30, '10': 1.00, '30': 2.00, '5': 1.00 }, decant: { '8': 1.30, '10': 1.50, '30': 2.00, '5': 1.00 }, maxExtra: 10000 }, window.AMBERE_PRICING || {});
+  const PRICING = Object.assign({ included: 100, base: { '8': 130, '10': 150, '30': 230, '5': 100 }, extra: { '8': 1.30, '10': 1.00, '30': 2.00, '5': 1.00 }, decant: { '5': 1.00, '8': 1.30, '10': 1.50, '30': 2.50 }, maxExtra: 10000 }, window.AMBERE_PRICING || {});
   // التكاليف الافتراضية (بتنحفظ بالداتا بيس بإعداد cost_model لما تعدّلها)
-  const COST_DEFAULTS = { oil: 0.065, alc: 3, conc: 25, b8: 0.08333, b5: 0.075, b10: 0.0833, b10n: 0.25, b30: 0.83, c510: 8, c30: 5, del: 2, ush: 20, minp: 45 };
+  const COST_DEFAULTS = { oil: 0.065, alc: 3, conc: 25, b8: 0.08333, b5: 0.08333, b10: 0.08333, b10n: 0.16667, b30: 0.83, c510: 8, bagW: 0.29, bagG: 0.35, del: 2, ush: 20, minp: 45 };
   let COSTS = Object.assign({}, COST_DEFAULTS);
 
-  const SIZES_PC = ['8', '10', '30', '5'];
-  const PC = { pkg: { '8': PRICING.included, '10': 0, '30': 0, '5': 0 }, add: { '8': 0, '10': 0, '30': 0, '5': 0 }, usher: false, extras: [], depOn: false, booth: true, b10: 'std', mode: 'pkg', dec: { '8': 0, '10': 0, '30': 0, '5': 0 } };   // mode: 'pkg' باقة مع البوث، 'dec' توزيعات بس
+  const SIZES_PC = ['5', '8', '10', '30'];
+  const PC = { pkg: { '8': PRICING.included, '10': 0, '30': 0, '5': 0 }, add: { '8': 0, '10': 0, '30': 0, '5': 0 }, usher: false, extras: [], depOn: false, booth: true, b10: 'std', bag: 'white', mode: 'dec', dec: { '8': 0, '10': 0, '30': 0, '5': 0 } };   // mode: 'pkg' باقة مع البوث، 'dec' توزيعات بس
   const DEFAULT_DEPOSIT = 20;   // العربون الافتراضي بالدينار
-  const COST_FIELDS = ['oil', 'alc', 'conc', 'b8', 'b5', 'b10', 'b10n', 'b30', 'c510', 'c30', 'del', 'ush', 'minp'];
+  const COST_FIELDS = ['oil', 'alc', 'conc', 'b8', 'b5', 'b10', 'b10n', 'b30', 'c510', 'bagW', 'bagG', 'del', 'ush', 'minp'];
   let pendingCalcSig = null; const savedCalcSigs = new Set();
   const f3 = x => (Math.round(x * 1000) / 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
   const toF = x => Math.round(Number(x) * 1000);            // دينار ← فلس (رقم صحيح)
   const JF = f => { const c = Math.round(f / 10); return (c < 0 ? '−' : '') + (Math.abs(c) / 100).toFixed(2); };   // فلس ← "120.00" (تقريب ثابت)
-  const b10Cost = () => PC.b10 === 'new' ? n(COSTS.b10n) : n(COSTS.b10);   // القنينة العادية أو الجديدة
+  const b10Cost = () => PC.b10 === 'new' ? n(COSTS.b10n) : n(COSTS.b10);   // 10 مل: سوداء (std) أو ذهبية (new)
+  const bagCost = () => PC.bag === 'green' ? n(COSTS.bagG) : n(COSTS.bagW);  // كيس الـ 30 مل مع الستيكر
   function unitCost(size){
     const k = COSTS, c = Math.min(100, Math.max(0, n(k.conc))) / 100, ml = Number(size);
-    if (size === '30') return { liquid: 0, bottle: n(k.b30), card: n(k.c30) / 100 };
+    if (size === '30') return { liquid: 0, bottle: n(k.b30), card: bagCost() };
     return { liquid: ml * c * n(k.oil) + ml * (1 - c) * n(k.alc) / 1000, bottle: size === '8' ? n(k.b8) : size === '5' ? n(k.b5) : b10Cost(), card: n(k.c510) / 100 };
   }
   function pcNum(id){ const v = $(id).value; return filled(v) ? n(v) : null; }
@@ -2277,10 +2278,10 @@
     add('alc', en ? 'Alcohol' : 'كحول', vol * (1 - c), en ? 'ml' : 'مل', n(k.alc) / 1000);
     add('b8', en ? '8 ml bottles' : 'قناني 8 مل', qty['8'], en ? 'pc' : 'حبة', n(k.b8));
     add('b5', en ? '5 ml bottles' : 'قناني 5 مل', qty['5'], en ? 'pc' : 'حبة', n(k.b5));
-    add('b10', PC.b10 === 'new' ? (en ? '10 ml bottles (new)' : 'قناني 10 مل (الجديدة)') : (en ? '10 ml bottles' : 'قناني 10 مل'), qty['10'], en ? 'pc' : 'حبة', b10Cost());
+    add('b10', PC.b10 === 'new' ? (en ? '10 ml bottles (gold)' : 'قناني 10 مل (ذهبية)') : (en ? '10 ml bottles (black)' : 'قناني 10 مل (سوداء)'), qty['10'], en ? 'pc' : 'حبة', b10Cost());
     add('b30', en ? '30 ml bottles (pre-filled)' : 'قناني 30 مل (جاهزة)', qty['30'], en ? 'pc' : 'حبة', n(k.b30));
     add('c510', en ? 'Cards 5/8/10 ml' : 'كروت 5 و8 و10 مل', qty['8'] + qty['10'] + qty['5'], en ? 'card' : 'كرت', n(k.c510) / 100);
-    add('c30', en ? 'Cards 30 ml' : 'كروت 30 مل', qty['30'], en ? 'card' : 'كرت', n(k.c30) / 100);
+    add('bag', PC.bag === 'green' ? (en ? '30 ml bags (green)' : 'أكياس 30 مل (خضراء)') : (en ? '30 ml bags (white)' : 'أكياس 30 مل (بيضاء)'), qty['30'], en ? 'bag' : 'كيس', bagCost());
     if (pieces > 0) add('del', en ? 'Card delivery' : 'توصيل الكروت', 1, en ? 'order' : 'طلب', n(k.del));
     if (PC.usher) add('ush', en ? 'Usher' : 'usher', 1, en ? 'event' : 'مناسبة', n(k.ush));
     PC.extras.forEach((x, i) => { const q = Math.max(0, n(x.qty)), u = Math.max(0, n(x.unit)); if (q > 0 && u > 0) lines.push({ key: 'x' + i, label: x.name || (en ? 'Other' : 'مصروف'), q, unitTxt: '', unit: u, f: Math.round(q * u * 1000), extra: true }); });
@@ -2341,15 +2342,18 @@
       st.classList.toggle('zero', v === 0); st.querySelector('[data-d="-10"]').disabled = v <= 0;
     });
   }
-  // القنينة العادية أو الجديدة تحت سطر الـ 10 مل
+  // خيارات تحت سطر الحجم: لون قنينة الـ 10 مل، ولون كيس الـ 30 مل
   function renderBot(box){
-    const en = LANG === 'en';
-    let bot = box.querySelector('.pc-bot');
-    if (!bot) { bot = document.createElement('div'); bot.className = 'pc-bot'; bot.setAttribute('role', 'group'); box.querySelector('.pc-step2[data-s="10"]').parentElement.appendChild(bot); }
-    const dz = x => fmt(Math.round(n(x) * 12 * 100) / 100);
-    bot.setAttribute('aria-label', en ? '10 ml bottle' : 'قنينة 10 مل');
-    bot.innerHTML = [['std', en ? 'Regular bottle' : 'القنينة العادية', COSTS.b10], ['new', en ? 'New bottle' : 'القنينة الجديدة', COSTS.b10n]].map(([v, t, c]) =>
-      `<button type="button" data-b10="${v}" aria-pressed="${PC.b10 === v}">${t}<small>${dz(c)} ${en ? 'JOD/dozen' : 'د.أ للدزينة'}</small></button>`).join('');
+    const en = LANG === 'en', dz = x => fmt(Math.round(n(x) * 12 * 100) / 100);
+    const put = (size, cls, label, opts, cur, attr, sub) => {
+      const st = box.querySelector(`.pc-step2[data-s="${size}"]`); if (!st) return;
+      let bot = box.querySelector('.' + cls);
+      if (!bot) { bot = document.createElement('div'); bot.className = 'pc-bot ' + cls; bot.setAttribute('role', 'group'); st.parentElement.appendChild(bot); }
+      bot.setAttribute('aria-label', label);
+      bot.innerHTML = opts.map(([v, t, c]) => `<button type="button" ${attr}="${v}" aria-pressed="${cur === v}">${t}<small>${sub(c)}</small></button>`).join('');
+    };
+    put('10', 'bot10', en ? '10 ml bottle' : 'قنينة 10 مل', [['std', en ? 'Black' : 'سوداء', COSTS.b10], ['new', en ? 'Gold' : 'ذهبية', COSTS.b10n]], PC.b10, 'data-b10', c => `${dz(c)} ${en ? 'JOD/dozen' : 'د.أ للدزينة'}`);
+    put('30', 'bot30', en ? '30 ml bag' : 'كيس 30 مل', [['white', en ? 'White bag' : 'كيس أبيض', COSTS.bagW], ['green', en ? 'Green bag' : 'كيس أخضر', COSTS.bagG]], PC.bag, 'data-bag', c => `${n(c).toFixed(2)} ${en ? 'JOD with sticker' : 'د.أ مع الستيكر'}`);
   }
   // الباقة مجموعها دايماً = included: اللي بتزيده لحجم بينسحب من أكبر حجم ثاني، واللي بتنقصه بيروح له
   function setPkg(s, v){
@@ -2396,12 +2400,13 @@
     SAVED = items; renderPcalc(); return true;
   }
   function pcSnapshot(){
-    return { pkg: { ...PC.pkg }, add: { ...PC.add }, usher: PC.usher, extras: PC.extras.map(x => ({ ...x })), booth: PC.booth, depOn: PC.depOn, b10: PC.b10, mode: PC.mode, dec: { ...PC.dec },
+    return { pkg: { ...PC.pkg }, add: { ...PC.add }, usher: PC.usher, extras: PC.extras.map(x => ({ ...x })), booth: PC.booth, depOn: PC.depOn, b10: PC.b10, bag: PC.bag, mode: PC.mode, dec: { ...PC.dec },
              f: Object.fromEntries(PC_FIELDS.map(id => [id, $(id).value])) };
   }
   function pcRestore(st){
     const z = { '8': 0, '10': 0, '30': 0, '5': 0 };
-    Object.assign(PC, { pkg: { ...z, ...st.pkg }, add: { ...z, ...st.add }, usher: !!st.usher, extras: Array.isArray(st.extras) ? st.extras.map(x => ({ ...x })) : [], booth: st.booth !== false, depOn: !!st.depOn, b10: st.b10 === 'new' ? 'new' : 'std', mode: st.mode === 'dec' ? 'dec' : 'pkg', dec: { ...z, ...st.dec } });
+    Object.assign(PC, { pkg: { ...z, ...st.pkg }, add: { ...z, ...st.add }, usher: !!st.usher, extras: Array.isArray(st.extras) ? st.extras.map(x => ({ ...x })) : [], booth: st.booth !== false, depOn: !!st.depOn, b10: st.b10 === 'new' ? 'new' : 'std', bag: st.bag === 'green' ? 'green' : 'white', mode: 'dec', dec: { ...z, ...st.dec } });
+    if (st.mode !== 'dec') SIZES_PC.forEach(k => PC.dec[k] = (Number(PC.pkg[k]) || 0) + (Number(PC.add[k]) || 0));   // old package calc → one number per size
     PC_FIELDS.forEach(id => { $(id).value = st.f && st.f[id] !== undefined ? st.f[id] : (id === 'pbDep' ? DEFAULT_DEPOSIT : ''); });
     if (!$('pbType').value) $('pbType').selectedIndex = 0;
     renderExtras(); renderPcalc();
@@ -2443,7 +2448,7 @@
     $('pcMode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === PC.mode));
     const r = pcCompute(), en = LANG === 'en', ml = k => en ? `${k} ml` : `${k} مل`, inc = PRICING.included;
     $('pcPkgNote').textContent = en ? `Package = station + ${inc} favors. Split them across sizes if you like; they always add up to ${inc}.` : `الباقة = البوث + ${inc} توزيعة. بتقدر تقسمها على الأحجام، ومجموعها دايماً ${inc}.`;
-    $('pcDecNote').textContent = en ? 'Any number of favors, without the station. Each comes with its card.' : 'أي عدد من التوزيعات، بدون بوث. كل حبة مع كرتها.';
+    $('pcDecNote').textContent = en ? 'Any number of favors. 5, 8 and 10 ml come with a card; 30 ml comes with a bag.' : 'أي عدد من التوزيعات. الـ 5 و8 و10 مل مع كرت، والـ 30 مل مع كيس.';
     const verdict = !r.pieces ? null : r.profitF < 0 ? ['loss', en ? `At this price you lose ${JF(-r.profitF)} JOD.` : `بهالسعر خسران ${JF(-r.profitF)} د.أ.`]
       : r.finalF < r.floorF ? ['low', en ? `Profit ${JF(r.profitF)} is ${JF(r.floorF - r.finalF)} below your minimum (${JF(r.minF)}).` : `الربح ${JF(r.profitF)}، أقل من حدك الأدنى (${JF(r.minF)}) بـ ${JF(r.floorF - r.finalF)} د.أ.`]
       : ['ok', en ? `${JF(r.finalF - r.floorF)} JOD above your minimum profit.` : `فوق حدك الأدنى للربح بـ ${JF(r.finalF - r.floorF)} د.أ.`];
@@ -2512,7 +2517,7 @@
     COSTS = Object.assign({}, COST_DEFAULTS, v); renderPcalc(); toast(LANG === 'en' ? 'Costs saved ✓' : 'انحفظت التكاليف ✓');
   }
 
-  function calcSig(){ return JSON.stringify([PC.mode, PC.dec, PC.pkg, PC.add, PC.b10, PC.usher, PC.extras, PC.depOn, PC.booth, $('pcPrice').value, $('pbName').value, $('pbDate').value, $('pbDep').value]); }
+  function calcSig(){ return JSON.stringify([PC.mode, PC.dec, PC.pkg, PC.add, PC.b10, PC.bag, PC.usher, PC.extras, PC.depOn, PC.booth, $('pcPrice').value, $('pbName').value, $('pbDate').value, $('pbDep').value]); }
   function pcToBooking(){
     const r = pcCompute(), en = LANG === 'en', sig = calcSig();
     if (r.finalF <= 0) { toast(en ? 'The final price must be more than zero.' : 'السعر النهائي لازم يكون أكبر من صفر.', true); return; }
@@ -2976,7 +2981,7 @@
     $('expList').addEventListener('click', e => { const b = e.target.closest('[data-expedit]'); if (b) openExp(Number(b.dataset.expedit)); });
     $('pcUsherSw').addEventListener('click', () => { PC.usher = !PC.usher; renderPcalc(); });
     $('pcMode').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; PC.mode = b.dataset.v; if (PC.mode === 'dec') PC.usher = false; savedId = null; renderPcalc(); });
-    ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('click', e => { const t = e.target.closest('[data-b10]'); if (t) { PC.b10 = t.dataset.b10; renderPcalc(); } }));
+    ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('click', e => { const t = e.target.closest('[data-b10]'), g = e.target.closest('[data-bag]'); if (t) { PC.b10 = t.dataset.b10; renderPcalc(); } if (g) { PC.bag = g.dataset.bag; renderPcalc(); } }));
     ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const st = b.closest('.pc-step2'), k = st.dataset.k, sz = st.dataset.s; SETTERS[k](sz, PC[k][sz] + Number(b.dataset.d)); renderPcalc(); }));
     ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('input', e => { const st = e.target.closest('.pc-step2'); if (!st) return; const d = clean(e.target.value).replace(/[^\d]/g, ''); SETTERS[st.dataset.k](st.dataset.s, d ? parseInt(d, 10) : 0); renderPcalc(); }));
     ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('focusin', e => { if (e.target.matches('input') && e.target.value === '0') e.target.value = ''; }));
@@ -2992,7 +2997,7 @@
       if (st) { const id = st.dataset.svstar; await writeSaved(items => { const it = items.find(x => x.id === id); if (it) it.star = !it.star; }); return; }
       if (d) { const id = d.dataset.svdel, it = SAVED.find(x => x.id === id); if (!it || !confirm(en ? `Delete “${it.name}”?` : `تحذف «${it.name}»؟`)) return; if (await writeSaved(items => { const i = items.findIndex(x => x.id === id); if (i >= 0) items.splice(i, 1); }) && savedId === id) { savedId = null; renderPcalc(); } }
     });
-    $('pcCompare').addEventListener('click', e => { const b = e.target.closest('[data-cmp]'); if (!b) return; const total = SIZES_PC.reduce((t, x) => t + PC.pkg[x] + PC.add[x], 0); setOnly(b.dataset.cmp, total - PRICING.included); renderPcalc(); });
+    $('pcCompare').addEventListener('click', e => { const b = e.target.closest('[data-cmp]'); if (!b) return; const total = SIZES_PC.reduce((t, x) => t + PC.dec[x], 0); PC.dec = { '5': 0, '8': 0, '10': 0, '30': 0, [b.dataset.cmp]: total }; renderPcalc(); });
     $('pcSaveCalc').addEventListener('click', saveCalc);
     ['pcPrice', 'pbDep'].forEach(id => $(id).addEventListener('input', () => renderPcalc()));
     COST_FIELDS.forEach(k => $('k_' + k).addEventListener('input', () => { const t = {}; COST_FIELDS.forEach(x => t[x] = filled($('k_' + x).value) ? n($('k_' + x).value) : COSTS[x]); Object.assign(COSTS, t); renderPcalc(); }));
@@ -3004,7 +3009,7 @@
     $('pcExtras').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (!d) return; PC.extras.splice(+d.dataset.del, 1); renderExtras(); renderPcalc(); });
     $('pcReset').addEventListener('click', () => {
       if (!confirm(LANG === 'en' ? 'Reset the calculator? Everything you entered here will be cleared.' : 'ترجّع الحاسبة للبداية؟ كل اللي كتبته هون رح ينمسح.')) return;
-      setOnly('8', 0); Object.assign(PC, { usher: false, extras: [], depOn: false, booth: true, b10: 'std', mode: 'pkg', dec: { '8': 0, '10': 0, '30': 0, '5': 0 } }); savedId = null;
+      setOnly('8', 0); Object.assign(PC, { usher: false, extras: [], depOn: false, booth: true, b10: 'std', bag: 'white', mode: 'dec', dec: { '8': 0, '10': 0, '30': 0, '5': 0 } }); savedId = null;
       ['pcPrice', 'pbName', 'pbPhone', 'pbDate', 'pbVenue', 'pbNotes'].forEach(id => $(id).value = ''); $('pbDep').value = DEFAULT_DEPOSIT; $('pbType').selectedIndex = 0;
       renderExtras(); renderPcalc(); window.scrollTo({ top: 0 });
     });
