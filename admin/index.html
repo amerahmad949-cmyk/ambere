@@ -1132,7 +1132,9 @@
       <div class="grid">
         <div><label for="k_oil">زيت العطر (للمل)</label><input class="inp" id="k_oil" inputmode="decimal" dir="ltr"></div>
         <div><label for="k_alc">كحول العطور (لليتر)</label><input class="inp" id="k_alc" inputmode="decimal" dir="ltr"></div>
-        <div class="full"><label for="k_conc">نسبة الزيت بخلطة 5 و10 مل (%)</label><input class="inp" id="k_conc" inputmode="decimal" dir="ltr"><div class="hint">الباقي كحول. مثلاً 25 = ربع زيت وثلاث أرباع كحول.</div></div>
+        <div><label for="k_o5">زيت بقنينة 5 مل (مل)</label><input class="inp" id="k_o5" inputmode="decimal" dir="ltr"></div>
+        <div><label for="k_o8">زيت بقنينة 8 مل (مل)</label><input class="inp" id="k_o8" inputmode="decimal" dir="ltr"></div>
+        <div class="full"><label for="k_o10">زيت بقنينة 10 مل (مل)</label><input class="inp" id="k_o10" inputmode="decimal" dir="ltr"><div class="hint">الباقي كحول. مثلاً 10 مل فيها 2 زيت = 8 كحول.</div></div>
         <div><label for="k_b5">قنينة 5 مل (للحبة)</label><input class="inp" id="k_b5" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 1 د.أ = 0.0833 للحبة</div></div>
         <div><label for="k_b8">قنينة 8 مل (للحبة)</label><input class="inp" id="k_b8" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 1 د.أ = 0.0833 للحبة</div></div>
         <div><label for="k_b10">قنينة 10 مل سوداء (للحبة)</label><input class="inp" id="k_b10" inputmode="decimal" dir="ltr"><div class="hint">الدزينة بـ 1 د.أ = 0.0833 للحبة</div></div>
@@ -1537,7 +1539,7 @@
     "زيت العطر (للمل)":"Perfume oil (per ml)","كحول العطور (لليتر)":"Perfume alcohol (per liter)","نسبة الزيت بخلطة 5 و10 مل (%)":"Oil share in the 5 & 10 ml mix (%)",
     "الباقي كحول. مثلاً 25 = ربع زيت وثلاث أرباع كحول.":"The rest is alcohol. e.g. 25 = one quarter oil, three quarters alcohol.",
     "قنينة 8 مل":"8 ml bottle","5 مل (قديم)":"5 ml (old)","قنينة 5 مل":"5 ml bottle","قنينة 10 مل":"10 ml bottle","قنينة 30 مل (معبّاية جاهزة)":"30 ml bottle (comes pre-filled)",
-    "كروت 5 و8 و10 مل (لكل 100)":"5, 8 & 10 ml cards (per 100)","كيس 30 مل أبيض مع الستيكر":"30 ml white bag with sticker","كيس 30 مل أخضر مع الستيكر":"30 ml green bag with sticker","قنينة 5 مل (للحبة)":"5 ml bottle (each)","قنينة 8 مل (للحبة)":"8 ml bottle (each)","قنينة 10 مل سوداء (للحبة)":"Black 10 ml bottle (each)","قنينة 10 مل ذهبية (للحبة)":"Gold 10 ml bottle (each)","الدزينة بـ 1 د.أ = 0.0833 للحبة":"1 JOD a dozen = 0.0833 each","الدزينة بـ 2 د.أ = 0.1667 للحبة":"2 JOD a dozen = 0.1667 each","توصيل الكروت (للحجز)":"Card delivery (per booking)",
+    "زيت بقنينة 5 مل (مل)":"Oil in a 5 ml bottle (ml)","زيت بقنينة 8 مل (مل)":"Oil in an 8 ml bottle (ml)","زيت بقنينة 10 مل (مل)":"Oil in a 10 ml bottle (ml)","الباقي كحول. مثلاً 10 مل فيها 2 زيت = 8 كحول.":"The rest is alcohol. E.g. 10 ml with 2 oil = 8 alcohol.","كروت 5 و8 و10 مل (لكل 100)":"5, 8 & 10 ml cards (per 100)","كيس 30 مل أبيض مع الستيكر":"30 ml white bag with sticker","كيس 30 مل أخضر مع الستيكر":"30 ml green bag with sticker","قنينة 5 مل (للحبة)":"5 ml bottle (each)","قنينة 8 مل (للحبة)":"8 ml bottle (each)","قنينة 10 مل سوداء (للحبة)":"Black 10 ml bottle (each)","قنينة 10 مل ذهبية (للحبة)":"Gold 10 ml bottle (each)","الدزينة بـ 1 د.أ = 0.0833 للحبة":"1 JOD a dozen = 0.0833 each","الدزينة بـ 2 د.أ = 0.1667 للحبة":"2 JOD a dozen = 0.1667 each","توصيل الكروت (للحجز)":"Card delivery (per booking)",
     "أجرة الـ usher":"Usher fee","حفظ التكاليف":"Save costs","القيم الافتراضية":"Default values","الباقة":"Package",
     "حجم التوزيعات الأساسية (البوث + 100)":"Base favor size (booth + 100)","حجم التوزيعات الإضافية":"Additional favor size","عدد التوزيعات الإضافية":"Additional favors",
     "سعر متفق عليه (اختياري)":"Agreed price (optional)","إذا عملت خصم أو سعر خاص، اكتبه هون. إذا فاضي بنحسب حسب الأسعار.":"If you gave a discount or special price, enter it here. If empty, list prices are used.",
@@ -2250,34 +2252,37 @@
   /* ================= PROFIT CALCULATOR (single source of truth: pcCompute) ================= */
   const PRICING = Object.assign({ included: 100, base: { '8': 130, '10': 150, '30': 230, '5': 100 }, extra: { '8': 1.30, '10': 1.00, '30': 2.00, '5': 1.00 }, decant: { '5': 1.00, '8': 1.30, '10': 1.50, '30': 2.50 }, maxExtra: 10000 }, window.AMBERE_PRICING || {});
   // التكاليف الافتراضية (بتنحفظ بالداتا بيس بإعداد cost_model لما تعدّلها)
-  const COST_DEFAULTS = { oil: 0.065, alc: 3, conc: 25, b8: 0.08333, b5: 0.08333, b10: 0.08333, b10n: 0.16667, b30: 0.83, c510: 8, bagW: 0.29, bagG: 0.35, del: 2, ush: 20, minp: 45 };
+  const COST_DEFAULTS = { oil: 0.065, alc: 3, o5: 1, o8: 2, o10: 2, b8: 0.08333, b5: 0.08333, b10: 0.08333, b10n: 0.16667, b30: 0.83, c510: 8, bagW: 0.29, bagG: 0.35, del: 2, ush: 20, minp: 45 };
   let COSTS = Object.assign({}, COST_DEFAULTS);
 
   const SIZES_PC = ['5', '8', '10', '30'];
   const PC = { pkg: { '8': PRICING.included, '10': 0, '30': 0, '5': 0 }, add: { '8': 0, '10': 0, '30': 0, '5': 0 }, usher: false, extras: [], depOn: false, booth: true, b10: 'std', bag: 'white', mode: 'dec', dec: { '8': 0, '10': 0, '30': 0, '5': 0 } };   // mode: 'pkg' باقة مع البوث، 'dec' توزيعات بس
   const DEFAULT_DEPOSIT = 20;   // العربون الافتراضي بالدينار
-  const COST_FIELDS = ['oil', 'alc', 'conc', 'b8', 'b5', 'b10', 'b10n', 'b30', 'c510', 'bagW', 'bagG', 'del', 'ush', 'minp'];
+  const COST_FIELDS = ['oil', 'alc', 'o5', 'o8', 'o10', 'b8', 'b5', 'b10', 'b10n', 'b30', 'c510', 'bagW', 'bagG', 'del', 'ush', 'minp'];
   let pendingCalcSig = null; const savedCalcSigs = new Set();
   const f3 = x => (Math.round(x * 1000) / 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
   const toF = x => Math.round(Number(x) * 1000);            // دينار ← فلس (رقم صحيح)
   const JF = f => { const c = Math.round(f / 10); return (c < 0 ? '−' : '') + (Math.abs(c) / 100).toFixed(2); };   // فلس ← "120.00" (تقريب ثابت)
   const b10Cost = () => PC.b10 === 'new' ? n(COSTS.b10n) : n(COSTS.b10);   // 10 مل: سوداء (std) أو ذهبية (new)
   const bagCost = () => PC.bag === 'green' ? n(COSTS.bagG) : n(COSTS.bagW);  // كيس الـ 30 مل مع الستيكر
+  const oilMl = size => Math.min(Number(size), Math.max(0, n(COSTS['o' + size])));   // مل زيت بكل قنينة، والباقي كحول
   function unitCost(size){
-    const k = COSTS, c = Math.min(100, Math.max(0, n(k.conc))) / 100, ml = Number(size);
+    const k = COSTS, ml = Number(size);
     if (size === '30') return { liquid: 0, bottle: n(k.b30), card: bagCost() };
-    return { liquid: ml * c * n(k.oil) + ml * (1 - c) * n(k.alc) / 1000, bottle: size === '8' ? n(k.b8) : size === '5' ? n(k.b5) : b10Cost(), card: n(k.c510) / 100 };
+    const o = oilMl(size);
+    return { liquid: o * n(k.oil) + (ml - o) * n(k.alc) / 1000, bottle: size === '8' ? n(k.b8) : size === '5' ? n(k.b5) : b10Cost(), card: n(k.c510) / 100 };
   }
   function pcNum(id){ const v = $(id).value; return filled(v) ? n(v) : null; }
   // تكاليف أي توزيعة (كمية لكل حجم) — نفس الحساب للحاسبة وللمقارنة
   function pcCostLines(qty){
-    const en = LANG === 'en', k = COSTS, c = Math.min(100, Math.max(0, n(k.conc))) / 100;
+    const en = LANG === 'en', k = COSTS;
     const pieces = qty['8'] + qty['10'] + qty['30'] + qty['5'];
     const vol = qty['8'] * 8 + qty['10'] * 10 + qty['5'] * 5;  // مل خلطة (5 و8 و10، 30 جاهزة)
+    const oilV = ['5', '8', '10'].reduce((t, s) => t + qty[s] * oilMl(s), 0);
     const lines = [];                                          // [key, label, qty, unitLabel, unit(JOD), totalF]
     const add = (key, label, q, unitTxt, unit) => { if (q > 0) lines.push({ key, label, q, unitTxt, unit, f: Math.round(q * unit * 1000) }); };
-    add('oil', en ? 'Perfume oil' : 'زيت العطر', vol * c, en ? 'ml' : 'مل', n(k.oil));
-    add('alc', en ? 'Alcohol' : 'كحول', vol * (1 - c), en ? 'ml' : 'مل', n(k.alc) / 1000);
+    add('oil', en ? 'Perfume oil' : 'زيت العطر', oilV, en ? 'ml' : 'مل', n(k.oil));
+    add('alc', en ? 'Alcohol' : 'كحول', vol - oilV, en ? 'ml' : 'مل', n(k.alc) / 1000);
     add('b8', en ? '8 ml bottles' : 'قناني 8 مل', qty['8'], en ? 'pc' : 'حبة', n(k.b8));
     add('b5', en ? '5 ml bottles' : 'قناني 5 مل', qty['5'], en ? 'pc' : 'حبة', n(k.b5));
     add('b10', PC.b10 === 'new' ? (en ? '10 ml bottles (gold)' : 'قناني 10 مل (ذهبية)') : (en ? '10 ml bottles (black)' : 'قناني 10 مل (سوداء)'), qty['10'], en ? 'pc' : 'حبة', b10Cost());
