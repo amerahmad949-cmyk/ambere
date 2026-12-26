@@ -468,6 +468,8 @@
   .pc-step2 input{width:52px;height:40px;border:0;background:none;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);outline:none;padding:0}
   .pc-step2:focus-within{border-color:var(--ink)}
   .pc-step2.zero input{color:var(--muted);font-weight:400}
+  .pc-step2 .pc-clr{width:auto;padding:0 10px;font-size:13px;font-weight:600;color:var(--muted);border-inline:1px solid var(--line-2);border-radius:0}
+  .pc-step2.zero .pc-clr{visibility:hidden}
   @media (max-width:560px){
     .pc-srow{grid-template-columns:1fr 1fr;gap:8px}
     .pc-srow .pc-sz{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -2370,7 +2372,7 @@
     if (box.dataset.lang !== LANG) {
       box.dataset.lang = LANG;
       box.innerHTML = SIZES_PC.map(s => { const ml = en ? `${s} ml` : `${s} مل`, lbl = (en ? 'Quantity ' : 'العدد ') + ml;
-        return `<div class="pc-srow dec"><div class="pc-sz"><b>${ml}</b><small>${n(PRICING.decant[s]).toFixed(2)} ${en ? 'JOD each' : 'د.أ للحبة'}</small></div><div class="pc-step2" data-s="${s}" data-k="dec"><button type="button" data-d="-1" aria-label="${lbl} −1">−</button><input inputmode="numeric" autocomplete="off" aria-label="${lbl}"><button type="button" data-d="1" aria-label="${lbl} +1">+</button></div></div>`; }).join('');
+        return `<div class="pc-srow dec"><div class="pc-sz"><b>${ml}</b><small>${n(PRICING.decant[s]).toFixed(2)} ${en ? 'JOD each' : 'د.أ للحبة'}</small></div><div class="pc-step2" data-s="${s}" data-k="dec"><button type="button" data-d="-1" aria-label="${lbl} −1">−</button><input inputmode="numeric" autocomplete="off" aria-label="${lbl}"><button type="button" class="pc-clr" data-clr aria-label="${en ? 'Clear ' : 'امسح '}${lbl}">${en ? 'Clear' : 'مسح'}</button><button type="button" data-d="1" aria-label="${lbl} +1">+</button></div></div>`; }).join('');
     }
     renderBot(box);
     box.querySelectorAll('.pc-step2').forEach(st => {
@@ -2984,6 +2986,7 @@
     ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('click', e => { const t = e.target.closest('[data-b10]'), g = e.target.closest('[data-bag]'); if (t) { PC.b10 = t.dataset.b10; renderPcalc(); } if (g) { PC.bag = g.dataset.bag; renderPcalc(); } }));
     ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const st = b.closest('.pc-step2'), k = st.dataset.k, sz = st.dataset.s; SETTERS[k](sz, PC[k][sz] + Number(b.dataset.d)); renderPcalc(); }));
     ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('input', e => { const st = e.target.closest('.pc-step2'); if (!st) return; const d = clean(e.target.value).replace(/[^\d]/g, ''); SETTERS[st.dataset.k](st.dataset.s, d ? parseInt(d, 10) : 0); renderPcalc(); }));
+    ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('click', e => { const c = e.target.closest('[data-clr]'); if (!c) return; const st = c.closest('.pc-step2'); SETTERS[st.dataset.k](st.dataset.s, 0); savedId = null; renderPcalc(); const i = st.querySelector('input'); i.value = ''; i.focus(); }));
     ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('focusin', e => { if (e.target.matches('input') && e.target.value === '0') e.target.value = ''; }));
     ['pcSizes', 'pcDec'].forEach(id => $(id).addEventListener('focusout', e => { if (!e.target.matches('input')) return; const st = e.target.closest('.pc-step2'); e.target.value = String(PC[st.dataset.k][st.dataset.s]); }));
     $('pcPicks').addEventListener('click', e => {
