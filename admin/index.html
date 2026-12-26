@@ -976,6 +976,14 @@
   .tab .dot{background:var(--loss);color:#fff;min-width:18px;height:18px;font-size:11px}
   .pc-sum-main{border-bottom:0;padding-inline-end:0;min-height:0}
   .home-label .stats{border-top:1px solid var(--line)!important}
+  /* booking status: two big, clear buttons */
+  .fs:has(#segStatus){display:block}
+  .fs:has(#segStatus) > label{display:block;margin:0 0 8px}
+  #segStatus{display:flex;gap:10px;padding:0;border:0;background:none;margin:0 0 18px}
+  #segStatus button{flex:1;min-height:60px;font-size:18px;font-weight:700;border-radius:14px;border:2px solid var(--line,#d9d6ce);background:var(--card,#fff);color:var(--muted,#6b6b6b)}
+  #segStatus button[data-v="confirmed"][aria-pressed="true"]{background:var(--hue,#1B6C80);border-color:var(--hue,#1B6C80);color:#fff}
+  #segStatus button[data-v="done"][aria-pressed="true"]{background:#2E7D4F;border-color:#2E7D4F;color:#fff}
+  #segStatus button[data-v="cancelled"][aria-pressed="true"]{background:#B3261E;border-color:#B3261E;color:#fff}
 </style>
 </head>
 <body>
@@ -1405,10 +1413,10 @@
         <div class="seg status gap" id="segStatus">
           <button type="button" data-v="confirmed" aria-pressed="true">مؤكد</button>
           <button type="button" data-v="done" aria-pressed="false">منفّذ</button>
-          <button type="button" data-v="cancelled" aria-pressed="false">ملغي</button>
+          <button type="button" data-v="cancelled" aria-pressed="false" hidden>ملغي</button>
         </div>
-        <label>بوث تعطير وتبخير؟</label>
-        <div class="seg gap" id="segBooth">
+        <label hidden>بوث تعطير وتبخير؟</label>
+        <div class="seg gap" id="segBooth" hidden>
           <button type="button" data-v="yes" aria-pressed="true">نعم</button>
           <button type="button" data-v="no" aria-pressed="false">لا</button>
         </div>
@@ -1420,7 +1428,7 @@
         <p class="help" id="usherHelp" hidden></p>
       </section>
 
-      <section class="card fs">
+      <section class="card fs" hidden>
         <h2>طريقة التسعير</h2>
         <div class="seg" id="segMode">
           <button type="button" data-v="total" aria-pressed="true">مبلغ إجمالي</button>
@@ -1447,7 +1455,7 @@
             </button>
           </div>
           <div class="full" id="paidWrap"><label for="fPaid">المدفوع لهلأ (عربون)</label><input class="inp" id="fPaid" inputmode="decimal" dir="ltr" placeholder="0"></div>
-          <div class="full"><label for="fNotes">ملاحظات</label><textarea class="inp" id="fNotes"></textarea></div>
+          <div class="full" hidden><label for="fNotes">ملاحظات</label><textarea class="inp" id="fNotes"></textarea></div>
         </div>
       </section>
 
@@ -1910,10 +1918,10 @@
           <div class="grid">
             <div><label>العدد</label><input class="inp" inputmode="numeric" dir="ltr" data-k="${s.key}" data-f="qty" placeholder="0"></div>
             <div class="piece-only"><label>سعر بيع الحبة</label><input class="inp" inputmode="decimal" dir="ltr" data-k="${s.key}" data-f="price" placeholder="1.00"></div>
-            <div><label>تكلفة الحبة <small style="color:var(--muted);font-weight:400">(مقترح ${Math.round(SUGGEST_COST[s.key] * 100)} قرش)</small></label><input class="inp" inputmode="decimal" dir="ltr" data-k="${s.key}" data-f="cost" placeholder="${SUGGEST_COST[s.key]}"><div class="hint"></div></div>
-            <div><label>تكلفة الكرت</label><input class="inp" inputmode="decimal" dir="ltr" data-k="${s.key}" data-f="card" placeholder="0.08"><div class="hint"></div></div>
+            <div hidden><label>تكلفة الحبة <small style="color:var(--muted);font-weight:400">(مقترح ${Math.round(SUGGEST_COST[s.key] * 100)} قرش)</small></label><input class="inp" inputmode="decimal" dir="ltr" data-k="${s.key}" data-f="cost" placeholder="${SUGGEST_COST[s.key]}"><div class="hint"></div></div>
+            <div hidden><label>تكلفة الكرت</label><input class="inp" inputmode="decimal" dir="ltr" data-k="${s.key}" data-f="card" placeholder="0.08"><div class="hint"></div></div>
           </div>
-          <div class="calc"><span>التكلفة الكلية (شامل الكرت)</span><b id="tot${s.key}" class="num">0 د.أ</b></div>
+          <div class="calc" hidden><span>التكلفة الكلية (شامل الكرت)</span><b id="tot${s.key}" class="num">0 د.أ</b></div>
         </div>
       </div>`).join('');
     document.querySelectorAll('.size-head').forEach(btn => btn.addEventListener('click', () => {
@@ -1930,7 +1938,9 @@
   }
   const field = (k, f) => document.querySelector(`#sizes input[data-k="${k}"][data-f="${f}"]`);
   function fillDefaults(k){
-    const c = field(k, 'cost'); if (c.value === '' && SUGGEST_COST[k] !== undefined) c.value = SUGGEST_COST[k];
+    const u = unitCost(k), c = field(k, 'cost'), cd = field(k, 'card');      // from التكاليف settings
+    if (c.value === '') c.value = +(u.liquid + u.bottle).toFixed(6);
+    if (cd.value === '') cd.value = +u.card.toFixed(6);
     const d = defaults[k]; if (!d) return;
     ['price','card'].forEach(f => { const el = field(k, f); if (el.value === '' && d[f] !== undefined && d[f] !== null && d[f] !== '') el.value = d[f]; });
   }
@@ -1982,7 +1992,7 @@
       const q = n(field(s.key,'qty').value), t = q * (n(field(s.key,'cost').value) + n(field(s.key,'card').value));
       cost += t; value += q * n(field(s.key,'price').value);
       $('tot' + s.key).textContent = fmt(t) + ' د.أ';
-      $('sum' + s.key).textContent = q ? `${fmt(q)} حبة · تكلفة ${fmt(t)}` : 'اكبس لإضافة';
+      $('sum' + s.key).textContent = q ? `${fmt(q)} حبة` : 'اكبس لإضافة';
       ['cost','card'].forEach(f => unitHint(s.key, f));
     });
     const uf = getSeg('segUsher') === 'yes' ? editUsherFee : 0;
@@ -2010,7 +2020,8 @@
     if (typeof pendingCalcSig !== 'undefined') pendingCalcSig = null;
     editingId = null; fromRequestId = null;
     $('form').reset();
-    setSeg('segStatus','confirmed'); setSeg('segBooth','yes'); setSeg('segUsher','no'); editUsherFee = USHER_FEE; setSeg('segMode', store.get('ambereMode','total'));
+    $('segStatus').querySelector('[data-v="cancelled"]').hidden = true;
+    setSeg('segStatus','confirmed'); setSeg('segBooth','yes'); setSeg('segUsher','no'); editUsherFee = USHER_FEE; setSeg('segMode', 'total');
     SIZES.forEach(s => toggleSize(s.key, false));
     $('btnDelete').hidden = true; $('btnReceipt').hidden = true; $('formBanner').hidden = true;
     $('fDate').removeAttribute('max'); $('fDate').removeAttribute('min');
@@ -2040,7 +2051,8 @@
     $('formTitle').textContent = `تعديل: ${b.client}`;
     $('fDate').value = b.wedding_date; $('fClient').value = b.client || '';
     $('fPhone').value = b.phone || ''; $('fVenue').value = b.venue || '';
-    setSeg('segStatus', b.status); setSeg('segBooth', b.booth ? 'yes' : 'no'); setSeg('segMode', b.pricing_mode || 'total');
+    $('segStatus').querySelector('[data-v="cancelled"]').hidden = b.status !== 'cancelled';
+    setSeg('segStatus', b.status); setSeg('segBooth', b.booth ? 'yes' : 'no'); setSeg('segMode', 'total');
     setSeg('segUsher', b.usher ? 'yes' : 'no'); editUsherFee = b.usher && n(b.usher_fee) ? n(b.usher_fee) : USHER_FEE;
     $('fBoothPrice').value = b.booth_price ?? '';
     (b.items || []).forEach(i => {
