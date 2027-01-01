@@ -30,20 +30,21 @@ function studio(renderer) {
 function shadowTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 6, 128, 128, 128);
-  gr.addColorStop(0, 'rgba(40,28,10,.55)'); gr.addColorStop(.45, 'rgba(40,28,10,.2)'); gr.addColorStop(1, 'rgba(40,28,10,0)');
+  gr.addColorStop(0, 'rgba(70,30,30,.42)'); gr.addColorStop(.45, 'rgba(70,30,30,.15)'); gr.addColorStop(1, 'rgba(70,30,30,0)');
   x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(c);
 }
 
 /* ---------- printed card: sample names, drawn in the browser ---------- */
-async function cardTexture(key, aniso) {
+const AR = /[\u0600-\u06ff]/;
+async function cardTexture(key, aniso, who) {
   const w = key === '8' ? 870 : 740, h = 2000, c = document.createElement('canvas'); c.width = w; c.height = h;
-  const script = '"Dancing Script"', serif = '"Cormorant Garamond"', sans = '"Readex Pro"';
-  if (key === '8' && !document.getElementById('cardFont')) {
-    const l = document.createElement('link'); l.id = 'cardFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap';
+  const script = '"Dancing Script"', serif = '"Cormorant Garamond"', sans = '"Alexandria"', ruqaa = '"Aref Ruqaa"';
+  if (!document.getElementById('cardFont')) {
+    const l = document.createElement('link'); l.id = 'cardFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@500&family=Aref+Ruqaa:wght@700&display=swap';
     await new Promise(ok => { l.onload = l.onerror = ok; document.head.appendChild(l); setTimeout(ok, 2500); });
   }
-  await Promise.race([Promise.all([`600 90px ${script}`, `500 150px ${serif}`, `400 50px ${sans}`].map(f => document.fonts.load(f, 'Sami & Layla 2027').catch(() => 0))), new Promise(ok => setTimeout(ok, 2500))]);
+  await Promise.race([Promise.all([`600 90px ${script}`, `500 150px ${serif}`, `400 50px ${sans}`, `700 100px ${ruqaa}`].map(f => document.fonts.load(f, 'Sami & Layla 2027 سامي وليلى').catch(() => 0))), new Promise(ok => setTimeout(ok, 2500))]);
   const x = c.getContext('2d'); x.fillStyle = '#fffefb'; x.fillRect(0, 0, w, h);
   // soft shadow the bottle and bow throw on the card (light from the upper left), painted once into the print
   const S = h / 2, R = key === '8' ? 0.147 : 0.088, y0 = key === '8' ? 0.36 : 0.325, y1 = key === '8' ? 1.65 : 1.81, by = key === '8' ? 1.27 : 1.545;
@@ -57,9 +58,17 @@ async function cardTexture(key, aniso) {
   if ('filter' in x) { x.save(); x.filter = 'blur(9px)'; x.fillStyle = '#fffefb'; x.fillRect(w / 2 - R * S + 14, h - y1 * S + 14, 2 * R * S - 28, (y1 - y0) * S - 26); x.restore(); }    // light comes through the glass: no shadow right behind it
   x.fillStyle = '#1f1b1a'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   const top = key === '8' ? 250 : 165, gap = key === '8' ? 105 : 95;
-  x.font = `500 ${key === '8' ? 190 : 160}px ${serif}`; x.fillText('S', w / 2 - gap, top); x.fillText('L', w / 2 + gap, top); x.fillRect(w / 2 - 2.5, top - 135, 5, 165);
-  if (key === '8') { x.font = `600 106px ${script}`; x.fillText('Sami & Layla', w / 2, 1816); x.font = `500 82px ${serif}`; x.fillText('20.06.2027', w / 2, 1902); }
-  else { x.font = `400 56px ${sans}`; try { x.letterSpacing = '6px'; } catch (e) {} x.fillText('SAMI & LAYLA', w / 2, 1790); try { x.letterSpacing = '4px'; } catch (e) {} x.font = `500 92px ${serif}`; x.fillText('20.06.2027', w / 2, 1880); try { x.letterSpacing = '0px'; } catch (e) {} }
+  const a = who.a, b = who.b, ar = AR.test(a + b), side = ar ? -1 : 1;
+  const fit = (txt, size, font, max) => { x.font = font(size); while (x.measureText(txt).width > max && size > 30) x.font = font(size -= 4); };   // long names shrink to the card
+  const ini = t => [...t][0].toLocaleUpperCase();
+  x.direction = ar ? 'rtl' : 'ltr';
+  x.font = ar ? `700 ${key === '8' ? 150 : 128}px ${ruqaa}` : `500 ${key === '8' ? 190 : 160}px ${serif}`;
+  x.fillText(ini(a), w / 2 - gap * side, top - (ar ? 24 : 0)); x.fillText(ini(b), w / 2 + gap * side, top - (ar ? 24 : 0)); x.fillRect(w / 2 - 2.5, top - 135, 5, 165);
+  const names = ar ? `${a} و${b}` : key === '8' ? `${a} & ${b}` : `${a} & ${b}`.toLocaleUpperCase(), ny = key === '8' ? 1816 : 1790;
+  if (!ar && key === '10') try { x.letterSpacing = '6px'; } catch (e) {}
+  fit(names, ar ? 92 : key === '8' ? 106 : 56, n => ar ? `700 ${n}px ${ruqaa}` : key === '8' ? `600 ${n}px ${script}` : `400 ${n}px ${sans}`, w - 90);
+  x.fillText(names, w / 2, ny); try { x.letterSpacing = '0px'; } catch (e) {}
+  x.direction = 'ltr'; x.font = `500 ${key === '8' ? 82 : 92}px ${serif}`; x.fillText(who.date, w / 2, key === '8' ? 1902 : 1880);
   x.font = `400 32px ${sans}`; x.textAlign = 'right'; x.fillText('@Ambere.jo', w - 44, 1966);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t;
 }
@@ -79,7 +88,7 @@ function organza() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
 }
 
-export async function mount(stage, { reduced = false, start = '30' } = {}) {
+export async function mount(stage, { reduced = false, start = '30', bg = '#EAE3D5', near = 1, shift = () => 0, names = {} } = {}) {
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' }); }
@@ -92,7 +101,7 @@ export async function mount(stage, { reduced = false, start = '30' } = {}) {
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xEAE3D5);
+  scene.background = new THREE.Color(bg);
   scene.environment = studio(renderer); scene.environmentIntensity = 1.45;
   // no direct 'sun': on smooth flat glass it flashes whole faces white; the softboxes carry the highlights
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd9c9ae, 1.1));
@@ -173,6 +182,7 @@ export async function mount(stage, { reduced = false, start = '30' } = {}) {
     '8': { file: 'favour-8.glb', top: 2, scale: 0.86, rest: 0.38, sway: 0.62, parts: { ...vialParts, perfume: [mat.clear, 0], cap: [mat.goldCap, 0] }, shell: () => mat.round([0.36, 0.455]) },
     '10': { file: 'favour-10.glb', top: 2, scale: 0.86, rest: 0.38, sway: 0.62, parts: { ...vialParts, perfume: [mat.pink, 0], tube: [mat.tubePink, 0], cap: [mat.blackCap, 0], collar: [mat.blackCap, 0] }, shell: () => mat.round([0.325, 0.355]) }
   };
+  const SAMPLE = { a: 'Sami', b: 'Layla', date: '20.06.2027' }, who = { ...SAMPLE, ...names }, cards = {};   // sample names until the visitor types theirs
   const FLOOR = -0.82, loader = new GLTFLoader(), built = {};
   // hammered beads on the 30 ml collar (one small shape repeated, so the model file stays light)
   function beads() {
@@ -188,10 +198,10 @@ export async function mount(stage, { reduced = false, start = '30' } = {}) {
   function build(key) {
     return built[key] || (built[key] = (async () => {
       const M = MODELS[key], g = new THREE.Group();
-      const [gltf, tex] = await Promise.all([loader.loadAsync(new URL('./models/' + M.file, import.meta.url).href), key === '30' ? null : cardTexture(key, renderer.capabilities.getMaxAnisotropy())]);
+      const [gltf, tex] = await Promise.all([loader.loadAsync(new URL('./models/' + M.file, import.meta.url).href), key === '30' ? null : cardTexture(key, renderer.capabilities.getMaxAnisotropy(), who)]);
       gltf.scene.traverse(o => {
         if (!o.isMesh) return;
-        if (o.name === 'card') { g.add(new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }))); tex.flipY = false; tex.needsUpdate = true; return; }
+        if (o.name === 'card') { const cm = cards[key] = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); g.add(new THREE.Mesh(o.geometry, cm)); tex.flipY = false; tex.needsUpdate = true; return; }
         const part = M.parts[o.name]; if (!part) return;
         const m = new THREE.Mesh(o.geometry, part[0]); m.renderOrder = part[1]; g.add(m);
         if (o.name === 'glass') { const e = new THREE.Mesh(o.geometry, M.shell()); e.renderOrder = 6; g.add(e); }
@@ -199,6 +209,18 @@ export async function mount(stage, { reduced = false, start = '30' } = {}) {
       if (key === '30') g.add(beads());
       g.scale.setScalar(M.scale); g.position.y = FLOOR; g.visible = false; scene.add(g); return g;
     })().catch(e => { delete built[key]; throw e; }));
+  }
+  let nameRun = 0;
+  async function setNames(n) {
+    const c = t => String(t || '').trim().slice(0, 24);
+    who.a = c(n.a) || SAMPLE.a; who.b = c(n.b) || SAMPLE.b; who.date = c(n.date) || SAMPLE.date;
+    if (!c(n.a) !== !c(n.b)) { if (AR.test(who.a + who.b)) { if (!c(n.a)) who.a = 'سامي'; else who.b = 'ليلى'; } }          // keep one script while only one name is typed
+    const run = ++nameRun;
+    for (const k of Object.keys(cards)) {
+      const t = await cardTexture(k, renderer.capabilities.getMaxAnisotropy(), { ...who }); if (run !== nameRun) { t.dispose(); return; }
+      t.flipY = false; cards[k].map.dispose(); cards[k].map = t; cards[k].needsUpdate = true;
+    }
+    if (!running) draw();
   }
   let bottle = null, model = null, wanted = start;
   async function show(key) {
@@ -210,7 +232,7 @@ export async function mount(stage, { reduced = false, start = '30' } = {}) {
   }
 
   // soft contact shadow on the paper
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.7), new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.5), new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = FLOOR - 0.002; scene.add(shadow);
 
   const glowC = document.createElement('canvas'); glowC.width = glowC.height = 128;
@@ -229,8 +251,8 @@ export async function mount(stage, { reduced = false, start = '30' } = {}) {
   function resize() {
     const w = stage.clientWidth - 16, h = stage.clientHeight - 16; if (w < 50 || h < 50) return;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    const dist = w / h < 0.8 ? 5.2 : 4.9;
-    camera.position.set(0, 0.9, dist); camera.lookAt(target); camera.updateProjectionMatrix();
+    const dist = (w / h < 0.62 ? 5.2 * 0.62 / (w / h) : 4.9) / near;
+    camera.position.set(0, 0.9, dist); camera.lookAt(target); camera.setViewOffset(w, h, shift(), 0, w, h); camera.updateProjectionMatrix();   // shift leaves room for buttons beside the bottle
     if (!running) draw();
   }
 
@@ -266,5 +288,5 @@ export async function mount(stage, { reduced = false, start = '30' } = {}) {
   document.addEventListener('visibilitychange', update);
   await show(start); stage.classList.add('ready');
   // setAngle holds the bottle still at one angle (used when checking the model against photos)
-  return { scene, show, setAngle: a => { held = true; angle = a; vel = 0; running = false; draw(); } };
+  return { scene, show, resize, setNames, setAngle: a => { held = true; angle = a; vel = 0; running = false; draw(); } };
 }

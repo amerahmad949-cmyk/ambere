@@ -3,152 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ambere | بوث عطور وتوزيعات أعراس في الأردن</title>
-<meta name="description" content="مع Ambere، خلّوا فرحتكم مميّزة مع بوث التعطير والتبخير وتوزيعات العطور للأعراس والمناسبات، بتفاصيل على ذوقكم.">
+<title>Ambere | توزيعات عطور للأعراس في الأردن</title>
+<meta name="description" content="توزيعات عطور للأعراس بأساميكم وتاريخ فرحتكم: 8 و10 مل على كرت، و30 مل بقنينة زجاج. اكتبوا أساميكم وشوفوها على الكرت.">
 <link rel="canonical" href="https://ambere-jo.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ambere-jo.com/">
 <meta property="og:site_name" content="Ambere">
-<meta property="og:title" content="Ambere | بوث عطور وتوزيعات أعراس في الأردن">
-<meta property="og:description" content="بوث تعطير وتبخير للأعراس، وتوزيعات عطور بتفاصيل على ذوقكم.">
-<meta property="og:image" content="https://ambere-jo.com/images/og-ambere.jpg">
+<meta property="og:title" content="Ambere | توزيعات عطور للأعراس في الأردن">
+<meta property="og:description" content="توزيعات عطور للأعراس بأساميكم وتاريخ فرحتكم: 8 و10 مل على كرت، و30 مل بقنينة زجاج. اكتبوا أساميكم وشوفوها على الكرت.">
+<meta property="og:image" content="https://ambere-jo.com/images/og-favours.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="بوث Ambere المضاء بمدخل القاعة">
+<meta property="og:image:alt" content="كرت توزيعة عطر من Ambere عليه أسامي العرسان">
 <meta property="og:locale" content="ar_JO">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#F3EEE3">
+<meta name="theme-color" content="#F2C9CF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@500&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/work/new-station-960.webp" imagesrcset="images/work/new-station-480.webp 480w, images/work/new-station-960.webp 960w" imagesizes="100vw">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="bottle.js">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>document.documentElement.classList.add('js');
 (function(){try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ar')?q:localStorage.getItem('ambere-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
 <style>
-  /* ===== Ambere — "The place carries it": the lit station by the pool opens to the whole screen ===== */
+  /* ===== Ambere — "Your names on every favour": blush from the perfume, green from the ribbon, white from the card ===== */
   :root{
-    --bg:#F3EEE3; --paper:#FBF8F1; --surface:#EAE3D5; --ink:#111111; --muted:#4A463F; --accent:#D9541E; --night:#141311; --err:#A3301A;
-    --ruqaa:"Aref Ruqaa","Amiri",serif; --sans:"Readex Pro",Tahoma,Arial,sans-serif; --latin:"Cormorant Garamond",Georgia,serif;
-    --m:clamp(20px,4vw,48px); --gap:clamp(120px,14vw,200px); --ease:cubic-bezier(.16,1,.3,1);
+    --bg:#FAF8F8; --field:#F2C9CF; --surface:#F1E9EA; --ink:#17110F; --muted:#5C4F4D; --green:#1F3B2D; --paper:#FFFFFF; --err:#A3222A;
+    --sans:"Alexandria",Tahoma,Arial,sans-serif; --latin:"Cormorant Garamond",Georgia,serif;
+    --m:clamp(20px,3.4vw,52px); --gap:clamp(104px,13vw,200px); --rad:clamp(20px,2vw,30px); --ease:cubic-bezier(.16,1,.3,1);
+    --small:14.5px; --body:17px; --lead:clamp(18px,1.5vw,23px); --head:clamp(36px,5.4vw,84px);
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scrollbar-color:var(--ink) var(--bg)}
-  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);caret-color:var(--accent)}
-  ::selection{background:var(--accent);color:var(--ink)}
-  img{display:block;max-width:100%;height:auto}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--body)/1.65 var(--sans);caret-color:var(--green)}
+  ::selection{background:var(--green);color:#fff}
+  img,video{display:block;max-width:100%}
   a{color:inherit;text-underline-offset:.25em}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  button{font:inherit;color:inherit}
-  .r{font-family:var(--ruqaa);font-weight:700;letter-spacing:0}
-  [lang="en"] .r{font-family:var(--latin);font-weight:500;letter-spacing:-.01em}
-  .skip{position:absolute;top:-80px;inset-inline-start:12px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;text-decoration:none}
+  button,input,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+  h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;letter-spacing:0}
+  h2{font-size:var(--head);line-height:1.22}
+  [lang="en"] h1,[lang="en"] h2{letter-spacing:-.03em;line-height:1.02}
+  .lead{margin:16px 0 0;font-size:var(--lead);line-height:1.6;max-width:38ch;text-wrap:pretty}
+  .sec{padding:var(--gap) var(--m) 0}
+  .head{display:grid;gap:0 40px;margin-bottom:clamp(32px,4vw,64px)}
+  .head.pad{padding:0 var(--m)}
+  .skip{position:absolute;top:-80px;inset-inline-start:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;text-decoration:none}
   .skip:focus{top:12px}
   .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
-  .hp input{width:1px;height:1px;padding:0;border:0}
-  .h2{margin:0;font-size:clamp(40px,5.2vw,76px);line-height:1.15;text-wrap:balance}
-  [lang="en"] .h2{line-height:1}
-  .lead{margin:20px 0 0;font-size:clamp(18px,1.6vw,22px);line-height:1.55;max-width:46ch;text-wrap:pretty}
-  .sec{padding:var(--gap) var(--m) 0}
 
-  /* buttons: square, one fill */
-  .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border:0;background:var(--ink);color:var(--bg);font:600 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .15s}
-  .btn:hover{background:var(--accent);color:var(--ink)}
-  .btn:active{transform:translateY(1px) scale(.99)}
-  .btn.o{background:var(--accent);color:var(--ink)}
-  .btn.o:hover{background:var(--ink);color:var(--bg)}
+  /* buttons: fully round, one fill */
+  .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 30px;border:0;border-radius:99px;background:var(--green);color:#fff;font:600 16.5px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .25s,transform .25s var(--ease)}
+  .btn:hover{background:var(--ink)}
+  .btn:active{transform:scale(.97)}
   .btn:disabled{opacity:.6;cursor:progress}
+  .btn.s{min-height:46px;padding:10px 22px;font-size:15.5px;background:var(--surface);color:var(--ink)}
+  .btn.s:hover{background:var(--green);color:#fff}
+  .inp{width:100%;min-width:0;min-height:54px;border:2px solid transparent;border-radius:16px;background:var(--surface);padding:12px 16px;font-size:16.5px;transition:border-color .2s}
+  .inp:focus{outline:none;border-color:var(--green)}
+  .inp[aria-invalid="true"]{border-color:var(--err)}
+  .inp::placeholder{color:#756866;opacity:1}
+  textarea.inp{min-height:92px;resize:vertical}
+  input[type="date"]{-webkit-appearance:none;appearance:none;color-scheme:light}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-  /* nav: wordmark, links, one action */
-  .top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:18px var(--m)}
+  .top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:14px;padding:16px var(--m)}
   .brand{display:flex;align-items:center;gap:8px;text-decoration:none;direction:ltr;margin-inline-end:auto}
   .brand img{width:26px}
-  .brand span{font:500 28px/1 var(--latin)}
-  .links{display:none;gap:26px;list-style:none;margin:0;padding:0;font-size:15px}
-  .links a{text-decoration:none}
-  .links a:hover{text-decoration:underline}
-  .lang-btn{min-width:44px;min-height:44px;border:0;background:transparent;cursor:pointer;font:600 14px/1 var(--sans)}
-  .lang-btn:hover{color:var(--accent)}
-  .top .btn{min-height:44px;padding:10px 14px;font-size:14px}
-  .reply .btn{padding-inline:18px}
+  .brand span{font:500 30px/1 var(--latin)}
+  .links{display:none;gap:30px;list-style:none;margin:0;margin-inline-end:auto;padding:0;font-size:16px}
+  .links a{text-decoration:none}.links a:hover{text-decoration:underline}
+  .lang-btn{min-width:44px;min-height:44px;border:0;background:transparent;cursor:pointer;font-weight:600;font-size:15px}
+  .top .btn{min-height:44px;padding:10px 20px;font-size:15px}
 
-  /* ---------- hero: a window that opens to the edges ---------- */
-  .hero{position:relative;height:200svh}
-  .stage-h{position:sticky;top:0;height:100svh;overflow:hidden}
-  .win{position:absolute;inset:0;clip-path:inset(var(--wt,30svh) var(--ws,11vw) var(--wb,25svh) var(--ws,11vw));will-change:clip-path}
-  .win img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(calc(1.12 - var(--p,0) * .12))}
-  .win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(calc(1.12 - var(--p,0) * .12));opacity:0;transition:opacity 1s var(--ease)}
-  .win video.on{opacity:1}
-  .hero-head{position:absolute;inset:92px var(--m) auto;margin:0;font-size:10vw;line-height:1.1;opacity:calc(1 - var(--p,0) * 2.2)}
-  [lang="en"] .hero-head{font-size:9vw;line-height:1}
-  .hero-foot{position:absolute;inset:auto var(--m) 22px;opacity:calc(1 - var(--p,0) * 2.2)}
-  .hero-foot p{margin:0 0 14px;font-size:16px;max-width:42ch}
-  .reply{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
-  .reply label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
-  .reply input{width:100%;min-height:52px;background:var(--paper);border:0;padding:12px;font:500 16px var(--sans);color:var(--ink);border-radius:0;color-scheme:light}
-  .reply input:focus{outline:2px solid var(--accent);outline-offset:0}
-  .hero-cap{position:absolute;bottom:22px;inset-inline-start:var(--m);margin:0;color:var(--paper);font-size:15px;padding:6px 12px;background:rgba(17,17,17,.62);opacity:calc(var(--p,0) * 2 - 1)}
-
-  /* ---------- showcase: one frame, three distances ---------- */
-  .showc{position:relative;height:300vh}
-  .show-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;align-content:center;gap:22px;padding:0 var(--m);text-align:center}
-  .show-a,.show-b{margin:0;font-size:13vw;line-height:1.05}
-  [lang="en"] .show-a,[lang="en"] .show-b{font-size:11vw}
-  .frame{width:70vw;aspect-ratio:4/5;overflow:hidden;background:var(--surface)}
-  .frame img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);transform-origin:var(--o,50% 50%);transform:scale(var(--z,1))}
-  .show-cap{margin:0;font-size:16px;color:var(--muted);min-height:1.6em}
-  .marks{position:absolute;inset:0;pointer-events:none}
-  .marks i{display:block;height:100vh}
-
-  /* ---------- about: wide photo, colour tile, facts ---------- */
-  .about-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:56px}
-  .wide{position:relative;margin:0}
-  .wide img{width:100%;aspect-ratio:4/3;object-fit:cover}
-  .wide p{margin:16px 0 0;font-size:17px;max-width:46ch}
-  .tile{background:var(--ink);color:var(--bg);padding:28px 24px;display:grid;align-content:space-between;gap:28px;aspect-ratio:3/2}
-  .tile .t{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.2}
-  .facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin:0}
-  .facts dt{font-size:13.5px;color:#CFC8BA}
-  .facts dd{margin:2px 0 0;font-size:17px;font-weight:500}
-  .about-cta{margin-top:40px}
-
-  /* ---------- 3D favour ---------- */
-  .bottle-in{display:grid;gap:36px;align-items:center}
-  .stage{position:relative;margin:0;height:min(118vw,520px);background:var(--surface);overflow:hidden;cursor:grab;touch-action:pan-y}
+  /* ---------- hero ---------- */
+  .hero{background:var(--field);min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding-top:76px;overflow:hidden}
+  .hero-t{display:contents}
+  .hero h1{padding:8px var(--m) 0;font-size:clamp(38px,11.2vw,58px);line-height:1.25}
+  .hero .lead{padding:0 var(--m);margin-top:8px;font-size:17px}
+  .hero{grid-template-rows:auto auto minmax(330px,1fr) auto}
+  .hero-o{position:relative;order:1;min-height:0}
+  .hero .names{order:2}
+  .names{padding:14px var(--m) 20px;display:grid;gap:10px}
+  .names-l{margin:0;font-weight:600;font-size:16px}
+  .names .inp{background:#fff;text-align:center}
+  .stage{position:absolute;inset:0;margin:0;cursor:grab;touch-action:pan-y;overflow:hidden}
   .stage:active{cursor:grabbing}
-  .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity .8s var(--ease)}
-  .stage.ready canvas{opacity:1}
-  .stage-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
-  .stage.ready .stage-still{opacity:0}
-  .stage .hint{position:absolute;z-index:2;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--bg);padding:7px 14px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .4s}
+  .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+  .stage.ready canvas{opacity:1;transform:none}
+  .stage-still{position:absolute;inset:0;margin:auto;height:92%;width:auto;border-radius:var(--rad);opacity:0}
+  .stage.no3d .stage-still{opacity:1}
+  .stage .hint{position:absolute;z-index:2;top:50%;inset-inline-end:var(--m);display:none;align-items:center;gap:8px;font-size:var(--small);opacity:0;transition:opacity .4s}
   .stage.ready:not(.touched) .hint{opacity:1}
-  .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .sizes{position:absolute;z-index:3;inset-inline-start:var(--m);top:50%;transform:translateY(-50%);display:grid;gap:8px}
   .sizes[hidden]{display:none}
-  .sizes button{min-height:52px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
-  .sizes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  .sizes button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .sizes button{min-width:66px;min-height:46px;padding:8px 14px;border:0;border-radius:99px;background:rgba(255,255,255,.62);font-weight:600;font-size:15px;cursor:pointer;transition:background .25s,color .25s}
+  .sizes button:hover{background:#fff}
+  .sizes button[aria-pressed="true"]{background:var(--ink);color:#fff}
   .sizes button.busy{opacity:.55}
 
-  /* ---------- gallery: drag row of mixed modules ---------- */
-  .gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
-  .gal-head .lead{margin:0}
-  .row{display:flex;gap:8px;height:62svh;margin-top:48px;padding:0 var(--m);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
+  /* ---------- sizes: tiles grow with the bottle ---------- */
+  .grow{display:grid;gap:44px}
+  .tile .ph{overflow:hidden;border-radius:var(--rad);background:var(--surface)}
+  .tile .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+  .tile:hover .ph img{transform:scale(1.04)}
+  .t8 .ph{height:64vw}.t10 .ph{height:84vw}.t30 .ph{height:108vw}
+  .tile h3{margin-top:18px;font-size:30px;line-height:1.3}
+  .tile p{margin:4px 0 14px;max-width:32ch}
+
+  /* ---------- bag: the ribbon's green ---------- */
+  .bag{margin-top:var(--gap);background:var(--green);color:#fff;display:grid}
+  .bag-v{width:100%;height:112vw;object-fit:cover}
+  .bag-t{padding:44px var(--m) 28px}
+  .bag-p{padding:0 var(--m) 56px}
+  .bag-p img{width:64%;height:auto;border-radius:var(--rad);margin-inline-start:auto}
+
+  /* ---------- gallery row ---------- */
+  #work{padding-top:var(--gap)}
+  .row{display:flex;gap:12px;height:min(66svh,560px);padding:0 var(--m);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--m);scrollbar-width:none;cursor:grab}
   .row::-webkit-scrollbar{display:none}
   .row.drag{cursor:grabbing;scroll-snap-type:none}
-  .mod{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;height:100%}
-  .mod.tall{width:72vw}.mod.pair{width:64vw}.mod.wide{width:88vw}
-  .g{flex:1;min-height:0;display:block;padding:0;border:0;background:var(--surface);cursor:zoom-in;overflow:hidden;position:relative}
-  .g img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-  .g:hover img{transform:scale(1.04)}
-  .g video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-  .g .play{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;background:var(--bg);display:grid;place-items:center}
+  .g{flex:none;scroll-snap-align:start;height:100%;padding:0;border:0;border-radius:var(--rad);background:var(--surface);cursor:zoom-in;overflow:hidden;position:relative}
+  .g.tall{aspect-ratio:3/4.3;max-width:80vw}.g.wide{aspect-ratio:1.25;max-width:88vw}
+  .g img,.g video{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+  .g video{pointer-events:none}
+  .g:hover img{transform:scale(1.03)}
+  .g .play{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center}
   .g .play::after{content:'';border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
-  .g figcaption{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;color:var(--paper);font-size:14px;text-align:start;background:linear-gradient(transparent,rgba(17,17,17,.6))}
-  .row-hint{margin:14px var(--m) 0;font-size:14px;color:var(--muted)}
+  .g figcaption{position:absolute;bottom:14px;inset-inline-start:14px;padding:7px 14px;border-radius:99px;background:#fff;font-size:var(--small);font-weight:500;line-height:1.4}
 
   /* lightbox */
   .lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
@@ -157,291 +143,182 @@
   .lb img{max-width:min(92vw,760px);max-height:calc(100vh - 160px);width:auto;height:auto;object-fit:contain}
   .lb video{max-width:min(92vw,760px);max-height:calc(100vh - 160px);width:auto;height:auto}
   .lb [hidden]{display:none}
-  .lb p{color:var(--bg);margin:14px 0 0;text-align:center;font-size:15px}
+  .lb p{color:#fff;margin:14px 0 0;text-align:center;font-size:15px}
   .lb button{position:absolute;display:grid;place-items:center;border:0;background:var(--bg);color:var(--ink);width:48px;height:48px;cursor:pointer}
-  .lb button:hover{background:var(--accent)}
+  .lb button:hover{background:var(--field)}
   .lb svg{width:20px;height:20px}
   .lb .x{top:14px;inset-inline-start:14px}
   .lb .prev{top:50%;inset-inline-start:12px;transform:translateY(-50%)}
   .lb .next{top:50%;inset-inline-end:12px;transform:translateY(-50%)}
   [dir="ltr"] .lb .prev svg,[dir="ltr"] .lb .next svg{transform:scaleX(-1)}
 
-  /* ---------- how: one verb at a time ---------- */
-  .how-head{padding:var(--gap) var(--m) 48px}
-  .verb{position:relative;height:100svh;overflow:hidden;color:var(--paper)}
-  .verb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .verb .w{position:sticky;top:50%;transform:translateY(-50%);margin:0;text-align:center;font-size:24vw;line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-  [lang="en"] .verb .w{font-size:17vw}
-  .verb p{position:absolute;inset:auto 0 0;margin:0;padding:48px var(--m) 24px;font-size:17px;background:linear-gradient(transparent,rgba(17,17,17,.7))}
 
-  /* ---------- quote: a card on a photograph ---------- */
-  .book{position:relative;padding:var(--gap) 0 0}
-  .book-head{padding:0 var(--m) 40px}
-  .book-photo{margin:0;height:70svh}
-  .book-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-  .card{position:relative;margin:-80px var(--m) 0;background:var(--paper);padding:26px 20px}
-  .card-t{margin:0 0 18px;font-size:28px;line-height:1.2}
-  .field{margin-bottom:16px}
-  .field label,.lbl{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
-  .opt{font-weight:400;color:var(--muted);font-size:13.5px}
-  .inp{width:100%;min-height:52px;border:1.5px solid var(--ink);background:var(--bg);padding:12px 13px;font:400 16px var(--sans);color:var(--ink);border-radius:0}
-  .inp:focus{outline:none;border-color:var(--accent);background:var(--paper)}
-  .inp[aria-invalid="true"]{border-color:var(--err)}
-  .inp::placeholder{color:#6E685E}
-  textarea.inp{min-height:96px;resize:vertical}
-  input[type="date"]{-webkit-appearance:none;appearance:none;color-scheme:light}
+  /* ---------- how ---------- */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:36px}
+  .steps li{display:grid;grid-template-columns:1fr 38vw;gap:4px 18px;align-items:start}
+  .steps h3{font-size:clamp(34px,6.2vw,96px);line-height:1.25}
+  .steps p{margin:0;grid-column:1;max-width:30ch}
+  .steps img{grid-column:2;grid-row:1/span 2;width:100%;height:38vw;object-fit:cover;border-radius:var(--rad)}
+
+  /* ---------- quote ---------- */
+  .book{margin-top:var(--gap);background:var(--field);padding:72px var(--m);display:grid;gap:36px}
+  .pcard{display:none}
+  .card{background:#fff;border-radius:var(--rad);padding:26px 20px;min-width:0}
+  .field{margin-bottom:20px}
+  .field label,.lbl{display:block;font-size:16px;font-weight:600;margin-bottom:8px}
+  .opt{font-weight:400;color:var(--muted);font-size:var(--small)}
   .row2{display:grid;gap:0 14px}
-  .ferr{margin:6px 0 0;font-size:14px;color:var(--err)}
-  .ferr:empty,.fok:empty{display:none}
-  .fok{margin:6px 0 0;font-size:14px;color:#2F6B3A;font-weight:500;display:flex;align-items:center;gap:6px}
+  .ferr{margin:6px 0 0;font-size:var(--small);color:var(--err);font-weight:500}
+  .ferr:empty,.fok:empty,.form-msg:empty{display:none}
+  .fok{margin:6px 0 0;font-size:var(--small);color:#1E6A3B;font-weight:500;display:flex;align-items:center;gap:6px}
   .fok.checking{color:var(--muted);font-weight:400}
-  .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .pk{display:block;padding:0;border:2px solid transparent;background:var(--bg);cursor:pointer;text-align:start;transition:border-color .2s}
-  .pk img{width:100%;aspect-ratio:4/3;object-fit:cover}
-  .pk .t{display:flex;gap:9px;align-items:flex-start;padding:10px}
-  .pk b{display:block;font-size:14.5px;font-weight:600;line-height:1.4}
-  .pk small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
-  .pk .box{flex:none;width:18px;height:18px;background:var(--surface);margin-top:2px;display:grid;place-items:center}
-  .pk .box svg{width:12px;height:12px;opacity:0}
-  .pk:hover{border-color:var(--surface)}
-  .pk[aria-pressed="true"]{border-color:var(--accent)}
-  .pk[aria-pressed="true"] .box{background:var(--accent)}
-  .pk[aria-pressed="true"] .box svg{opacity:1}
-  .qty{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
-  .qty>div{overflow:hidden}
-  .qty.on{grid-template-rows:1fr}
-  .qbox{margin-top:12px;background:var(--bg);padding:6px 12px}
-  .qnote{margin:6px 0;font-size:14px;color:var(--muted)}
-  .qrow{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
-  .sz b{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
-  .sz small{font-size:14px;margin-inline-start:4px;color:var(--muted)}
-  .stepper{display:flex;border:1.5px solid var(--ink)}
-  .stepper button{width:44px;height:44px;border:0;background:var(--paper);cursor:pointer;display:grid;place-items:center}
-  .stepper button:hover{background:var(--ink);color:var(--bg)}
-  .stepper svg{width:14px;height:14px}
-  .stepper input{width:64px;border:0;border-inline:1.5px solid var(--ink);text-align:center;font:600 16px var(--sans);font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);border-radius:0}
-  .stepper input:focus{outline:2px solid var(--accent);outline-offset:-2px}
-  .submit{width:100%;margin-top:6px;min-height:56px;font-size:16.5px}
+  .qbox{display:grid;gap:10px}
+  .qrow{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:16px;padding:6px 6px 6px 6px;padding-inline-start:18px;transition:background .25s}
+  .qrow:has(input:not(:placeholder-shown)){background:var(--field)}
+  .sz b{font-weight:700;font-size:21px;font-variant-numeric:tabular-nums}
+  .sz small{font-size:15px;margin-inline-start:5px}
+  .stepper{display:flex;gap:2px;direction:ltr}
+  .stepper button{width:46px;height:46px;border:0;border-radius:12px;background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+  .stepper button:hover{background:var(--green);color:#fff}
+  .stepper svg{width:15px;height:15px}
+  .stepper input{width:66px;border:0;text-align:center;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;background:transparent;border-radius:12px}
+  .stepper input::placeholder{color:var(--muted);opacity:1}
+  .qnote{margin:10px 0 0;font-size:var(--small);color:var(--muted)}
+  .submit{width:100%;min-height:60px;font-size:17.5px}
   .spin{display:none;width:16px;height:16px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:sp .8s linear infinite;margin-inline-end:8px}
   .submit:disabled .spin{display:inline-block}
   @keyframes sp{to{transform:rotate(360deg)}}
-  .form-msg{margin:10px 0 0;color:var(--err);font-size:14.5px}
-  .form-msg:empty{display:none}
-  .privacy{margin:12px 0 0;font-size:14px;color:var(--muted)}
-  .done .ok{width:26px;height:26px;color:var(--accent);flex:none}
-  .done h3{margin:0;font:700 30px/1.3 var(--ruqaa);display:flex;align-items:center;gap:12px}
-  [lang="en"] .done h3{font-family:var(--latin);font-weight:500}
-  .done p{margin:6px 0 0;color:var(--muted)}
-  .summary{margin:16px 0 0}
-  .summary div{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:9px 0;font-size:15px}
-  .summary div:nth-child(odd){background:var(--bg);padding-inline:8px}
-  .summary dt{color:var(--muted)}
-  .summary dd{margin:0;font-weight:500}
-  .done .wa{margin-top:18px;width:100%}
-  .again{margin-top:12px;background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer;color:var(--muted)}
+  .form-msg{margin:12px 0 0;color:var(--err);font-weight:500}
+  .privacy{margin:14px 0 0;font-size:var(--small);color:var(--muted);text-align:center}
+  .done .ok{width:30px;height:30px;color:var(--green);flex:none}
+  .done h3{font-size:32px;display:flex;align-items:center;gap:12px}
+  .done p{margin:8px 0 0}
+  .summary{margin:20px 0 0;display:grid;gap:6px}
+  .summary div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:12px 16px;background:var(--surface);border-radius:14px}
+  .summary dt{color:var(--muted)}.summary dd{margin:0;font-weight:600}
+  .done .wa{margin-top:20px;width:100%}
+  .again{margin-top:12px;background:none;border:0;padding:10px 0;text-decoration:underline;cursor:pointer}
 
-  /* phone bar */
-  .mbar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px var(--m) calc(8px + env(safe-area-inset-bottom));background:var(--accent);color:var(--ink);font-weight:600;text-decoration:none;transform:translateY(110%);transition:transform .35s var(--ease)}
+  .mbar{position:fixed;inset-inline:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:99px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;transform:translateY(160%);transition:transform .45s var(--ease)}
   .mbar.show{transform:none}
 
-  /* ---------- footer: inverted, the name returns at full width ---------- */
-  footer{margin-top:var(--gap);background:var(--night);color:var(--bg);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:40px var(--m) calc(24px + 56px)}
-  .f-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;font-size:15.5px}
-  .f-cols h4{margin:0 0 6px;font-size:15.5px;font-weight:600}
-  .f-cols ul{list-style:none;margin:0;padding:0;color:#CFC8BA}
-  .f-cols li a{display:inline-block;padding:4px 0}
-  .f-cols a:hover{color:var(--accent)}
-  .f-word{grid-row:3;margin:0;direction:ltr;font:500 31vw/0.8 var(--latin);letter-spacing:-.03em;text-align:center}
-  .f-legal{margin:16px 0 0;font-size:13.5px;color:#CFC8BA;text-align:center}
+  footer{padding:clamp(64px,8vw,120px) var(--m) 96px;overflow:hidden}
+  .f-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .f-say{grid-column:1/-1;margin:0;font-weight:700;font-size:clamp(26px,3vw,44px);line-height:1.4;max-width:16ch}
+  .f-cols ul{list-style:none;margin:0;padding:0}
+  .f-cols li a{display:inline-block;padding:7px 0;text-decoration:none}.f-cols li a:hover{text-decoration:underline}
+  .f-word{margin:40px 0 0;direction:ltr;font:500 30vw/.86 var(--latin);letter-spacing:-.045em;text-align:center;color:var(--green)}
+  .f-legal{margin:28px 0 0;font-size:var(--small);color:var(--muted);text-align:center}
 
-  /* ---------- entrances (content is visible without script) ---------- */
-  .js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .js .rv.in{opacity:1;transform:none}
   .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}
 
-  @media (min-width:600px){ .row2{grid-template-columns:1fr 1fr} }
+  @media (min-width:600px){ .row2{grid-template-columns:1fr 1fr} .card{padding:36px} }
   @media (min-width:960px){
-    .links{display:flex}
-    .win img,.win video{object-position:50% calc(53% + var(--p,0) * 21%)}
-    .win{clip-path:inset(var(--wt,126px) var(--ws,32vw) var(--wb,126px) var(--ws,32vw))}
-    .hero-head{inset:auto auto 50% var(--m);transform:translateY(50%);font-size:clamp(56px,6.6vw,104px);max-width:26vw;inset-inline-start:var(--m);inset-inline-end:auto}
-    [lang="en"] .hero-head{font-size:clamp(52px,5.6vw,92px)}
-    .hero-foot{inset:auto auto 50% auto;inset-inline-end:var(--m);transform:translateY(50%);width:26vw}
-    .reply{grid-template-columns:1fr}
-    .hero-cap{font-size:17px}
-    .frame{width:30vw}
-    .show-a,.show-b{font-size:clamp(56px,8vw,130px)}
-    [lang="en"] .show-a,[lang="en"] .show-b{font-size:clamp(52px,7vw,116px)}
-    .about-grid{grid-template-columns:repeat(12,1fr)}
-    .wide{grid-column:1 / span 8}
-    .wide img{aspect-ratio:16/10}
-    .wide p{position:absolute;top:0;inset-inline-end:0;width:320px;margin:0;padding:20px;background:var(--bg)}
-    .tile{grid-column:9 / span 4;aspect-ratio:auto;align-self:start;min-height:60%}
-    .bottle-in{grid-template-columns:5fr 7fr;gap:64px}
-    .stage{height:620px}
-    .row{height:68svh;gap:12px;padding:0 6vw}
-    .mod.tall{width:calc(68svh * .75)}.mod.pair{width:calc(34svh * 1.33)}.mod.wide{width:calc(68svh * 1.6)}
-    .verb .w{font-size:clamp(96px,17vw,300px)}
-    .verb p{max-width:none;font-size:19px;padding-inline:var(--m)}
-    .book{display:grid;grid-template-rows:auto auto;padding-top:var(--gap)}
-    .book-photo{height:auto;min-height:100svh;grid-row:2;grid-column:1}
-    .card{grid-row:2;grid-column:1;align-self:start;justify-self:end;width:min(560px,44vw);margin:60px var(--m) 60px;padding:32px}
-    [dir="ltr"] .card{justify-self:end}
-    .f-cols{grid-template-columns:repeat(4,1fr)}
+    .links{display:flex}.top{gap:26px;padding-block:22px}.brand{margin-inline-end:20px}
+    .hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr;padding-top:0;min-height:max(100svh,660px)}
+    .hero-t{display:flex;flex-direction:column;justify-content:center;padding:96px 0 48px;padding-inline-start:var(--m);position:relative;z-index:4}
+    .hero h1{padding:0;font-size:clamp(56px,6.3vw,124px);line-height:1.2}
+    [lang="en"] .hero h1{font-size:clamp(50px,5.5vw,108px);line-height:1.04}
+    .hero .lead{padding:0;font-size:var(--lead);margin-top:20px}
+    .names{padding:0;margin-top:40px;max-width:460px;gap:12px}
+    .names .btn{justify-self:start;margin-top:6px}
+    .stage .hint{display:flex;top:auto;bottom:34px}
+    .sizes{top:auto;bottom:28px;transform:none;grid-auto-flow:column;inset-inline-start:50%;translate:50% 0}
+    [dir="ltr"] .sizes{translate:-50% 0}
+    .sizes button{min-width:84px;min-height:50px;font-size:16px}
+    .head{grid-template-columns:7fr 5fr;align-items:end}.head .lead{margin:0 0 .4em}
+    .grow{grid-template-columns:3fr 4fr 5fr;gap:20px;align-items:end}
+    .t8 .ph{height:25vw}.t10 .ph{height:34vw}.t30 .ph{height:44vw}
+    .tile h3{font-size:38px}
+    .bag{grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;min-height:100svh}
+    .bag-v{grid-row:1/3;height:100%;min-height:100svh;max-height:120svh}
+    .bag-t{padding:clamp(64px,7vw,120px) clamp(40px,6vw,110px) 40px}
+    .bag-p{align-self:end;padding:0;padding-inline-start:clamp(40px,6vw,110px)}
+    .bag-p img{width:100%;height:50svh;object-fit:cover;object-position:50% 62%;border-radius:0;border-start-start-radius:var(--rad)}
+    .row{height:72svh;gap:18px}
+    .steps{gap:28px}
+    .steps li{grid-template-columns:6fr 4fr 3fr;align-items:center;gap:32px}
+    .steps p{grid-column:2;font-size:var(--lead)}.steps img{grid-column:3;grid-row:1;height:15vw}
+    .book{grid-template-columns:5fr 7fr;padding-block:clamp(80px,9vw,150px);gap:clamp(32px,5vw,90px);align-items:start}
+    .book-t{position:sticky;top:60px}
+    .pcard{display:flex;flex-direction:column;align-items:center;justify-content:space-between;margin-top:48px;width:min(300px,80%);aspect-ratio:.74;background:#fff;border-radius:16px;padding:34px 20px;rotate:-4deg;text-align:center}
+    .pcard p{margin:0}.pc-i{font:500 92px/1.1 var(--latin);direction:ltr}.pc-n{font:600 30px/1.3 "Dancing Script",var(--latin);overflow-wrap:anywhere}.pc-d{font:500 24px/1 var(--latin);direction:ltr}
+    .pcard.ar .pc-i{direction:rtl;font:700 76px/1.3 "Aref Ruqaa",serif}.pcard.ar .pc-n{font:700 32px/1.4 "Aref Ruqaa",serif}
+    .card{padding:clamp(36px,3.6vw,60px)}
     .mbar{display:none}
-    footer{padding-bottom:24px}
+    footer{padding-bottom:40px}.f-cols{grid-template-columns:7fr 2fr 2fr}.f-say{grid-column:auto}
   }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none!important;animation:none!important}
-    .hero{height:auto}.stage-h{position:relative;height:100svh}
-    .win{clip-path:none!important}.win img{transform:none!important}
-    .hero-head,.hero-foot{opacity:1!important}.hero-cap{display:none}
-    .showc{height:auto;padding:var(--gap) 0 0}.show-stage{position:relative;height:auto}
-    .js .rv{opacity:1;transform:none}
-  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} .js .rv{opacity:1;transform:none} }
 </style>
 </head>
 <body>
 
 <a class="skip" href="#book">انتقل لفورم الحجز</a>
 
-<header class="top" id="nav">
+<header class="top">
   <a class="brand" href="#home" aria-label="Ambere — الرئيسية"><img src="icons/mark.png" alt="" width="34" height="27"><span>Ambere</span></a>
-  <ul class="links">
-    <li><a href="#station">خدماتنا</a></li>
-    <li><a href="#work">معرض أعمالنا</a></li>
-    <li><a href="#how">كيف بنشتغل</a></li>
-  </ul>
+  <ul class="links"><li><a href="#sizes">الأحجام</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#how">كيف بنشتغل</a></li></ul>
   <button class="lang-btn" id="langBtn" type="button" lang="en" aria-label="English version">EN</button>
-  <a class="btn" href="#book">اطلب عرض سعر</a>
+  <a class="btn" href="#book">عرض سعر</a>
 </header>
 
 <main>
-<!-- ================= HERO: the lit station, through a window that opens ================= -->
+<!-- ================= HERO: your names on the favour ================= -->
 <section class="hero" id="home">
-  <div class="stage-h">
-    <div class="win" id="win">
-      <img src="images/work/new-station-960.webp" srcset="images/work/new-station-480.webp 480w, images/work/new-station-960.webp 960w" sizes="100vw" width="960" height="1707" fetchpriority="high" alt="بوث Ambere المضاء بالليل بمدخل حفلة عرس، وعليه عطور وتوزيعات وشموع">
-      <video id="heroVid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-    </div>
-    <h1 class="hero-head r">ريحة فرحتكم بتضل</h1>
-    <div class="hero-foot">
-      <p>بوث تعطير وتبخير على مدخل القاعة، وتوزيعات عطر باسمكم وتاريخ فرحتكم. خدمة فاخرة بسعر بيرضيكم.</p>
-      <form class="reply" id="resForm" novalidate>
-        <div>
-          <label for="resDate">تاريخ الفرح</label>
-          <input id="resDate" type="date">
-        </div>
-        <button class="btn o" type="submit">اطلب عرض سعر</button>
-      </form>
-    </div>
-    <p class="hero-cap">من أحد أعراسنا، على مدخل الحفلة</p>
+  <div class="hero-t">
+    <h1>أساميكم على كل عطر</h1>
+    <p class="lead">توزيعات عطور للأعراس، بكرت عليه أساميكم وتاريخ فرحتكم.</p>
+    <form class="names" id="namesForm" novalidate>
+      <p class="names-l" id="namesLbl">جرّبوا أساميكم على الكرت</p>
+      <div class="two" role="group" aria-labelledby="namesLbl"><input class="inp" id="n1" maxlength="24" autocomplete="off" aria-label="الاسم الأول على الكرت" placeholder="Sami"><input class="inp" id="n2" maxlength="24" autocomplete="off" aria-label="الاسم الثاني على الكرت" placeholder="Layla"></div>
+      <button class="btn" type="submit">اطلبوا عرض سعر</button>
+    </form>
   </div>
-</section>
-
-<!-- ================= SHOWCASE: the name cards, at three distances ================= -->
-<section class="showc" id="cards" aria-labelledby="showA">
-  <div class="show-stage">
-    <h2 class="show-a r" id="showA">كل توزيعة</h2>
-    <div class="frame" id="frame">
-      <img src="images/work/cards-flatlay-960.webp" srcset="images/work/cards-flatlay-480.webp 480w, images/work/cards-flatlay-960.webp 878w" sizes="(min-width: 960px) 30vw, 70vw" width="878" height="1014" loading="lazy" decoding="async" alt="عشرات كروت التوزيعات، على كل كرت عطر بغطا ذهبي وفيونكة وأسماء العرسان وتاريخ الفرح">
-    </div>
-    <p class="show-b r">باسمكم</p>
-    <p class="show-cap" id="showCap">كرت لكل معزوم، عليه أسماءكم وتاريخ فرحتكم</p>
-  </div>
-  <div class="marks" aria-hidden="true"><i data-z="1" data-o="50% 50%" data-c="كرت لكل معزوم، عليه أسماءكم وتاريخ فرحتكم"></i><i data-z="2.1" data-o="46% 38%" data-c="الحرفين الأولين من أساميكم على راس الكرت"></i><i data-z="3.1" data-o="58% 60%" data-c="غطا ذهبي وفيونكة صغيرة على كل قنينة"></i></div>
-</section>
-
-<!-- ================= ABOUT: the station ================= -->
-<section class="sec" id="station">
-  <h2 class="h2 r rv">بوث التعطير والتبخير</h2>
-  <p class="lead rv d1">منستقبل معازيمكم على مدخل القاعة بالعطر والبخور، ومنقدّم التوزيعات من نفس البوث، بتفاصيل على ذوقكم.</p>
-  <div class="about-grid">
-    <figure class="wide rv">
-      <img src="images/work/new-tiers-garden-960.webp" srcset="images/work/new-tiers-garden-480.webp 480w, images/work/new-tiers-garden-960.webp 960w" sizes="(min-width: 960px) 64vw, 100vw" width="960" height="1278" loading="lazy" decoding="async" alt="مدرّج عطور توزيعات جنب ورد أبيض ولمبة ذهبية وشمعة على البوث بحديقة">
-      <p>إحنا فريق صغير بيحب التفاصيل. منكتب أسامي العرسان وتاريخ فرحتهم على كل كرت، ومنرتّب كل توزيعة بإيدينا، لأنه ريحة الفرح بتضل بالذاكرة.</p>
-    </figure>
-    <div class="tile rv d1">
-      <p class="t r">شو منقدّم إلكم؟</p>
-      <dl class="facts">
-        <div><dt>البوث</dt><dd>تعطير وتبخير</dd></div>
-        <div><dt>التوزيعات</dt><dd>5 · 10 · 30 مل</dd></div>
-        <div><dt>الكرت</dt><dd>أساميكم وتاريخ الفرح</dd></div>
-        <div><dt>عرض السعر</dt><dd>على واتساب</dd></div>
-      </dl>
-    </div>
-  </div>
-  <div class="about-cta rv"><a class="btn" href="#book" data-pick="booth">اطلب عرض سعر للبوث</a></div>
-</section>
-
-<!-- ================= the favour, up close (3D) ================= -->
-<section class="sec" id="bottle">
-  <div class="bottle-in">
-    <div>
-      <h2 class="h2 r rv">توزيعتكم عن قرب</h2>
-      <p class="lead rv d1">8 أو 10 مل على كرت بأساميكم، أو 30 مل بقنينة زجاج ثقيل. اختاروا الحجم ولفّوها بإصبعكم.</p>
-      <p class="rv d2" style="margin-top:28px"><a class="btn" href="#book" data-pick="gifts">اطلب عرض سعر للتوزيعات</a></p>
-    </div>
-    <div>
+  <div class="hero-o">
     <figure class="stage" id="stage" tabindex="0" role="img" aria-label="مجسّم توزيعة العطر بالحجم اللي اخترتوه، بتقدروا تلفّوه">
-      <img class="stage-still" src="images/work/new-bottles-bow-960.webp" srcset="images/work/new-bottles-bow-480.webp 480w, images/work/new-bottles-bow-960.webp 960w" sizes="(min-width: 960px) 56vw, 100vw" width="960" height="1137" loading="lazy" decoding="async" alt="">
+      <img class="stage-still" src="images/work/new-card-black-960.webp" srcset="images/work/new-card-black-480.webp 480w, images/work/new-card-black-960.webp 960w, images/work/new-card-black-1440.webp 1440w" sizes="(min-width:960px) 58vw, 100vw" width="960" height="1280" loading="lazy" decoding="async" alt="">
       <figcaption class="hint"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span>اسحبوا لتلفّوها</span></figcaption>
     </figure>
     <div class="sizes" id="sizes3d" role="group" aria-label="حجم التوزيعة" hidden>
-      <button type="button" data-m="8" aria-pressed="false">8 مل</button><button type="button" data-m="10" aria-pressed="false">10 مل</button><button type="button" data-m="30" aria-pressed="true">30 مل</button>
-    </div>
+      <button type="button" data-m="8" aria-pressed="true">8 مل</button><button type="button" data-m="10" aria-pressed="false">10 مل</button><button type="button" data-m="30" aria-pressed="false">30 مل</button>
     </div>
   </div>
 </section>
 
-<!-- ================= WORK: a drag row ================= -->
-<section id="work" style="padding-top:var(--gap)">
-  <div class="gal-head" style="padding:0 var(--m)">
-    <h2 class="h2 r rv">من ليالي أعراسنا</h2>
-    <p class="lead rv d1">كل مناسبة إلها تفاصيلها، وهي بعض الشغلات اللي جهّزناها بكل حب.</p>
+<!-- ================= SIZES: the tiles grow with the bottle ================= -->
+<section class="sec" id="sizes">
+  <div class="head"><h2 class="rv">اختاروا الحجم</h2><p class="lead rv d1">كل حجم إله شكله. واللي بده إشي أصغر، في عنا كمان 5 مل.</p></div>
+  <div class="grow">
+    <article class="tile t8 rv"><div class="ph"><img src="images/work/new-card-an-960.webp" srcset="images/work/new-card-an-480.webp 480w, images/work/new-card-an-960.webp 960w, images/work/new-card-an-1440.webp 1440w" sizes="(min-width:960px) 26vw, 100vw" width="960" height="1280" loading="lazy" decoding="async" alt="كرت توزيعة 8 مل بغطا ذهبي وفيونكة بإيد المضيفة" style="object-position:60% 78%"></div><h3>8 مل</h3><p>غطا ذهبي وفيونكة، على كرت بأساميكم.</p><button type="button" class="btn s" data-add="8">ضيفوها لطلبكم</button></article>
+    <article class="tile t10 rv d1"><div class="ph"><img src="images/work/new-card-black-960.webp" srcset="images/work/new-card-black-480.webp 480w, images/work/new-card-black-960.webp 960w, images/work/new-card-black-1440.webp 1440w" sizes="(min-width:960px) 32vw, 100vw" width="960" height="1280" loading="lazy" decoding="async" alt="كرت توزيعة 10 مل بغطا أسود وعطر زهري بإيد المضيفة" style="object-position:80% 70%"></div><h3>10 مل</h3><p>بخاخ بغطا أسود أو ذهبي، على كرت بأساميكم.</p><button type="button" class="btn s" data-add="10">ضيفوها لطلبكم</button></article>
+    <article class="tile t30 rv d2"><div class="ph"><img src="images/work/new-tiers-hall-960.webp" srcset="images/work/new-tiers-hall-480.webp 480w, images/work/new-tiers-hall-960.webp 960w, images/work/new-tiers-hall-1440.webp 1440w" sizes="(min-width:960px) 42vw, 100vw" width="960" height="1280" loading="lazy" decoding="async" alt="مدرّج عطور 30 مل عليها تاغات بأسامي العرسان" style="object-position:50% 72%"></div><h3>30 مل</h3><p>قنينة زجاج ثقيل مع تاغ بأساميكم، وبتيجي مع كيسها.</p><button type="button" class="btn s" data-add="30">ضيفوها لطلبكم</button></article>
   </div>
+</section>
+
+<!-- ================= BAG: the green ribbon ================= -->
+<section class="bag" id="bag">
+  <video class="bag-v" poster="images/work/clip-favour-bags.webp" src="videos/favour-bags.mp4" width="720" height="1278" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="bag-t"><h2 class="rv">كيس وشريطة لكل معزوم</h2><p class="lead rv d1">الـ 30 مل بتوصل بكيس أبيض أو أخضر، عليه الستيكر تبعكم. جاهزة للتقديم على طول.</p></div>
+  <div class="bag-p rv"><img src="images/work/new-bags-couple-960.webp" srcset="images/work/new-bags-couple-480.webp 480w, images/work/new-bags-couple-960.webp 960w, images/work/new-bags-couple-1440.webp 1440w" sizes="(min-width:960px) 30vw, 60vw" width="960" height="1280" loading="lazy" decoding="async" alt="كيسين توزيعات بشريطة خضرا بإيد المضيفين"></div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="head pad"><h2 class="rv">من أعراسنا</h2><p class="lead rv d1">توزيعات جهّزناها لعرسان قبلكم. اكبسوا على أي صورة لتكبر.</p></div>
   <div class="row" id="gallery" tabindex="0" aria-label="صور وفيديوهات من مناسباتنا، اسحبوا لتشوفوا أكثر">
-    <div class="mod tall">
-      <button type="button" class="g clip" data-video="videos/guests-station.mp4" data-poster="images/work/clip-guests-station.webp" aria-label="فيديو: معازيم بيجربوا العطور على بوث Ambere"><video src="videos/guests-station.mp4" poster="images/work/clip-guests-station.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>معازيم بيجربوا العطور</figcaption></button>
-    </div>
-    <div class="mod tall">
-      <button type="button" class="g" data-src="images/work/new-card-an-1440.webp"><img src="images/work/new-card-an-960.webp" srcset="images/work/new-card-an-480.webp 480w, images/work/new-card-an-960.webp 960w, images/work/new-card-an-1440.webp 1440w" sizes="(min-width: 960px) 36vw, 72vw" width="960" height="1280" loading="lazy" decoding="async" alt="مضيفة بقفاز دانتيل ماسكة كرت توزيعة عليه حرفين العرسان وتاريخ الفرح"><figcaption>كرت التوزيعة بإيد المضيفة</figcaption></button>
-    </div>
-    <div class="mod pair">
-      <button type="button" class="g" data-src="images/work/new-bags-couple-1440.webp"><img src="images/work/new-bags-couple-960.webp" srcset="images/work/new-bags-couple-480.webp 480w, images/work/new-bags-couple-960.webp 960w, images/work/new-bags-couple-1440.webp 1440w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="مضيف ومضيفة ماسكين أكياس توزيعات بشريطة خضرا"><figcaption>توزيعات العطور بأكياسها</figcaption></button>
-      <button type="button" class="g" data-src="images/work/new-bottles-bow-960.webp"><img src="images/work/new-bottles-bow-960.webp" srcset="images/work/new-bottles-bow-480.webp 480w, images/work/new-bottles-bow-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1137" loading="lazy" decoding="async" alt="قناني عطر 30 مل بغطا أسود وفيونكة بيضا"><figcaption>30 مل بفيونكة بيضا</figcaption></button>
-    </div>
-    <div class="mod wide">
-      <button type="button" class="g" data-src="images/work/new-tiers-hall-1440.webp"><img src="images/work/new-tiers-hall-960.webp" srcset="images/work/new-tiers-hall-480.webp 480w, images/work/new-tiers-hall-960.webp 960w, images/work/new-tiers-hall-1440.webp 1440w" sizes="(min-width: 960px) 70vw, 88vw" width="960" height="1280" loading="lazy" decoding="async" alt="مدرّج عطور 30 مل عليها تاغات بأسامي العرسان، جنب ورد ولمبة ذهبية وشموع" style="object-position:50% 62%"><figcaption>30 مل بتاغات الأسامي</figcaption></button>
-    </div>
-    <div class="mod tall">
-      <button type="button" class="g clip" data-video="videos/perfumes-hands.mp4" data-poster="images/work/clip-perfumes-hands.webp" aria-label="فيديو: قنينتين عطر بإيد معزومة"><video src="videos/perfumes-hands.mp4" poster="images/work/clip-perfumes-hands.webp" width="720" height="986" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>عطور البوث عن قرب</figcaption></button>
-    </div>
-    <div class="mod pair">
-      <button type="button" class="g" data-src="images/work/new-card-basket-960.webp"><img src="images/work/new-card-basket-960.webp" srcset="images/work/new-card-basket-480.webp 480w, images/work/new-card-basket-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1322" loading="lazy" decoding="async" alt="كرت توزيعة بعطر زهري بإيد المضيفة، وجنبها سلة كروت"><figcaption>كروت التوزيعات بالسلة</figcaption></button>
-      <button type="button" class="g" data-src="images/work/new-bags-perfumes-960.webp"><img src="images/work/new-bags-perfumes-960.webp" srcset="images/work/new-bags-perfumes-480.webp 480w, images/work/new-bags-perfumes-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="كيسين توزيعات وعطرين بإيد المضيفين جنب البركة بالليل"><figcaption>توزيعات العطور جنب البركة</figcaption></button>
-    </div>
-    <div class="mod tall">
-      <button type="button" class="g" data-src="images/work/new-hostess-trolley-1440.webp"><img src="images/work/new-hostess-trolley-960.webp" srcset="images/work/new-hostess-trolley-480.webp 480w, images/work/new-hostess-trolley-960.webp 960w, images/work/new-hostess-trolley-1440.webp 1440w" sizes="(min-width: 960px) 36vw, 72vw" width="960" height="1280" loading="lazy" decoding="async" alt="عربة عليها أكياس توزيعات، والمضيفة بتقدّم واحد، وخلفها البركة والأضواء"><figcaption>التوزيعات على العربة</figcaption></button>
-    </div>
-    <div class="mod wide">
-      <button type="button" class="g" data-src="images/work/new-trolley-station-960.webp"><img src="images/work/new-trolley-station-960.webp" srcset="images/work/new-trolley-station-480.webp 480w, images/work/new-trolley-station-960.webp 960w" sizes="(min-width: 960px) 70vw, 88vw" width="960" height="1280" loading="lazy" decoding="async" alt="عربة أكياس التوزيعات جنب بوث مضاء عليه مدرّج عطور بحديقة بالليل" style="object-position:50% 70%"><figcaption>البوث والتوزيعات بالحديقة</figcaption></button>
-    </div>
-    <div class="mod tall">
-      <button type="button" class="g clip" data-video="videos/guests-queue.mp4" data-poster="images/work/clip-guests-queue.webp" aria-label="فيديو: معازيم حوالين بوث Ambere المضاء بالحديقة"><video src="videos/guests-queue.mp4" poster="images/work/clip-guests-queue.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>على مدخل الحفلة</figcaption></button>
-    </div>
-    <div class="mod pair">
-      <button type="button" class="g" data-src="images/work/new-bottle-tag-960.webp"><img src="images/work/new-bottle-tag-960.webp" srcset="images/work/new-bottle-tag-480.webp 480w, images/work/new-bottle-tag-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="قنينة عطر 30 مل عليها تاغ بأسامي العرسان"><figcaption>تاغ بأساميكم</figcaption></button>
-      <button type="button" class="g" data-src="images/work/new-trolley-night-960.webp"><img src="images/work/new-trolley-night-960.webp" srcset="images/work/new-trolley-night-480.webp 480w, images/work/new-trolley-night-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="عربة بأربع رفوف مليانة أكياس توزيعات"><figcaption>جاهزة للمعازيم</figcaption></button>
-    </div>
-    <div class="mod tall">
-      <button type="button" class="g" data-src="images/work/new-card-black-1440.webp"><img src="images/work/new-card-black-960.webp" srcset="images/work/new-card-black-480.webp 480w, images/work/new-card-black-960.webp 960w, images/work/new-card-black-1440.webp 1440w" sizes="(min-width: 960px) 36vw, 72vw" width="960" height="1280" loading="lazy" decoding="async" alt="كرت توزيعة 10 مل بغطا أسود وعطر زهري بإيد المضيفة"><figcaption>10 مل على الكرت</figcaption></button>
-    </div>
-    <div class="mod tall">
-      <button type="button" class="g clip" data-video="videos/perfumes-sign.mp4" data-poster="images/work/clip-perfumes-sign.webp" aria-label="فيديو: تشكيلة عطور البوث قدام الشعار المضوي"><video src="videos/perfumes-sign.mp4" poster="images/work/clip-perfumes-sign.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>تشكيلة عطور البوث</figcaption></button>
-    </div>
+    <button type="button" class="g tall" data-src="images/work/new-card-an-1440.webp"><img src="images/work/new-card-an-960.webp" srcset="images/work/new-card-an-480.webp 480w, images/work/new-card-an-960.webp 960w, images/work/new-card-an-1440.webp 1440w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1280" loading="lazy" decoding="async" alt="مضيفة بقفاز دانتيل ماسكة كرت توزيعة عليه حرفين العرسان وتاريخ الفرح"><figcaption>8 مل على الكرت</figcaption></button>
+    <button type="button" class="g wide" data-src="images/work/new-tiers-hall-1440.webp"><img src="images/work/new-tiers-hall-960.webp" srcset="images/work/new-tiers-hall-480.webp 480w, images/work/new-tiers-hall-960.webp 960w, images/work/new-tiers-hall-1440.webp 1440w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1280" loading="lazy" decoding="async" alt="مدرّج عطور 30 مل عليها تاغات بأسامي العرسان، جنب ورد ولمبة ذهبية وشموع" style="object-position:50% 62%"><figcaption>30 مل بتاغات الأسامي</figcaption></button>
+    <button type="button" class="g tall clip" data-video="videos/perfumes-hands.mp4" data-poster="images/work/clip-perfumes-hands.webp" aria-label="فيديو: قنينتين عطر بإيد معزومة"><video src="videos/perfumes-hands.mp4" poster="images/work/clip-perfumes-hands.webp" width="720" height="986" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>30 مل بإيد المعازيم</figcaption></button>
+    <button type="button" class="g tall" data-src="images/work/new-bottles-bow-960.webp"><img src="images/work/new-bottles-bow-960.webp" srcset="images/work/new-bottles-bow-480.webp 480w, images/work/new-bottles-bow-960.webp 960w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1137" loading="lazy" decoding="async" alt="قناني عطر 30 مل بغطا أسود وفيونكة بيضا"><figcaption>30 مل بفيونكة بيضا</figcaption></button>
+    <button type="button" class="g tall" data-src="images/work/new-bags-couple-1440.webp"><img src="images/work/new-bags-couple-960.webp" srcset="images/work/new-bags-couple-480.webp 480w, images/work/new-bags-couple-960.webp 960w, images/work/new-bags-couple-1440.webp 1440w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1280" loading="lazy" decoding="async" alt="مضيف ومضيفة ماسكين أكياس توزيعات بشريطة خضرا"><figcaption>توزيعات العطور بأكياسها</figcaption></button>
+    <button type="button" class="g tall" data-src="images/work/new-card-basket-960.webp"><img src="images/work/new-card-basket-960.webp" srcset="images/work/new-card-basket-480.webp 480w, images/work/new-card-basket-960.webp 960w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1322" loading="lazy" decoding="async" alt="كرت توزيعة بعطر زهري بإيد المضيفة، وجنبها سلة كروت" style="object-position:60% 75%"><figcaption>كروت التوزيعات بالسلة</figcaption></button>
+    <button type="button" class="g wide" data-src="images/work/new-bags-pool-1440.webp"><img src="images/work/new-bags-pool-960.webp" srcset="images/work/new-bags-pool-480.webp 480w, images/work/new-bags-pool-960.webp 960w, images/work/new-bags-pool-1440.webp 1440w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1280" loading="lazy" decoding="async" alt="أكياس توزيعات بشريطة خضرا على عربة جنب البركة بالليل" style="object-position:50% 55%"><figcaption>جاهزة للمعازيم</figcaption></button>
+    <button type="button" class="g tall" data-src="images/work/new-card-black-1440.webp"><img src="images/work/new-card-black-960.webp" srcset="images/work/new-card-black-480.webp 480w, images/work/new-card-black-960.webp 960w, images/work/new-card-black-1440.webp 1440w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1280" loading="lazy" decoding="async" alt="كرت توزيعة 10 مل بغطا أسود وعطر زهري بإيد المضيفة"><figcaption>10 مل على الكرت</figcaption></button>
+    <button type="button" class="g tall" data-src="images/work/new-bottle-tag-960.webp"><img src="images/work/new-bottle-tag-960.webp" srcset="images/work/new-bottle-tag-480.webp 480w, images/work/new-bottle-tag-960.webp 960w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1280" loading="lazy" decoding="async" alt="قنينة عطر 30 مل عليها تاغ بأسامي العرسان"><figcaption>تاغ بأساميكم</figcaption></button>
+    <button type="button" class="g tall" data-src="images/work/new-bags-perfumes-960.webp"><img src="images/work/new-bags-perfumes-960.webp" srcset="images/work/new-bags-perfumes-480.webp 480w, images/work/new-bags-perfumes-960.webp 960w" sizes="(min-width:960px) 36vw, 74vw" width="960" height="1280" loading="lazy" decoding="async" alt="كيسين توزيعات وعطرين بإيد المضيفين جنب البركة بالليل"><figcaption>كيس وعطر لكل معزوم</figcaption></button>
   </div>
-  <p class="row-hint">اسحبوا يمين وشمال، واكبسوا على أي صورة أو فيديو ليكبر.</p>
 </section>
 
 <dialog class="lb" id="lb" aria-label="عرض الصورة">
@@ -455,26 +332,27 @@
   </div>
 </dialog>
 
-<!-- ================= HOW: one verb at a time ================= -->
-<section id="how">
-  <div class="how-head"><h2 class="h2 r rv">كيف بنشتغل؟</h2></div>
-  <div class="verb"><img src="images/work/new-card-basket-960.webp" srcset="images/work/new-card-basket-480.webp 480w, images/work/new-card-basket-960.webp 960w" sizes="100vw" width="960" height="1322" loading="lazy" decoding="async" alt="" style="object-position:50% 80%"><p class="w r">احكولنا</p><p>ابعثولنا التاريخ والمكان والخدمة اللي بتفكروا فيها.</p></div>
-  <div class="verb"><img src="images/work/new-tiers-hall-960.webp" srcset="images/work/new-tiers-hall-480.webp 480w, images/work/new-tiers-hall-960.webp 960w, images/work/new-tiers-hall-1440.webp 1440w" sizes="100vw" width="960" height="1280" loading="lazy" decoding="async" alt="" style="object-position:50% 60%"><p class="w r">منتفق</p><p>منراجع طلبكم وبنتواصل معكم عشان نرتّب التفاصيل المناسبة.</p></div>
-  <div class="verb"><img src="images/work/new-bags-pool-960.webp" srcset="images/work/new-bags-pool-480.webp 480w, images/work/new-bags-pool-960.webp 960w, images/work/new-bags-pool-1440.webp 1440w" sizes="100vw" width="960" height="1280" loading="lazy" decoding="async" alt="" style="object-position:50% 45%"><p class="w r">منجهّز</p><p>بعد تأكيد التفاصيل، منرتّب التجهيزات حسب الاتفاق.</p></div>
+<!-- ================= HOW ================= -->
+<section class="sec" id="how">
+  <div class="head"><h2 class="rv">كيف بنشتغل؟</h2></div>
+  <ol class="steps">
+    <li class="rv"><h3>احكولنا</h3><p>ابعثولنا التاريخ والعدد والأسامي اللي بدكم ياها على الكرت.</p><img src="images/work/new-card-basket-960.webp" srcset="images/work/new-card-basket-480.webp 480w, images/work/new-card-basket-960.webp 960w" sizes="(min-width:960px) 26vw, 40vw" width="960" height="1322" loading="lazy" decoding="async" alt="" style="object-position:60% 80%"></li>
+    <li class="rv"><h3>منتفق</h3><p>منبعتلكم عرض السعر على واتساب، ومنرتّب التفاصيل سوا.</p><img src="images/work/new-bottle-tag-960.webp" srcset="images/work/new-bottle-tag-480.webp 480w, images/work/new-bottle-tag-960.webp 960w" sizes="(min-width:960px) 26vw, 40vw" width="960" height="1280" loading="lazy" decoding="async" alt="" style="object-position:50% 70%"></li>
+    <li class="rv"><h3>منجهّز</h3><p>منكتب الأسامي ومنرتّب كل توزيعة بإيدينا، وبتوصلكم جاهزة.</p><img src="images/work/new-bags-pool-960.webp" srcset="images/work/new-bags-pool-480.webp 480w, images/work/new-bags-pool-960.webp 960w, images/work/new-bags-pool-1440.webp 1440w" sizes="(min-width:960px) 26vw, 40vw" width="960" height="1280" loading="lazy" decoding="async" alt="" style="object-position:40% 60%"></li>
+  </ol>
 </section>
 
-<!-- ================= QUOTE: a card on a photograph ================= -->
+<!-- ================= QUOTE ================= -->
 <section class="book" id="book">
-  <div class="book-head">
-    <h2 class="h2 r rv">اطلب عرض سعر</h2>
-    <p class="lead rv d1">احكيلنا عن مناسبتك، ومنبعتلك عرض السعر على واتساب.</p>
+  <div class="book-t">
+    <h2 class="rv">اطلبوا عرض سعر</h2>
+    <p class="lead rv d1">عبّوا الطلب، ومنبعتلكم السعر على واتساب.</p>
+    <div class="pcard rv d2" aria-hidden="true"><p class="pc-i" id="pcI"></p><p class="pc-n" id="pcN"></p><p class="pc-d" id="pcD"></p></div>
   </div>
-  <figure class="book-photo"><img src="images/work/new-hostess-trolley-960.webp" srcset="images/work/new-hostess-trolley-480.webp 480w, images/work/new-hostess-trolley-960.webp 960w, images/work/new-hostess-trolley-1440.webp 1440w" sizes="100vw" width="960" height="1280" loading="lazy" decoding="async" alt=""></figure>
   <div class="card">
-    <p class="card-t r">بطاقة الرد</p>
       <form id="form" novalidate>
         <div class="field">
-          <label for="name">الاسم</label>
+          <label for="name">اسمك</label>
           <input class="inp" id="name" autocomplete="name" maxlength="80" aria-describedby="e-name">
           <p class="ferr" id="e-name"></p>
         </div>
@@ -496,32 +374,19 @@
           <input class="inp" id="venue" maxlength="120">
         </div>
         <div class="field" role="group" aria-labelledby="svcLbl" aria-describedby="e-svc">
-          <span class="lbl" id="svcLbl">شو الخدمات اللي بدك ياها؟</span>
-          <div class="pick">
-            <button type="button" class="pk" id="cBooth" aria-pressed="true">
-              <img src="images/work/new-station-480.webp" alt="" width="480" height="640" loading="lazy" decoding="async" style="object-position:50% 70%">
-              <span class="t"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><span><b>بوث التعطير والتبخير</b><small>على مدخل القاعة</small></span></span>
-            </button>
-            <button type="button" class="pk" id="cGifts" aria-pressed="false">
-              <img src="images/work/new-card-an-480.webp" alt="" width="480" height="640" loading="lazy" decoding="async" style="object-position:50% 45%">
-              <span class="t"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><span><b>توزيعات العطور</b><small>5 · 10 · 30 مل</small></span></span>
-            </button>
+          <span class="lbl" id="svcLbl">كم توزيعة بدكم من كل حجم؟</span>
+          <div class="qbox" id="qty">
+            <div class="qrow"><span class="sz"><b>5</b><small>مل</small></span><span class="stepper"><button type="button" data-step="-10" data-for="q5" aria-label="أقل 5 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="q5" data-size="5" inputmode="numeric" placeholder="0" aria-label="عدد 5 مل"><button type="button" data-step="10" data-for="q5" aria-label="أكثر 5 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></span></div>
+            <div class="qrow"><span class="sz"><b>8</b><small>مل</small></span><span class="stepper"><button type="button" data-step="-10" data-for="q8" aria-label="أقل 8 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="q8" data-size="8" inputmode="numeric" placeholder="0" aria-label="عدد 8 مل"><button type="button" data-step="10" data-for="q8" aria-label="أكثر 8 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></span></div>
+            <div class="qrow"><span class="sz"><b>10</b><small>مل</small></span><span class="stepper"><button type="button" data-step="-10" data-for="q10" aria-label="أقل 10 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="q10" data-size="10" inputmode="numeric" placeholder="0" aria-label="عدد 10 مل"><button type="button" data-step="10" data-for="q10" aria-label="أكثر 10 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></span></div>
+            <div class="qrow"><span class="sz"><b>30</b><small>مل</small></span><span class="stepper"><button type="button" data-step="-10" data-for="q30" aria-label="أقل 30 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="q30" data-size="30" inputmode="numeric" placeholder="0" aria-label="عدد 30 مل"><button type="button" data-step="10" data-for="q30" aria-label="أكثر 30 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></span></div>
           </div>
           <p class="ferr" id="e-svc"></p>
-          <div class="qty" id="qty" aria-hidden="true">
-            <div>
-              <div class="qbox">
-                <p class="qnote">اكتب العدد التقريبي لكل حجم بدك ياه:</p>
-                <div class="qrow"><span class="sz"><b>10</b><small>مل</small></span>
-                  <span class="stepper"><button type="button" data-step="-10" data-for="q10" aria-label="أقل 10 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="q10" data-size="10" inputmode="numeric" placeholder="0" aria-label="عدد 10 مل"><button type="button" data-step="10" data-for="q10" aria-label="أكثر 10 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></span></div>
-                <div class="qrow"><span class="sz"><b>30</b><small>مل</small></span>
-                  <span class="stepper"><button type="button" data-step="-10" data-for="q30" aria-label="أقل 30 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="q30" data-size="30" inputmode="numeric" placeholder="0" aria-label="عدد 30 مل"><button type="button" data-step="10" data-for="q30" aria-label="أكثر 30 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></span></div>
-                <div class="qrow"><span class="sz"><b>5</b><small>مل</small></span>
-                  <span class="stepper"><button type="button" data-step="-10" data-for="q5" aria-label="أقل 5 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="q5" data-size="5" inputmode="numeric" placeholder="0" aria-label="عدد 5 مل"><button type="button" data-step="10" data-for="q5" aria-label="أكثر 5 مل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></span></div>
-                <p class="qnote">العدد تقريبي، منقدر نعدّله لما نحكي.</p>
-              </div>
-            </div>
-          </div>
+          <p class="qnote">العدد تقريبي، منقدر نعدّله لما نحكي.</p>
+        </div>
+        <div class="field">
+          <span class="lbl">الأسامي على الكرت <span class="opt">(اختياري)</span></span>
+          <div class="two"><input class="inp" id="c1" maxlength="24" autocomplete="off" aria-label="الاسم الأول على الكرت" placeholder="Sami"><input class="inp" id="c2" maxlength="24" autocomplete="off" aria-label="الاسم الثاني على الكرت" placeholder="Layla"></div>
         </div>
         <div class="field">
           <label for="notes">ملاحظات <span class="opt">(اختياري)</span></label>
@@ -542,18 +407,17 @@
   </div>
 </section>
 
-<a class="mbar" id="mbar" href="#book">اطلب عرض سعر</a>
+<a class="mbar" id="mbar" href="#book">اطلبوا عرض سعر</a>
 </main>
 
 <footer>
   <div class="f-cols">
-    <div><h4>Ambere</h4><ul><li>تفاصيل عطرية بتضيف لمسة مميّزة على أفراحكم.</li></ul></div>
-    <div><h4>روابط</h4><ul><li><a href="#station">خدماتنا</a></li><li><a href="#work">معرض أعمالنا</a></li><li><a href="#how">كيف بنشتغل</a></li><li><a href="#book">اطلب عرض سعر</a></li></ul></div>
-    <div id="contactCol" hidden><h4>تواصل معنا</h4><ul id="contactList"></ul></div>
-    <div><h4>عرض السعر</h4><ul><li>على واتساب، بعد ما توصلنا بطاقة الرد.</li></ul></div>
+    <p class="f-say">خلّوا ريحة فرحتكم تضل معهم.</p>
+    <ul><li><a href="#sizes">الأحجام</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#how">كيف بنشتغل</a></li><li><a href="#book">اطلبوا عرض سعر</a></li></ul>
+    <div id="contactCol" hidden><ul id="contactList"></ul></div>
   </div>
-  <div></div>
-  <div><p class="f-word" aria-hidden="true">Ambere</p><p class="f-legal">© <span id="yr"></span> Ambere — Perfume Station</p></div>
+  <p class="f-word" aria-hidden="true">Ambere</p>
+  <p class="f-legal">© <span id="yr"></span> Ambere، توزيعات عطور للأعراس في الأردن</p>
 </footer>
 
 <script>
@@ -561,10 +425,11 @@
   const $ = id => document.getElementById(id);
 
   /* ================= i18n (Arabic default, English optional) ================= */
-  const EN = { "من أحد أعراسنا": "From one of our weddings", "من إلنا لإلكم": "From us to you", "إحنا فريق صغير بيحب التفاصيل. منكتب أسامي العرسان وتاريخ فرحتهم على كل كرت، ومنرتّب كل توزيعة بإيدينا، لأنه ريحة الفرح بتضل بالذاكرة.": "We’re a small team that loves the details. We write the couple’s names and date on every card and arrange every favor by hand, because the scent of a happy day stays in the memory.", "— فريق Ambere": "— The Ambere team", "سلة قش فيها توزيعات عطور على كروت مكتوب عليها الأسامي": "A straw basket of perfume favors on name cards", "اطلب عرض سعر": "Get a Quote", "اطلب عرض سعر للبوث": "Get a Quote for the Station", "اطلب عرض سعر للتوزيعات": "Get a Quote for Favors", "احكيلنا عن مناسبتك، ومنبعتلك عرض السعر على واتساب.": "Tell us about your event and we’ll send you a quote on WhatsApp.", "ابعث طلب عرض السعر": "Send Quote Request", "شكراً إلكم! رح نبعتلكم عرض السعر على واتساب بأقرب وقت.": "Thank you! We’ll send you a quote on WhatsApp soon.", "Ambere | بوث عطور وتوزيعات أعراس في الأردن": "Ambere | Wedding Perfume Station & Favors in Jordan", "مع Ambere، خلّوا فرحتكم مميّزة مع بوث التعطير والتبخير وتوزيعات العطور للأعراس والمناسبات، بتفاصيل على ذوقكم.": "Make your wedding unforgettable with Ambere: a perfume and incense station for your guests, and personalized perfume favors made your way.", "بوث تعطير وتبخير للأعراس، وتوزيعات عطور بتفاصيل على ذوقكم.": "A perfume and incense station for weddings, plus personalized perfume favors.", "بوث Ambere المضاء بمدخل القاعة": "The illuminated Ambere station at a venue entrance", "انتقل لفورم الحجز": "Skip to booking form", "Ambere — الرئيسية": "Ambere — Home", "القائمة": "Menu", "القائمة الرئيسية": "Main menu", "الرئيسية": "Home", "خدماتنا": "Services", "معرض أعمالنا": "Our Work", "كيف بنشتغل": "How It Works", "الأسعار": "Prices", "احجز مناسبتك": "Book Your Event", "خلّي ريحة فرحتك تضل بذاكرة المعازيم": "Let your celebration linger in every guest’s memory", "بوث تعطير وتبخير للأعراس، وتوزيعات عطور بتفاصيل على ذوقكم، لتكون كل فرحة إلها ذكرى حلوة.": "A perfume and incense station for weddings, and perfume favors styled your way, so every celebration leaves a beautiful memory.", "شوف شغلنا": "See Our Work", "بوث تعطير وتبخير": "Perfume & incense station", "توزيعات عطور 10 و30 مل": "10 & 30 ml perfume favors", "بوث Ambere المضاء بمدخل القاعة، وعليه عطور وتوزيعات وشموع وورد": "The illuminated Ambere station at a venue entrance, with perfumes, favors, candles and flowers", "يد بقفاز دانتيل ماسكة عطر توزيعات على كرت مكتوب عليه الاسم وتاريخ المناسبة": "A lace-gloved hand holding a perfume favor on a card printed with the name and event date", "شو منقدّم إلكم؟": "What We Offer", "من البوث للتوزيعات، منرتّب التفاصيل اللي بتخلّي مناسبتكم مميّزة.": "From the station to the favors, we take care of the details that make your event special.", "بوث التعطير والتبخير": "Perfume & Incense Station", "منستقبل معازيمكم بتجربة عطرية مميّزة، بتضيف لمسة حلوة على أجواء الفرح.": "We welcome your guests with a refined fragrance experience that adds a beautiful touch to the celebration.", "تعطير وتبخير المعازيم على المدخل": "Perfume and incense for guests at the entrance", "بتقدر تجمعه مع توزيعات العطور بنفس الحجز": "Can be combined with perfume favors in the same booking", "احجز بوث العطور": "Book the Station", "توزيعات العطور": "Perfume Favors", "توزيعات عطر بتفاصيل على ذوقكم، مع أسماء وتاريخ مناسبتكم، لتضل ذكرى حلوة عند معازيمكم.": "Perfume favors styled your way, with your names and event date, a lovely keepsake for your guests.", "مل": "ml", "شوف التوزيعات": "See the Favors", "الأحجام المتوفرة": "Available sizes", "يد بقفاز دانتيل بتقدّم عطر قدام بوث Ambere، وعلى البوث شموع وعطور ومبخرة": "A lace-gloved hand presenting a perfume at the Ambere station, with candles, perfumes and an incense burner", "عطور البوث معروضة على ستاندات سودا جنب الشموع": "Station perfumes displayed on black stands beside candles", "عطر توزيعات على كرت أبيض بشريطة، مكتوب عليه الاسم وتاريخ المناسبة، وخلفه سلة توزيعات": "A perfume favor on a white card with a ribbon, printed with the name and event date, with a basket of favors behind", "سلة قش مليانة توزيعات عطور على كروت بيضا مكتوب عليها الاسم": "A woven basket full of perfume favors on white name cards", "التوزيعات والأسعار": "Favors & Prices", "توزيعات بتشبه فرحتكم": "Favors That Feel Like You", "عطور وتفاصيل على ذوقكم، بتخلّي لكل فرحة ذكرى حلوة.": "Perfumes and details made to your taste, so every celebration leaves a sweet memory.", "توزيعات عطر 10 مل": "10 ml Perfume Favors", "توزيعات عطر 30 مل": "30 ml Perfume Favors", "للحبة": "per piece", "عطر مع كرت باسم العروسين وتاريخ المناسبة، بتفاصيل بسيطة ومرتبة.": "A perfume with a card bearing the couple’s names and event date, simple and elegant.", "قنينة عطر مع تاغ مميّز عليه أسماء العروسين وتاريخ فرحتهم.": "A perfume bottle with a special tag bearing the couple’s names and their wedding date.", "بدي أطلب توزيعات": "Order Favors", "عطر توزيعات على كرت أبيض بشريطة مكتوب عليه الاسم وتاريخ المناسبة": "A perfume favor on a white card with a ribbon, printed with the name and event date", "قناني عطر توزيعات مربوط عليها تاغ معلّق مكتوب عليه أسماء العروسين وتاريخ العرس": "Perfume favor bottles with hanging tags bearing the couple’s names and wedding date", "شوفوا شغلنا": "Our Work", "كل مناسبة إلها تفاصيلها، وهي بعض الشغلات اللي جهّزناها بكل حب.": "Every event has its own details. Here are some of the setups we prepared with love.", "تصنيف الصور": "Filter photos", "كل الأعمال": "All Work", "بوث العطور": "Perfume Station", "توزيعات 10 مل": "10 ml Favors", "توزيعات 30 مل": "30 ml Favors", "توزيعات مرتّبة على البوث بكروت أسماء العروسين": "Favors arranged on the station with the couple’s name tags", "عطور البوث على الستاندات": "Station perfumes on their stands", "التوزيعات جاهزة للمعازيم على مدخل القاعة": "Favors ready for guests at the venue entrance", "توزيعات مخصصة بالاسم": "Personalized name favors", "شموع وبخور وتفاصيل الكروت": "Candles, incense and card details", "كرت مخصص بالاسم وتاريخ المناسبة": "A card personalized with the name and event date", "تقديم التوزيعات للمعازيم": "Presenting favors to guests", "تفاصيل البوث": "Station details", "اكبس على أي صورة لتشوفها أكبر": "Tap any photo to view it larger", "مدرّج توزيعات عطور بكروت أسماء العروسين، وخلفه شموع وعطور على البوث": "Tiered perfume favors with the couple’s name tags, with candles and perfumes on the station behind", "عطور معروضة على ستاندات سودا على البوث": "Perfumes displayed on black stands on the station", "ضيفة ماسكة صينية توزيعات عطور جنب بوث Ambere المضاء بالقاعة": "A guest holding a tray of perfume favors beside the illuminated Ambere station", "سلة قش مليانة توزيعات عطور على كروت بيضا بشرايط": "A woven basket full of perfume favors on white cards with ribbons", "شموع مضاءة ومبخرة سوداء جنب مدرّج عطور التوزيعات": "Lit candles and a black incense burner beside the tiered perfume favors", "يد بقفاز دانتيل ماسكة عطر توزيعات على كرت بالاسم والتاريخ": "A lace-gloved hand holding a perfume favor on a name-and-date card", "تقديم عطر توزيعات للمعازيم قدام البوث": "Presenting a perfume favor to guests in front of the station", "تشكيلة عطور البوث على ستاندات بين النباتات والشموع": "The station’s perfume selection on stands among plants and candles", "عرض الصورة": "Photo viewer", "سكّر": "Close", "الصورة السابقة": "Previous photo", "الصورة التالية": "Next photo", "كيف بنشتغل؟": "How It Works", "احكيلنا عن مناسبتك": "Tell us about your event", "ابعثولنا التاريخ والمكان والخدمة اللي بتفكروا فيها.": "Send us the date, the venue and the service you have in mind.", "بنتفق على التفاصيل": "We agree on the details", "منراجع طلبكم وبنتواصل معكم عشان نرتّب التفاصيل المناسبة.": "We review your request and get in touch to arrange the right details.", "منجهّز كل شي": "We prepare everything", "بعد تأكيد التفاصيل، منرتّب التجهيزات حسب الاتفاق.": "Once the details are confirmed, we prepare everything as agreed.", "خلّينا نرتّب فرحتكم": "Let’s Plan Your Celebration", "احكيلنا عن مناسبتكم، ومنتواصل معكم عشان نرتّب التفاصيل.": "Tell us about your event and we’ll get in touch to arrange the details.", "الاسم": "Name", "رقم الواتساب": "WhatsApp number", "تاريخ المناسبة": "Event date", "القاعة أو المدينة": "Venue or city", "(اختياري)": "(optional)", "شو الخدمات اللي بدك ياها؟": "Which services would you like?", "على مدخل القاعة": "At the venue entrance", "5 · 10 · 30 مل": "5 · 10 · 30 ml", "اكتب العدد التقريبي لكل حجم بدك ياه:": "Enter the approximate quantity for each size you need:", "حسب الطلب": "on request", "العدد تقريبي، منقدر نعدّله لما نحكي.": "Quantities are approximate. We can adjust them when we talk.", "ملاحظات": "Notes", "أي تفاصيل بتحب نعرفها": "Anything you’d like us to know", "لا تعبّي هالخانة": "Leave this field empty", "ابعث طلب الحجز": "Send Booking Request", "معلوماتك بتوصل لـ Ambere بس، وما بنشاركها مع حدا.": "Your details go only to Ambere and are never shared.", "وصلنا طلبك": "We received your request", "شكراً إلكم! هاد طلب حجز، ورح نتواصل معكم على واتساب بأقرب وقت لنأكّد التفاصيل.": "Thank you! This is a booking request. We’ll contact you on WhatsApp soon to confirm the details.", "تابع معنا على واتساب": "Continue on WhatsApp", "ابعث طلب ثاني": "Send another request", "أقل 10 مل": "Fewer 10 ml", "عدد 10 مل": "10 ml quantity", "أكثر 10 مل": "More 10 ml", "أقل 30 مل": "Fewer 30 ml", "عدد 30 مل": "30 ml quantity", "أكثر 30 مل": "More 30 ml", "أقل 5 مل": "Fewer 5 ml", "عدد 5 مل": "5 ml quantity", "أكثر 5 مل": "More 5 ml", "عندك مناسبة قريبة؟": "Have an Event Coming Up?", "احكيلنا شو ببالك، ومنساعدك تختار اللي بناسب فرحتك.": "Tell us what you have in mind, and we’ll help you choose what suits your celebration.", "يلا نحجز": "Let’s Book", "Ambere — تفاصيل عطرية بتضيف لمسة مميّزة على أفراحكم.": "Ambere — fragrant details that add a special touch to your celebrations.", "روابط": "Links", "تواصل معنا": "Contact", "إنستغرام": "Instagram", "واتساب": "WhatsApp", "جاري التأكد من التاريخ…": "Checking the date…", "هالتاريخ محجوز عنا. اختار تاريخ ثاني، أو تواصل معنا مباشرة.": "This date is already booked. Please choose another date or contact us directly.", "التاريخ متاح": "This date is available", "اكتب اسمك لو سمحت.": "Please enter your name.", "اكتب رقم واتساب صحيح، مثلاً 0791234567.": "Please enter a valid WhatsApp number, e.g. 0791234567.", "اختار تاريخ المناسبة.": "Please choose the event date.", "التاريخ لازم يكون اليوم أو بعده.": "The date must be today or later.", "اختار خدمة وحدة على الأقل.": "Please choose at least one service.", "اكتب العدد التقريبي لحجم واحد على الأقل.": "Please enter an approximate quantity for at least one size.", "العدد كبير كثير، تواصل معنا مباشرة.": "That’s a very large quantity. Please contact us directly.", "الحجز أونلاين مش متاح هلأ، تواصل معنا مباشرة.": "Online booking isn’t available right now. Please contact us directly.", "جاري الإرسال…": "Sending…", "في مشكلة بالإنترنت، جرّب كمان مرة.": "There’s a connection problem. Please try again.", "صار خطأ، جرّب كمان مرة أو تواصل معنا مباشرة.": "Something went wrong. Please try again or contact us directly.", "المكان": "Venue", "التاريخ": "Date", "الخدمات": "Services", "التوزيعات": "Favors", "بعثت طلب حجز": "I sent a booking request" };
+  const EN = { "من أحد أعراسنا": "From one of our weddings", "من إلنا لإلكم": "From us to you", "إحنا فريق صغير بيحب التفاصيل. منكتب أسامي العرسان وتاريخ فرحتهم على كل كرت، ومنرتّب كل توزيعة بإيدينا، لأنه ريحة الفرح بتضل بالذاكرة.": "We’re a small team that loves the details. We write the couple’s names and date on every card and arrange every favor by hand, because the scent of a happy day stays in the memory.", "— فريق Ambere": "— The Ambere team", "سلة قش فيها توزيعات عطور على كروت مكتوب عليها الأسامي": "A straw basket of perfume favors on name cards", "اطلب عرض سعر": "Get a Quote", "اطلب عرض سعر للبوث": "Get a Quote for the Station", "اطلب عرض سعر للتوزيعات": "Get a Quote for Favors", "احكيلنا عن مناسبتك، ومنبعتلك عرض السعر على واتساب.": "Tell us about your event and we’ll send you a quote on WhatsApp.", "ابعث طلب عرض السعر": "Send Quote Request", "شكراً إلكم! رح نبعتلكم عرض السعر على واتساب بأقرب وقت.": "Thank you! We’ll send you a quote on WhatsApp soon.", "Ambere | توزيعات عطور للأعراس في الأردن": "Ambere | Wedding Perfume Station & Favors in Jordan", "مع Ambere، خلّوا فرحتكم مميّزة مع بوث التعطير والتبخير وتوزيعات العطور للأعراس والمناسبات، بتفاصيل على ذوقكم.": "Make your wedding unforgettable with Ambere: a perfume and incense station for your guests, and personalized perfume favors made your way.", "بوث تعطير وتبخير للأعراس، وتوزيعات عطور بتفاصيل على ذوقكم.": "A perfume and incense station for weddings, plus personalized perfume favors.", "بوث Ambere المضاء بمدخل القاعة": "The illuminated Ambere station at a venue entrance", "انتقل لفورم الحجز": "Skip to booking form", "Ambere — الرئيسية": "Ambere — Home", "القائمة": "Menu", "القائمة الرئيسية": "Main menu", "الرئيسية": "Home", "خدماتنا": "Services", "معرض أعمالنا": "Our Work", "كيف بنشتغل": "How It Works", "الأسعار": "Prices", "احجز مناسبتك": "Book Your Event", "خلّي ريحة فرحتك تضل بذاكرة المعازيم": "Let your celebration linger in every guest’s memory", "بوث تعطير وتبخير للأعراس، وتوزيعات عطور بتفاصيل على ذوقكم، لتكون كل فرحة إلها ذكرى حلوة.": "A perfume and incense station for weddings, and perfume favors styled your way, so every celebration leaves a beautiful memory.", "شوف شغلنا": "See Our Work", "بوث تعطير وتبخير": "Perfume & incense station", "توزيعات عطور 10 و30 مل": "10 & 30 ml perfume favors", "بوث Ambere المضاء بمدخل القاعة، وعليه عطور وتوزيعات وشموع وورد": "The illuminated Ambere station at a venue entrance, with perfumes, favors, candles and flowers", "يد بقفاز دانتيل ماسكة عطر توزيعات على كرت مكتوب عليه الاسم وتاريخ المناسبة": "A lace-gloved hand holding a perfume favor on a card printed with the name and event date", "شو منقدّم إلكم؟": "What We Offer", "من البوث للتوزيعات، منرتّب التفاصيل اللي بتخلّي مناسبتكم مميّزة.": "From the station to the favors, we take care of the details that make your event special.", "بوث التعطير والتبخير": "Perfume & Incense Station", "منستقبل معازيمكم بتجربة عطرية مميّزة، بتضيف لمسة حلوة على أجواء الفرح.": "We welcome your guests with a refined fragrance experience that adds a beautiful touch to the celebration.", "تعطير وتبخير المعازيم على المدخل": "Perfume and incense for guests at the entrance", "بتقدر تجمعه مع توزيعات العطور بنفس الحجز": "Can be combined with perfume favors in the same booking", "احجز بوث العطور": "Book the Station", "توزيعات العطور": "Perfume Favors", "توزيعات عطر بتفاصيل على ذوقكم، مع أسماء وتاريخ مناسبتكم، لتضل ذكرى حلوة عند معازيمكم.": "Perfume favors styled your way, with your names and event date, a lovely keepsake for your guests.", "مل": "ml", "شوف التوزيعات": "See the Favors", "الأحجام المتوفرة": "Available sizes", "يد بقفاز دانتيل بتقدّم عطر قدام بوث Ambere، وعلى البوث شموع وعطور ومبخرة": "A lace-gloved hand presenting a perfume at the Ambere station, with candles, perfumes and an incense burner", "عطور البوث معروضة على ستاندات سودا جنب الشموع": "Station perfumes displayed on black stands beside candles", "عطر توزيعات على كرت أبيض بشريطة، مكتوب عليه الاسم وتاريخ المناسبة، وخلفه سلة توزيعات": "A perfume favor on a white card with a ribbon, printed with the name and event date, with a basket of favors behind", "سلة قش مليانة توزيعات عطور على كروت بيضا مكتوب عليها الاسم": "A woven basket full of perfume favors on white name cards", "التوزيعات والأسعار": "Favors & Prices", "توزيعات بتشبه فرحتكم": "Favors That Feel Like You", "عطور وتفاصيل على ذوقكم، بتخلّي لكل فرحة ذكرى حلوة.": "Perfumes and details made to your taste, so every celebration leaves a sweet memory.", "توزيعات عطر 10 مل": "10 ml Perfume Favors", "توزيعات عطر 30 مل": "30 ml Perfume Favors", "للحبة": "per piece", "عطر مع كرت باسم العروسين وتاريخ المناسبة، بتفاصيل بسيطة ومرتبة.": "A perfume with a card bearing the couple’s names and event date, simple and elegant.", "قنينة عطر مع تاغ مميّز عليه أسماء العروسين وتاريخ فرحتهم.": "A perfume bottle with a special tag bearing the couple’s names and their wedding date.", "بدي أطلب توزيعات": "Order Favors", "عطر توزيعات على كرت أبيض بشريطة مكتوب عليه الاسم وتاريخ المناسبة": "A perfume favor on a white card with a ribbon, printed with the name and event date", "قناني عطر توزيعات مربوط عليها تاغ معلّق مكتوب عليه أسماء العروسين وتاريخ العرس": "Perfume favor bottles with hanging tags bearing the couple’s names and wedding date", "شوفوا شغلنا": "Our Work", "كل مناسبة إلها تفاصيلها، وهي بعض الشغلات اللي جهّزناها بكل حب.": "Every event has its own details. Here are some of the setups we prepared with love.", "تصنيف الصور": "Filter photos", "كل الأعمال": "All Work", "بوث العطور": "Perfume Station", "توزيعات 10 مل": "10 ml Favors", "توزيعات 30 مل": "30 ml Favors", "توزيعات مرتّبة على البوث بكروت أسماء العروسين": "Favors arranged on the station with the couple’s name tags", "عطور البوث على الستاندات": "Station perfumes on their stands", "التوزيعات جاهزة للمعازيم على مدخل القاعة": "Favors ready for guests at the venue entrance", "توزيعات مخصصة بالاسم": "Personalized name favors", "شموع وبخور وتفاصيل الكروت": "Candles, incense and card details", "كرت مخصص بالاسم وتاريخ المناسبة": "A card personalized with the name and event date", "تقديم التوزيعات للمعازيم": "Presenting favors to guests", "تفاصيل البوث": "Station details", "اكبس على أي صورة لتشوفها أكبر": "Tap any photo to view it larger", "مدرّج توزيعات عطور بكروت أسماء العروسين، وخلفه شموع وعطور على البوث": "Tiered perfume favors with the couple’s name tags, with candles and perfumes on the station behind", "عطور معروضة على ستاندات سودا على البوث": "Perfumes displayed on black stands on the station", "ضيفة ماسكة صينية توزيعات عطور جنب بوث Ambere المضاء بالقاعة": "A guest holding a tray of perfume favors beside the illuminated Ambere station", "سلة قش مليانة توزيعات عطور على كروت بيضا بشرايط": "A woven basket full of perfume favors on white cards with ribbons", "شموع مضاءة ومبخرة سوداء جنب مدرّج عطور التوزيعات": "Lit candles and a black incense burner beside the tiered perfume favors", "يد بقفاز دانتيل ماسكة عطر توزيعات على كرت بالاسم والتاريخ": "A lace-gloved hand holding a perfume favor on a name-and-date card", "تقديم عطر توزيعات للمعازيم قدام البوث": "Presenting a perfume favor to guests in front of the station", "تشكيلة عطور البوث على ستاندات بين النباتات والشموع": "The station’s perfume selection on stands among plants and candles", "عرض الصورة": "Photo viewer", "سكّر": "Close", "الصورة السابقة": "Previous photo", "الصورة التالية": "Next photo", "كيف بنشتغل؟": "How It Works", "احكيلنا عن مناسبتك": "Tell us about your event", "ابعثولنا التاريخ والمكان والخدمة اللي بتفكروا فيها.": "Send us the date, the venue and the service you have in mind.", "بنتفق على التفاصيل": "We agree on the details", "منراجع طلبكم وبنتواصل معكم عشان نرتّب التفاصيل المناسبة.": "We review your request and get in touch to arrange the right details.", "منجهّز كل شي": "We prepare everything", "بعد تأكيد التفاصيل، منرتّب التجهيزات حسب الاتفاق.": "Once the details are confirmed, we prepare everything as agreed.", "خلّينا نرتّب فرحتكم": "Let’s Plan Your Celebration", "احكيلنا عن مناسبتكم، ومنتواصل معكم عشان نرتّب التفاصيل.": "Tell us about your event and we’ll get in touch to arrange the details.", "الاسم": "Name", "رقم الواتساب": "WhatsApp number", "تاريخ المناسبة": "Event date", "القاعة أو المدينة": "Venue or city", "(اختياري)": "(optional)", "شو الخدمات اللي بدك ياها؟": "Which services would you like?", "على مدخل القاعة": "At the venue entrance", "5 · 10 · 30 مل": "5 · 10 · 30 ml", "اكتب العدد التقريبي لكل حجم بدك ياه:": "Enter the approximate quantity for each size you need:", "حسب الطلب": "on request", "العدد تقريبي، منقدر نعدّله لما نحكي.": "Quantities are approximate. We can adjust them when we talk.", "ملاحظات": "Notes", "أي تفاصيل بتحب نعرفها": "Anything you’d like us to know", "لا تعبّي هالخانة": "Leave this field empty", "ابعث طلب الحجز": "Send Booking Request", "معلوماتك بتوصل لـ Ambere بس، وما بنشاركها مع حدا.": "Your details go only to Ambere and are never shared.", "وصلنا طلبك": "We received your request", "شكراً إلكم! هاد طلب حجز، ورح نتواصل معكم على واتساب بأقرب وقت لنأكّد التفاصيل.": "Thank you! This is a booking request. We’ll contact you on WhatsApp soon to confirm the details.", "تابع معنا على واتساب": "Continue on WhatsApp", "ابعث طلب ثاني": "Send another request", "أقل 10 مل": "Fewer 10 ml", "عدد 10 مل": "10 ml quantity", "أكثر 10 مل": "More 10 ml", "أقل 30 مل": "Fewer 30 ml", "عدد 30 مل": "30 ml quantity", "أكثر 30 مل": "More 30 ml", "أقل 5 مل": "Fewer 5 ml", "عدد 5 مل": "5 ml quantity", "أكثر 5 مل": "More 5 ml", "عندك مناسبة قريبة؟": "Have an Event Coming Up?", "احكيلنا شو ببالك، ومنساعدك تختار اللي بناسب فرحتك.": "Tell us what you have in mind, and we’ll help you choose what suits your celebration.", "يلا نحجز": "Let’s Book", "Ambere — تفاصيل عطرية بتضيف لمسة مميّزة على أفراحكم.": "Ambere — fragrant details that add a special touch to your celebrations.", "روابط": "Links", "تواصل معنا": "Contact", "إنستغرام": "Instagram", "واتساب": "WhatsApp", "جاري التأكد من التاريخ…": "Checking the date…", "هالتاريخ محجوز عنا. اختار تاريخ ثاني، أو تواصل معنا مباشرة.": "This date is already booked. Please choose another date or contact us directly.", "التاريخ متاح": "This date is available", "اكتب اسمك لو سمحت.": "Please enter your name.", "اكتب رقم واتساب صحيح، مثلاً 0791234567.": "Please enter a valid WhatsApp number, e.g. 0791234567.", "اختار تاريخ المناسبة.": "Please choose the event date.", "التاريخ لازم يكون اليوم أو بعده.": "The date must be today or later.", "اختار خدمة وحدة على الأقل.": "Please choose at least one service.", "اكتب العدد التقريبي لحجم واحد على الأقل.": "Please enter an approximate quantity for at least one size.", "العدد كبير كثير، تواصل معنا مباشرة.": "That’s a very large quantity. Please contact us directly.", "الحجز أونلاين مش متاح هلأ، تواصل معنا مباشرة.": "Online booking isn’t available right now. Please contact us directly.", "جاري الإرسال…": "Sending…", "في مشكلة بالإنترنت، جرّب كمان مرة.": "There’s a connection problem. Please try again.", "صار خطأ، جرّب كمان مرة أو تواصل معنا مباشرة.": "Something went wrong. Please try again or contact us directly.", "المكان": "Venue", "التاريخ": "Date", "الخدمات": "Services", "التوزيعات": "Favors", "بعثت طلب حجز": "I sent a booking request" };
   Object.assign(EN, {"صور وفيديوهات من مناسباتنا، اسحبوا لتشوفوا أكثر": "Photos and videos from our events, drag to see more", "اسحبوا يمين وشمال، واكبسوا على أي صورة أو فيديو ليكبر.": "Drag left and right, and tap any photo or video to enlarge it.", "فيديو: معازيم بيجربوا العطور على بوث Ambere": "Video: guests trying perfumes at the Ambere station", "معازيم بيجربوا العطور": "Guests trying the perfumes", "مضيف ومضيفة ماسكين أكياس توزيعات بشريطة خضرا": "A host and hostess holding favor bags with green ribbon", "توزيعات العطور بأكياسها": "Perfume favors in their bags", "قناني عطر 30 مل بغطا أسود وفيونكة بيضا": "30 ml perfume bottles with black caps and white bows", "30 مل بفيونكة بيضا": "30 ml with a white bow", "مدرّج عطور 30 مل عليها تاغات بأسامي العرسان، جنب ورد ولمبة ذهبية وشموع": "Tiers of 30 ml perfumes with name tags, beside flowers, a gold lamp and candles", "30 مل بتاغات الأسامي": "30 ml with name tags", "فيديو: قنينتين عطر بإيد معزومة": "Video: a guest holding two perfume bottles", "عطور البوث عن قرب": "The station perfumes up close", "كرت توزيعة بعطر زهري بإيد المضيفة، وجنبها سلة كروت": "A hostess holding a pink perfume favor card beside a basket of cards", "كروت التوزيعات بالسلة": "Favor cards in the basket", "كيسين توزيعات وعطرين بإيد المضيفين جنب البركة بالليل": "Two favor bags and two perfumes held by the hosts beside the pool at night", "عربة أكياس التوزيعات جنب بوث مضاء عليه مدرّج عطور بحديقة بالليل": "A trolley of favor bags beside the lit station with tiers of perfume in a garden at night", "البوث والتوزيعات بالحديقة": "The station and favors in the garden", "فيديو: معازيم حوالين بوث Ambere المضاء بالحديقة": "Video: guests around the lit Ambere station in the garden", "على مدخل الحفلة": "At the entrance", "قنينة عطر 30 مل عليها تاغ بأسامي العرسان": "A 30 ml perfume bottle with the couple’s name tag", "تاغ بأساميكم": "A tag with your names", "عربة بأربع رفوف مليانة أكياس توزيعات": "A four-shelf trolley full of favor bags", "كرت توزيعة 10 مل بغطا أسود وعطر زهري بإيد المضيفة": "A hostess holding a 10 ml favor card with a black cap and pink perfume", "10 مل على الكرت": "10 ml on the card", "فيديو: تشكيلة عطور البوث قدام الشعار المضوي": "Video: the station’s perfumes in front of the lit sign", "تشكيلة عطور البوث": "The station’s perfumes", "مدرّج عطور توزيعات جنب ورد أبيض ولمبة ذهبية وشمعة على البوث بحديقة": "Tiers of perfume favors beside white flowers, a gold lamp and a candle on the station in a garden"});
   Object.assign(EN, {"8 أو 10 مل على كرت بأساميكم، أو 30 مل بقنينة زجاج ثقيل. اختاروا الحجم ولفّوها بإصبعكم.": "8 or 10 ml on a card with your names, or 30 ml in a heavy glass bottle. Pick a size and turn it with your finger.", "مجسّم توزيعة العطر بالحجم اللي اخترتوه، بتقدروا تلفّوه": "A 3D perfume favor in the size you picked, which you can turn", "حجم التوزيعة": "Favor size", "8 مل": "8 ml", "10 مل": "10 ml", "30 مل": "30 ml"});
   Object.assign(EN, {"يسعدنا نعطّر فرحتكم": "We’d be honoured to scent your wedding", "بوث تعطير وتبخير على مدخل القاعة، وتوزيعات عطر باسمكم وتاريخ فرحتكم.": "A perfume and incense station at the venue entrance, and perfume favors with your names and wedding date.", "خدمة فاخرة بسعر بيرضيكم.": "Luxury service at a price that suits you.", "بطاقة الرد": "Reply card", "تاريخ الفرح": "Wedding date", "توزيعتكم عن قرب": "Your favor, up close", "قنينة زجاج ثقيل، عطر ذهبي، وتفاصيل ذهبية. لفّوها بإصبعكم وشوفوا التفاصيل.": "A heavy glass bottle, golden perfume and gold details. Turn it with your finger and see the details.", "قنينة عطر توزيعات بغطا أسود وتفاصيل ذهبية، بتقدروا تلفّوها": "A perfume favor bottle with a black cap and gold details that you can turn", "اسحبوا لتلفّوها": "Drag to turn it", "ريحة فرحتكم بتضل": "A scent your guests remember", "بوث تعطير وتبخير على مدخل القاعة، وتوزيعات عطر باسمكم وتاريخ فرحتكم. خدمة فاخرة بسعر بيرضيكم.": "A perfume and incense station at the venue entrance, and perfume favors with your names and wedding date. Luxury service at a price that suits you.", "بوث Ambere المضاء بالليل بمدخل حفلة عرس، وعليه عطور وتوزيعات وشموع": "The lit Ambere station at the entrance of an evening wedding, with perfumes, favors and candles", "من أحد أعراسنا، على مدخل الحفلة": "From one of our weddings, at the entrance", "كل توزيعة": "Every favor", "باسمكم": "carries your names", "عشرات كروت التوزيعات، على كل كرت عطر بغطا ذهبي وفيونكة وأسماء العرسان وتاريخ الفرح": "Dozens of favor cards, each with a gold-capped perfume, a bow, the couple's names and the date", "كرت لكل معزوم، عليه أسماءكم وتاريخ فرحتكم": "A card for every guest, with your names and wedding date", "الحرفين الأولين من أساميكم على راس الكرت": "Your initials at the top of every card", "غطا ذهبي وفيونكة صغيرة على كل قنينة": "A gold cap and a small bow on every bottle", "منستقبل معازيمكم على مدخل القاعة بالعطر والبخور، ومنقدّم التوزيعات من نفس البوث، بتفاصيل على ذوقكم.": "We welcome your guests at the entrance with perfume and incense, and hand out the favors from the same station, styled your way.", "مدرّج توزيعات عطور بأغطية ذهبية جنب ورد أبيض ولمبة مضاءة على البوث": "Tiered perfume favors with gold caps beside white flowers and a lit lamp on the station", "البوث": "Station", "تعطير وتبخير": "Perfume & incense", "الكرت": "Card", "أساميكم وتاريخ الفرح": "Your names and date", "عرض السعر": "Quote", "على واتساب": "On WhatsApp", "من ليالي أعراسنا": "From our wedding nights", "صور من أعراسنا، اسحبوا لتشوفوا أكثر": "Photos from our weddings, drag to see more", "اسحبوا الصور يمين وشمال، واكبسوا على أي صورة لتكبر.": "Drag the photos sideways, and tap any photo to enlarge it.", "مضيفة بقفاز دانتيل ماسكة كرت توزيعة عليه حرفين العرسان وتاريخ الفرح": "A hostess in a lace glove holding a favor card with the couple's initials and date", "كرت التوزيعة بإيد المضيفة": "The favor card in the hostess's hand", "أكياس توزيعات بشريطة خضرا وعطور، بإيد المضيفين جنب البركة بالليل": "Favor bags with green ribbons and perfumes, held by our hosts by the pool at night", "توزيعات العطور جنب البركة": "Perfume favors by the pool", "كروت توزيعات عطر مرتبة على ستاند شفاف": "Perfume favor cards arranged on a clear stand", "كروت التوزيعات على الستاند": "Favor cards on the stand", "عطور سودا على مدرّج شفاف جنب لمبة مضاءة وورد أبيض بحديقة بالليل": "Black perfume bottles on a clear stand beside a lit lamp and white flowers in an evening garden", "عطور البوث تحت الضو": "Station perfumes under the light", "كيس توزيعة أبيض بحلقة خشب وشريطة خضرا": "A white favor bag with a wooden ring and green ribbon", "كيس التوزيعة بشريطته": "The favor bag and its ribbon", "مضيف ماسك كيس توزيعة بجنب بركة مضاءة": "A host holding a favor bag beside a lit pool", "جاهزة للمعازيم": "Ready for the guests", "عربة عليها أكياس توزيعات، والمضيفة بتقدّم واحد، وخلفها البركة والأضواء": "A trolley of favor bags, a hostess handing one out, the pool and lights behind", "التوزيعات على العربة": "Favors on the trolley", "احكولنا": "Tell us", "منتفق": "We agree", "منجهّز": "We prepare", "تفاصيل عطرية بتضيف لمسة مميّزة على أفراحكم.": "Fragrant details that add a special touch to your celebrations.", "على واتساب، بعد ما توصلنا بطاقة الرد.": "On WhatsApp, once your reply card reaches us."});
+  Object.assign(EN, {"Ambere | توزيعات عطور للأعراس في الأردن": "Ambere | Perfume wedding favors in Jordan", "توزيعات عطور للأعراس بأساميكم وتاريخ فرحتكم: 8 و10 مل على كرت، و30 مل بقنينة زجاج. اكتبوا أساميكم وشوفوها على الكرت.": "Perfume wedding favors with your names and date: 8 and 10 ml on a card, 30 ml in a glass bottle. Type your names and see them on the card.", "كرت توزيعة عطر من Ambere عليه أسامي العرسان": "An Ambere perfume favor card with the couple’s names", "الأحجام": "Sizes", "أعمالنا": "Our work", "عرض سعر": "Get a quote", "أساميكم على كل عطر": "Your names on every scent", "توزيعات عطور للأعراس، بكرت عليه أساميكم وتاريخ فرحتكم.": "Perfume wedding favors, on a card with your names and your date.", "جرّبوا أساميكم على الكرت": "Try your names on the card", "الاسم الأول على الكرت": "First name on the card", "الاسم الثاني على الكرت": "Second name on the card", "اطلبوا عرض سعر": "Get a quote", "اختاروا الحجم": "Pick your size", "كل حجم إله شكله. واللي بده إشي أصغر، في عنا كمان 5 مل.": "Each size has its own look. We also have 5 ml if you want something smaller.", "كرت توزيعة 8 مل بغطا ذهبي وفيونكة بإيد المضيفة": "An 8 ml favor card with a gold cap and bow in a hostess’s hand", "غطا ذهبي وفيونكة، على كرت بأساميكم.": "Gold cap and a bow, on a card with your names.", "بخاخ بغطا أسود أو ذهبي، على كرت بأساميكم.": "A spray with a black or gold cap, on a card with your names.", "مدرّج عطور 30 مل عليها تاغات بأسامي العرسان": "Tiers of 30 ml perfumes with the couple’s name tags", "قنينة زجاج ثقيل مع تاغ بأساميكم، وبتيجي مع كيسها.": "A heavy glass bottle with your name tag, and it comes with its bag.", "ضيفوها لطلبكم": "Add to your order", "كيس وشريطة لكل معزوم": "A bag and ribbon for every guest", "الـ 30 مل بتوصل بكيس أبيض أو أخضر، عليه الستيكر تبعكم. جاهزة للتقديم على طول.": "The 30 ml comes in a white or green bag with your sticker, ready to hand out.", "كيسين توزيعات بشريطة خضرا بإيد المضيفين": "Two favor bags with green ribbon held by the hosts", "من أعراسنا": "From our weddings", "توزيعات جهّزناها لعرسان قبلكم. اكبسوا على أي صورة لتكبر.": "Favors we made for other couples. Tap any photo to enlarge it.", "8 مل على الكرت": "8 ml on the card", "30 مل بإيد المعازيم": "30 ml in a guest’s hands", "أكياس توزيعات بشريطة خضرا على عربة جنب البركة بالليل": "Favor bags with green ribbon on a trolley by the pool at night", "كيس وعطر لكل معزوم": "A bag and a perfume for every guest", "ابعثولنا التاريخ والعدد والأسامي اللي بدكم ياها على الكرت.": "Send us the date, the quantity and the names you want on the card.", "منبعتلكم عرض السعر على واتساب، ومنرتّب التفاصيل سوا.": "We send your quote on WhatsApp and settle the details together.", "منكتب الأسامي ومنرتّب كل توزيعة بإيدينا، وبتوصلكم جاهزة.": "We write the names and put each favor together by hand, ready for you.", "عبّوا الطلب، ومنبعتلكم السعر على واتساب.": "Fill in the request and we’ll send the price on WhatsApp.", "اسمك": "Your name", "كم توزيعة بدكم من كل حجم؟": "How many favors of each size?", "أقل 8 مل": "Less 8 ml", "أكثر 8 مل": "More 8 ml", "عدد 8 مل": "8 ml quantity", "الأسامي على الكرت": "Names on the card", "خلّوا ريحة فرحتكم تضل معهم.": "Let the scent of your day stay with them.", "Ambere، توزيعات عطور للأعراس في الأردن": "Ambere, perfume wedding favors in Jordan", "كيف بنشتغل": "How it works", "كيف بنشتغل؟": "How it works"});
   let LANG = document.documentElement.lang === 'en' ? 'en' : 'ar';
   const L = s => (LANG === 'en' && EN[s]) || s;
   const SERVER_EN = [[/محجوز/, EN['هالتاريخ محجوز عنا. اختار تاريخ ثاني، أو تواصل معنا مباشرة.']], [/طلبات كثير/, 'Too many requests. Please try again shortly.'],
@@ -600,7 +465,7 @@
     }
     langHooks.forEach(f => { try { f(); } catch (e) {} });
   }
-  const SIZE_NAME = { '5':'5 مل', '10':'10 مل', '30':'30 مل' };
+  const SIZE_NAME = { '5':'5 مل', '8':'8 مل', '10':'10 مل', '30':'30 مل' };
   const sizeName = k => LANG === 'en' ? `${k} ml` : SIZE_NAME[k];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clean = v => String(v ?? '').trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
@@ -619,17 +484,15 @@
   }
   renderContacts(); langHooks.push(renderContacts);
 
-  /* ---------- the envelope opens once on arrival ---------- */
-
   /* ---------- the 3D favour: load only when its section is near ---------- */
   (function(){
     const stage = $('stage'); if (!stage || !('IntersectionObserver' in window)) return;
     let ok = false; try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
-    if (!ok) return;                                     // no WebGL: the still photo stays
+    if (!ok) { stage.classList.add('no3d'); return; }      // no WebGL: a photo takes its place
     const io = new IntersectionObserver(es => {
       if (!es[0].isIntersecting) return; io.disconnect();
-      import('./bottle.js').then(m => { return m.mount(stage, { reduced }); }).then(b => {
-        stage.bottle = b; const bar = $('sizes3d'); bar.hidden = false;
+      import('./bottle.js').then(m => { return m.mount(stage, { reduced, start: '8', bg: '#F2C9CF', near: innerWidth >= 960 ? 1.08 : 1.08, shift: () => innerWidth >= 960 ? 0 : LANG === 'en' ? -30 : 30, names: Object.fromEntries(Object.entries(cardInfo()).filter(x => x[1])) }); }).then(b => {
+        stage.bottle = b; if (b && $('c1').value + $('c2').value + $('date').value) b.setNames(cardInfo()); const bar = $('sizes3d'); bar.hidden = false;
         bar.addEventListener('click', async e => {
           const t = e.target.closest('[data-m]'); if (!t) return;
           const prev = bar.querySelector('[aria-pressed="true"]');
@@ -637,30 +500,10 @@
           try { await b.show(t.dataset.m); } catch (err) { if (t.getAttribute('aria-pressed') === 'true') { t.setAttribute('aria-pressed', 'false'); prev.setAttribute('aria-pressed', 'true'); } }
           t.classList.remove('busy');
         });
-      }).catch(() => {});
+      }).catch(() => stage.classList.add('no3d'));
     }, { rootMargin: '400px 0px' });
     io.observe(stage);
   })();
-
-  /* ---------- hero: the window opens to the edges as you scroll ---------- */
-  const heroEl = $('home'), stageH = heroEl.querySelector('.stage-h');
-  function heroFrame(){
-    const r = heroEl.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
-    const p = Math.min(1, Math.max(0, -r.top / (span * 0.7)));
-    stageH.style.setProperty('--p', p.toFixed(3));
-    const wide = innerWidth >= 960, k = 1 - p;
-    const top = wide ? 126 : innerHeight * 0.30, bot = wide ? 126 : innerHeight * 0.25, side = wide ? innerWidth * 0.32 : innerWidth * 0.11;
-    stageH.style.setProperty('--wt', (top * k).toFixed(1) + 'px'); stageH.style.setProperty('--wb', (bot * k).toFixed(1) + 'px'); stageH.style.setProperty('--ws', (side * k).toFixed(1) + 'px');
-  }
-  if (!reduced) { let tk = false; addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(() => { heroFrame(); tk = false; }); } }, { passive: true }); addEventListener('resize', heroFrame); heroFrame(); }
-
-  /* ---------- showcase: the same cards at three distances ---------- */
-  if ('IntersectionObserver' in window && !reduced) {
-    const fr = $('frame').querySelector('img');
-    const mo2 = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const d = en.target.dataset;
-      fr.style.setProperty('--z', d.z); fr.style.setProperty('--o', d.o); $('showCap').textContent = L(d.c); }), { rootMargin: '-45% 0px -45% 0px' });
-    document.querySelectorAll('.marks i').forEach(m => mo2.observe(m));
-  }
 
   /* ---------- gallery row: drag with a mouse, swipe with a finger ---------- */
   (function(){
@@ -676,15 +519,24 @@
   if (reduced || !('IntersectionObserver' in window)) rvs.forEach(el => el.classList.add('in'));
   else { const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } }), { threshold: .15 }); rvs.forEach(el => ro.observe(el)); }
 
-  /* ---------- reply card: the date carries into the form ---------- */
-  $('resDate').min = todayStr();
-  $('resForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const d = $('resDate').value;
-    if (d) { $('date').value = d; setErr('date', ''); checkDate(); saveDraft(); }
-    $('book').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    setTimeout(() => $(d ? 'name' : 'date').focus({ preventScroll: true }), reduced ? 0 : 450);
-  });
+  /* ---------- names: typed once, shown on the 3D card, the printed card and the form ---------- */
+  const AR_RE = /[\u0600-\u06ff]/;
+  const cardInfo = () => ({ a: $('c1').value.trim(), b: $('c2').value.trim(), date: $('date').value ? $('date').value.split('-').reverse().join('.') : '' });
+  let nameTimer = 0;
+  function syncCard(){
+    const c = cardInfo(), ar = AR_RE.test(c.a + c.b), a = c.a || (ar ? 'سامي' : 'Sami'), b = c.b || (ar ? 'ليلى' : 'Layla');
+    $('pcI').textContent = `${[...a][0].toUpperCase()} | ${[...b][0].toUpperCase()}`; $('pcN').textContent = ar ? `${a} و${b}` : `${a} & ${b}`; $('pcD').textContent = c.date || '20.06.2027';
+    $('pcI').parentElement.classList.toggle('ar', ar);
+    clearTimeout(nameTimer); nameTimer = setTimeout(() => { const st = $('stage').bottle; if (st) st.setNames(c); }, 160);
+  }
+  [['n1','c1'],['n2','c2'],['c1','n1'],['c2','n2']].forEach(([x, y]) => $(x).addEventListener('input', () => { $(y).value = $(x).value; syncCard(); saveDraft(); }));
+  $('namesForm').addEventListener('submit', e => { e.preventDefault(); $('book').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); setTimeout(() => $('name').focus({ preventScroll: true }), reduced ? 0 : 600); });
+
+  // "add to order": puts 100 of that size in the form and shows it
+  document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+    const q = $('q' + b.dataset.add); if (!q.value) q.value = 100; setErr('svc', ''); saveDraft();
+    $('qty').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => q.focus({ preventScroll: true }), reduced ? 0 : 600);
+  }));
 
   /* ---------- phone booking bar ---------- */
   if ('IntersectionObserver' in window) {
@@ -698,11 +550,7 @@
     const saver = reduced || (navigator.connection && navigator.connection.saveData);
     if (saver || !('IntersectionObserver' in window)) return;          // posters stay; clips still open in the viewer
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.2 });
-    document.querySelectorAll('#gallery video').forEach(v => { v.muted = true; io.observe(v); });
-    const hv = $('heroVid'); hv.muted = true;
-    hv.addEventListener('playing', () => hv.classList.add('on'), { once: true });
-    const go = () => { hv.src = innerWidth * Math.min(devicePixelRatio || 1, 2) > 900 && innerWidth >= 700 ? 'videos/station-1080.mp4' : 'videos/station-720.mp4'; io.observe(hv); };
-    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+    document.querySelectorAll('#gallery video,.bag-v').forEach(v => { v.muted = true; io.observe(v); });
   })();
 
   /* ---------- lightbox ---------- */
@@ -732,24 +580,6 @@
   lb.addEventListener('keydown', e => { const fwd = LANG === 'en' ? 'ArrowRight' : 'ArrowLeft', back = LANG === 'en' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === fwd) showLb(cur + 1); if (e.key === back) showLb(cur - 1); });
 
   /* ---------- booking form ---------- */
-  const cBooth = $('cBooth'), cGifts = $('cGifts');
-  const on = el => el.getAttribute('aria-pressed') === 'true';
-  function setPick(el, v){ el.setAttribute('aria-pressed', v); syncQty(); setErr('svc', ''); }
-  function syncQty(){
-    const open = on(cGifts);
-    $('qty').classList.toggle('on', open); $('qty').setAttribute('aria-hidden', !open);
-    $('qty').querySelectorAll('input,button').forEach(x => x.tabIndex = open ? 0 : -1);
-  }
-  cBooth.addEventListener('click', () => setPick(cBooth, !on(cBooth)));
-  cGifts.addEventListener('click', () => { setPick(cGifts, !on(cGifts)); if (on(cGifts)) setTimeout(() => $('q10').focus({ preventScroll: true }), 300); });
-  syncQty();
-
-  // CTAs that preselect a service
-  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
-    if (a.dataset.pick === 'booth') { setPick(cBooth, true); }
-    if (a.dataset.pick === 'gifts') { setPick(cGifts, true); }
-  }));
-
   // steppers
   $('qty').addEventListener('click', e => {
     const b = e.target.closest('[data-step]'); if (!b) return;
@@ -784,7 +614,7 @@
     if (map[key]) $(map[key]).setAttribute('aria-invalid', msg ? 'true' : 'false');
   }
   ['name','phone'].forEach(k => $(k).addEventListener('input', () => setErr(k, '')));
-  $('date').addEventListener('change', () => { setErr('date', ''); checkDate(); });
+  $('date').addEventListener('change', () => { setErr('date', ''); checkDate(); syncCard(); });
 
   let sbc = null;
   function getSb(){
@@ -800,13 +630,14 @@
   }
 
   function collect(){
-    const items = on(cGifts) ? ['q10','q30','q5']
+    const items = ['q5','q8','q10','q30']
       .map(id => ({ size: $(id).dataset.size, qty: parseInt(digits($(id).value), 10) || 0 }))
-      .filter(i => i.qty > 0) : [];
+      .filter(i => i.qty > 0);
+    const c = cardInfo(), onCard = c.a || c.b ? `${L('الأسامي على الكرت')}: ${[c.a, c.b].filter(Boolean).join(' & ')}` : '';
     return {
       name: $('name').value.trim(), phone: digits($('phone').value), wedding_date: $('date').value,
-      venue: $('venue').value.trim() || null, booth: on(cBooth), gifts: on(cGifts), items,
-      notes: $('notes').value.trim() || null
+      venue: $('venue').value.trim() || null, booth: false, items,
+      notes: [onCard, $('notes').value.trim()].filter(Boolean).join('\n').slice(0, 1000) || null
     };
   }
 
@@ -817,8 +648,7 @@
     if (!r.wedding_date) errs.push(['date', L('اختار تاريخ المناسبة.')]);
     else if (r.wedding_date < todayStr()) errs.push(['date', L('التاريخ لازم يكون اليوم أو بعده.')]);
     else if (dateState.day === r.wedding_date && dateState.full) errs.push(['date', L('هالتاريخ محجوز عنا. اختار تاريخ ثاني، أو تواصل معنا مباشرة.')]);
-    if (!r.booth && !r.gifts) errs.push(['svc', L('اختار خدمة وحدة على الأقل.')]);
-    else if (r.gifts && !r.items.length) errs.push(['svc', L('اكتب العدد التقريبي لحجم واحد على الأقل.')]);
+    if (!r.items.length) errs.push(['svc', L('اكتب العدد التقريبي لحجم واحد على الأقل.')]);
     else if (r.items.some(i => i.qty > 10000)) errs.push(['svc', L('العدد كبير كثير، تواصل معنا مباشرة.')]);
     return errs;
   }
@@ -832,7 +662,7 @@
     if (errs.length) {
       errs.forEach(([k, m]) => setErr(k, m));
       const first = errs[0][0];
-      (first === 'svc' ? (r.gifts ? $('q10') : cBooth) : $(first)).focus();
+      (first === 'svc' ? $('q10') : $(first)).focus();
       return;
     }
     if ($('website').value) return showDone(r);           // bot trap: pretend success
@@ -861,35 +691,33 @@
   });
 
   /* draft: keeps what the customer typed if they reload or switch apps (this tab only) */
-  const DRAFT = 'ambere-draft', DF = ['name','phone','date','venue','notes','q10','q30','q5'];
-  function saveDraft(){ try { const d = {}; DF.forEach(k => d[k] = $(k).value); d.booth = on(cBooth); d.gifts = on(cGifts); sessionStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {} }
+  const DRAFT = 'ambere-draft', DF = ['name','phone','date','venue','notes','q5','q8','q10','q30','c1','c2'];
+  function saveDraft(){ try { const d = {}; DF.forEach(k => d[k] = $(k).value); sessionStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {} }
   function clearDraft(){ try { sessionStorage.removeItem(DRAFT); } catch (e) {} }
   function loadDraft(){
     try {
       const d = JSON.parse(sessionStorage.getItem(DRAFT) || 'null'); if (!d) return;
       DF.forEach(k => { if (d[k]) $(k).value = d[k]; });
-      cBooth.setAttribute('aria-pressed', d.booth !== false); cGifts.setAttribute('aria-pressed', !!d.gifts); syncQty();
+      $('n1').value = $('c1').value; $('n2').value = $('c2').value; syncCard();
       if (d.date) checkDate();
     } catch (e) {}
   }
   $('form').addEventListener('input', saveDraft);
-  $('form').addEventListener('click', e => { if (e.target.closest('.pk,[data-step]')) setTimeout(saveDraft, 0); });
+  $('form').addEventListener('click', e => { if (e.target.closest('[data-step]')) setTimeout(saveDraft, 0); });
 
   let lastDone = null;
   function showDone(r, quiet){
     lastDone = r;
-    const services = [r.booth ? L('بوث التعطير والتبخير') : null, r.items.length ? L('توزيعات العطور') : null].filter(Boolean).join(' + ');
     const gifts = r.items.map(i => `${sizeName(i.size)} × ${i.qty}`).join(LANG === 'en' ? ', ' : '، ');
     $('summary').innerHTML = `
       <div><dt>${L('الاسم')}</dt><dd>${esc(r.name)}</dd></div>
       <div><dt>${L('التاريخ')}</dt><dd>${showDate(r.wedding_date)}</dd></div>
       ${r.venue ? `<div><dt>${L('المكان')}</dt><dd>${esc(r.venue)}</dd></div>` : ''}
-      <div><dt>${L('الخدمات')}</dt><dd>${services}</dd></div>
       ${gifts ? `<div><dt>${L('التوزيعات')}</dt><dd>${gifts}</dd></div>` : ''}`;
     if (cfg.WHATSAPP) {
       const text = LANG === 'en'
-        ? `Hi Ambere, I sent a booking request:\nName: ${r.name}\nDate: ${showDate(r.wedding_date)}${r.venue ? '\nVenue: ' + r.venue : ''}\nServices: ${services}${gifts ? '\nFavors: ' + gifts : ''}`
-        : `مرحبا Ambere، بعثت طلب حجز:\nالاسم: ${r.name}\nالتاريخ: ${showDate(r.wedding_date)}${r.venue ? '\nالمكان: ' + r.venue : ''}\nالخدمات: ${services}${gifts ? '\nالتوزيعات: ' + gifts : ''}`;
+        ? `Hi Ambere, I sent a booking request:\nName: ${r.name}\nDate: ${showDate(r.wedding_date)}${r.venue ? '\nVenue: ' + r.venue : ''}${gifts ? '\nFavors: ' + gifts : ''}`
+        : `مرحبا Ambere، بعثت طلب حجز:\nالاسم: ${r.name}\nالتاريخ: ${showDate(r.wedding_date)}${r.venue ? '\nالمكان: ' + r.venue : ''}${gifts ? '\nالتوزيعات: ' + gifts : ''}`;
       $('wa').href = `https://wa.me/${cfg.WHATSAPP}?text=${encodeURIComponent(text)}`;
       $('wa').hidden = false;
     }
@@ -932,9 +760,9 @@
   $('form').addEventListener('focusin', () => { if (!formStarted) { formStarted = true; track('form_start'); } });
   document.addEventListener('click', e => { if (e.target.closest('a[href*="wa.me"]')) track('whatsapp_click'); });
 
-  loadDraft();
+  syncCard(); loadDraft();
   $('again').addEventListener('click', () => {
-    clearDraft(); $('form').reset(); setPick(cBooth, true); setPick(cGifts, false); $('ok-date').textContent = ''; dateState = { day: '', full: false, checked: false };
+    clearDraft(); $('form').reset(); $('n1').value = $('n2').value = ''; syncCard(); $('ok-date').textContent = ''; dateState = { day: '', full: false, checked: false };
     $('done').hidden = true; $('form').hidden = false; $('wa').hidden = true; $('name').focus();
   });
 
@@ -946,6 +774,7 @@
     if ($('ok-date').textContent) checkDate();
     if (lastDone && !$('done').hidden) showDone(lastDone, true);
   });
+  langHooks.push(() => { const st = $('stage').bottle; if (st) st.resize(); });
   $('langBtn').addEventListener('click', () => applyLang(LANG === 'en' ? 'ar' : 'en', true));
   if (LANG === 'en') applyLang('en', false); else applyLang('ar', false);
 </script>
