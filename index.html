@@ -162,7 +162,7 @@
   .revs[hidden]{display:none}.revs::-webkit-scrollbar{display:none}
   .rev{flex:none;width:min(84vw,460px);scroll-snap-align:start;margin:0;background:var(--field);border-radius:var(--rad);padding:28px 24px;display:flex;flex-direction:column;gap:16px}
   .rev:nth-child(3n+2){background:var(--green);color:#fff}.rev:nth-child(3n){background:var(--surface)}
-  .rev blockquote{margin:0;font-size:clamp(18px,1.5vw,22px);line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+  .rev blockquote{margin:0;text-align:start;font-size:clamp(18px,1.5vw,22px);line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
   .rev figcaption{margin-top:auto;font-weight:700}
   .rev .st{display:flex;gap:3px;direction:ltr}.rev .st svg{width:20px;height:20px;fill:currentColor}
   .card.rev-form{margin-top:20px;max-width:620px;background:var(--field)}.rev-form .inp{background:#fff}.rev-form .privacy{color:var(--ink)}
@@ -774,7 +774,7 @@
     const star = $('revForm').querySelector('.stars svg').outerHTML; let list = [];
     const draw = () => {
       $('revs').hidden = !list.length;
-      $('revs').innerHTML = list.map(r => `<figure class="rev"><div class="st" role="img" aria-label="${esc(r.rating)} / 5">${star.repeat(Math.max(1, Math.min(5, r.rating | 0)))}</div><blockquote>${esc(r.body)}</blockquote><figcaption>${esc(r.name)}</figcaption></figure>`).join('');
+      $('revs').innerHTML = list.map(r => `<figure class="rev">${r.rating ? `<div class="st" role="img" aria-label="${esc(r.rating)} / 5">${star.repeat(Math.max(1, Math.min(5, r.rating | 0)))}</div>` : ''}<blockquote dir="auto">${esc(r.body)}</blockquote><figcaption>${esc(r.name)}</figcaption></figure>`).join('');
     };
     const load = async () => { const c = getSb(); if (!c) return; try { const { data, error } = await c.from('reviews').select('id,name,body,rating').eq('status', 'approved').order('created_at', { ascending: false }).limit(30); if (!error && Array.isArray(data)) { list = data; draw(); } } catch (e) {} };
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '900px 0px' }); io.observe($('reviews')); } else load();
