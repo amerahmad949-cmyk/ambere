@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@500&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/work/night-station-lit-960.webp" imagesrcset="images/work/night-station-lit-480.webp 480w, images/work/night-station-lit-960.webp 960w" imagesizes="100vw">
+<link rel="preload" as="image" href="images/work/new-station-960.webp" imagesrcset="images/work/new-station-480.webp 480w, images/work/new-station-960.webp 960w" imagesizes="100vw">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -81,6 +81,8 @@
   .stage-h{position:sticky;top:0;height:100svh;overflow:hidden}
   .win{position:absolute;inset:0;clip-path:inset(var(--wt,30svh) var(--ws,11vw) var(--wb,25svh) var(--ws,11vw));will-change:clip-path}
   .win img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(calc(1.12 - var(--p,0) * .12))}
+  .win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(calc(1.12 - var(--p,0) * .12));opacity:0;transition:opacity 1s var(--ease)}
+  .win video.on{opacity:1}
   .hero-head{position:absolute;inset:92px var(--m) auto;margin:0;font-size:10vw;line-height:1.1;opacity:calc(1 - var(--p,0) * 2.2)}
   [lang="en"] .hero-head{font-size:9vw;line-height:1}
   .hero-foot{position:absolute;inset:auto var(--m) 22px;opacity:calc(1 - var(--p,0) * 2.2)}
@@ -89,7 +91,7 @@
   .reply label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
   .reply input{width:100%;min-height:52px;background:var(--paper);border:0;padding:12px;font:500 16px var(--sans);color:var(--ink);border-radius:0;color-scheme:light}
   .reply input:focus{outline:2px solid var(--accent);outline-offset:0}
-  .hero-cap{position:absolute;inset:auto var(--m) 22px;margin:0;color:var(--paper);font-size:15px;opacity:calc(var(--p,0) * 2 - 1);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .hero-cap{position:absolute;bottom:22px;inset-inline-start:var(--m);margin:0;color:var(--paper);font-size:15px;padding:6px 12px;background:rgba(17,17,17,.62);opacity:calc(var(--p,0) * 2 - 1)}
 
   /* ---------- showcase: one frame, three distances ---------- */
   .showc{position:relative;height:300vh}
@@ -142,6 +144,9 @@
   .g{flex:1;min-height:0;display:block;padding:0;border:0;background:var(--surface);cursor:zoom-in;overflow:hidden;position:relative}
   .g img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
   .g:hover img{transform:scale(1.04)}
+  .g video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .g .play{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;background:var(--bg);display:grid;place-items:center}
+  .g .play::after{content:'';border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
   .g figcaption{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;color:var(--paper);font-size:14px;text-align:start;background:linear-gradient(transparent,rgba(17,17,17,.6))}
   .row-hint{margin:14px var(--m) 0;font-size:14px;color:var(--muted)}
 
@@ -150,6 +155,8 @@
   .lb::backdrop{background:rgba(17,17,17,.95)}
   .lb-in{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 16px 24px}
   .lb img{max-width:min(92vw,760px);max-height:calc(100vh - 160px);width:auto;height:auto;object-fit:contain}
+  .lb video{max-width:min(92vw,760px);max-height:calc(100vh - 160px);width:auto;height:auto}
+  .lb [hidden]{display:none}
   .lb p{color:var(--bg);margin:14px 0 0;text-align:center;font-size:15px}
   .lb button{position:absolute;display:grid;place-items:center;border:0;background:var(--bg);color:var(--ink);width:48px;height:48px;cursor:pointer}
   .lb button:hover{background:var(--accent)}
@@ -255,6 +262,7 @@
   @media (min-width:600px){ .row2{grid-template-columns:1fr 1fr} }
   @media (min-width:960px){
     .links{display:flex}
+    .win img,.win video{object-position:50% calc(53% + var(--p,0) * 21%)}
     .win{clip-path:inset(var(--wt,126px) var(--ws,32vw) var(--wb,126px) var(--ws,32vw))}
     .hero-head{inset:auto auto 50% var(--m);transform:translateY(50%);font-size:clamp(56px,6.6vw,104px);max-width:26vw;inset-inline-start:var(--m);inset-inline-end:auto}
     [lang="en"] .hero-head{font-size:clamp(52px,5.6vw,92px)}
@@ -313,7 +321,8 @@
 <section class="hero" id="home">
   <div class="stage-h">
     <div class="win" id="win">
-      <img src="images/work/night-station-lit-960.webp" srcset="images/work/night-station-lit-480.webp 480w, images/work/night-station-lit-960.webp 960w" sizes="100vw" width="960" height="1280" fetchpriority="high" alt="بوث Ambere المضاء بالليل بمدخل حفلة عرس، وعليه عطور وتوزيعات وشموع">
+      <img src="images/work/new-station-960.webp" srcset="images/work/new-station-480.webp 480w, images/work/new-station-960.webp 960w" sizes="100vw" width="960" height="1707" fetchpriority="high" alt="بوث Ambere المضاء بالليل بمدخل حفلة عرس، وعليه عطور وتوزيعات وشموع">
+      <video id="heroVid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
     </div>
     <h1 class="hero-head r">ريحة فرحتكم بتضل</h1>
     <div class="hero-foot">
@@ -349,7 +358,7 @@
   <p class="lead rv d1">منستقبل معازيمكم على مدخل القاعة بالعطر والبخور، ومنقدّم التوزيعات من نفس البوث، بتفاصيل على ذوقكم.</p>
   <div class="about-grid">
     <figure class="wide rv">
-      <img src="images/work/night-tiered-favors-960.webp" srcset="images/work/night-tiered-favors-480.webp 480w, images/work/night-tiered-favors-960.webp 960w" sizes="(min-width: 960px) 64vw, 100vw" width="960" height="1280" loading="lazy" decoding="async" alt="مدرّج توزيعات عطور بأغطية ذهبية جنب ورد أبيض ولمبة مضاءة على البوث">
+      <img src="images/work/new-tiers-garden-960.webp" srcset="images/work/new-tiers-garden-480.webp 480w, images/work/new-tiers-garden-960.webp 960w" sizes="(min-width: 960px) 64vw, 100vw" width="960" height="1278" loading="lazy" decoding="async" alt="مدرّج عطور توزيعات جنب ورد أبيض ولمبة ذهبية وشمعة على البوث بحديقة">
       <p>إحنا فريق صغير بيحب التفاصيل. منكتب أسامي العرسان وتاريخ فرحتهم على كل كرت، ومنرتّب كل توزيعة بإيدينا، لأنه ريحة الفرح بتضل بالذاكرة.</p>
     </figure>
     <div class="tile rv d1">
@@ -375,7 +384,7 @@
     </div>
     <div>
     <figure class="stage" id="stage" tabindex="0" role="img" aria-label="مجسّم توزيعة العطر بالحجم اللي اخترتوه، بتقدروا تلفّوه">
-      <img class="stage-still" src="images/work/night-bottles-lamp-960.webp" srcset="images/work/night-bottles-lamp-480.webp 480w, images/work/night-bottles-lamp-960.webp 960w" sizes="(min-width: 960px) 56vw, 100vw" width="960" height="1280" loading="lazy" decoding="async" alt="">
+      <img class="stage-still" src="images/work/new-bottles-bow-960.webp" srcset="images/work/new-bottles-bow-480.webp 480w, images/work/new-bottles-bow-960.webp 960w" sizes="(min-width: 960px) 56vw, 100vw" width="960" height="1137" loading="lazy" decoding="async" alt="">
       <figcaption class="hint"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span>اسحبوا لتلفّوها</span></figcaption>
     </figure>
     <div class="sizes" id="sizes3d" role="group" aria-label="حجم التوزيعة" hidden>
@@ -391,28 +400,56 @@
     <h2 class="h2 r rv">من ليالي أعراسنا</h2>
     <p class="lead rv d1">كل مناسبة إلها تفاصيلها، وهي بعض الشغلات اللي جهّزناها بكل حب.</p>
   </div>
-  <div class="row" id="gallery" tabindex="0" aria-label="صور من أعراسنا، اسحبوا لتشوفوا أكثر">
-    <div class="mod tall"><button type="button" class="g" data-src="images/work/night-card-hand-960.webp"><img src="images/work/night-card-hand-960.webp" srcset="images/work/night-card-hand-480.webp 480w, images/work/night-card-hand-960.webp 960w" sizes="(min-width: 960px) 36vw, 72vw" width="960" height="1280" loading="lazy" decoding="async" alt="مضيفة بقفاز دانتيل ماسكة كرت توزيعة عليه حرفين العرسان وتاريخ الفرح"><figcaption>كرت التوزيعة بإيد المضيفة</figcaption></button></div>
-    <div class="mod pair">
-      <button type="button" class="g" data-src="images/work/night-bags-pool-960.webp"><img src="images/work/night-bags-pool-960.webp" srcset="images/work/night-bags-pool-480.webp 480w, images/work/night-bags-pool-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="أكياس توزيعات بشريطة خضرا وعطور، بإيد المضيفين جنب البركة بالليل"><figcaption>توزيعات العطور جنب البركة</figcaption></button>
-      <button type="button" class="g" data-src="images/work/night-cards-rack-960.webp"><img src="images/work/night-cards-rack-960.webp" srcset="images/work/night-cards-rack-480.webp 480w, images/work/night-cards-rack-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="كروت توزيعات عطر مرتبة على ستاند شفاف"><figcaption>كروت التوزيعات على الستاند</figcaption></button>
+  <div class="row" id="gallery" tabindex="0" aria-label="صور وفيديوهات من مناسباتنا، اسحبوا لتشوفوا أكثر">
+    <div class="mod tall">
+      <button type="button" class="g clip" data-video="videos/guests-station.mp4" data-poster="images/work/clip-guests-station.webp" aria-label="فيديو: معازيم بيجربوا العطور على بوث Ambere"><video src="videos/guests-station.mp4" poster="images/work/clip-guests-station.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>معازيم بيجربوا العطور</figcaption></button>
     </div>
-    <div class="mod wide"><button type="button" class="g" data-src="images/work/night-bottles-lamp-960.webp"><img src="images/work/night-bottles-lamp-960.webp" srcset="images/work/night-bottles-lamp-480.webp 480w, images/work/night-bottles-lamp-960.webp 960w" sizes="(min-width: 960px) 70vw, 88vw" width="960" height="1280" loading="lazy" decoding="async" alt="عطور سودا على مدرّج شفاف جنب لمبة مضاءة وورد أبيض بحديقة بالليل" style="object-position:50% 55%"><figcaption>عطور البوث تحت الضو</figcaption></button></div>
-    <div class="mod pair">
-      <button type="button" class="g" data-src="images/work/night-bag-hand-960.webp"><img src="images/work/night-bag-hand-960.webp" srcset="images/work/night-bag-hand-480.webp 480w, images/work/night-bag-hand-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="كيس توزيعة أبيض بحلقة خشب وشريطة خضرا"><figcaption>كيس التوزيعة بشريطته</figcaption></button>
-      <button type="button" class="g" data-src="images/work/night-bag-pool-960.webp"><img src="images/work/night-bag-pool-960.webp" srcset="images/work/night-bag-pool-480.webp 480w, images/work/night-bag-pool-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="مضيف ماسك كيس توزيعة بجنب بركة مضاءة"><figcaption>جاهزة للمعازيم</figcaption></button>
+    <div class="mod tall">
+      <button type="button" class="g" data-src="images/work/new-card-an-1440.webp"><img src="images/work/new-card-an-960.webp" srcset="images/work/new-card-an-480.webp 480w, images/work/new-card-an-960.webp 960w, images/work/new-card-an-1440.webp 1440w" sizes="(min-width: 960px) 36vw, 72vw" width="960" height="1280" loading="lazy" decoding="async" alt="مضيفة بقفاز دانتيل ماسكة كرت توزيعة عليه حرفين العرسان وتاريخ الفرح"><figcaption>كرت التوزيعة بإيد المضيفة</figcaption></button>
     </div>
-    <div class="mod tall"><button type="button" class="g" data-src="images/work/night-bags-trolley-960.webp"><img src="images/work/night-bags-trolley-960.webp" srcset="images/work/night-bags-trolley-480.webp 480w, images/work/night-bags-trolley-960.webp 960w" sizes="(min-width: 960px) 36vw, 72vw" width="960" height="1280" loading="lazy" decoding="async" alt="عربة عليها أكياس توزيعات، والمضيفة بتقدّم واحد، وخلفها البركة والأضواء"><figcaption>التوزيعات على العربة</figcaption></button></div>
-    <div class="mod wide"><button type="button" class="g" data-src="images/work/station-bottles-wide-1440.webp"><img src="images/work/station-bottles-wide-960.webp" srcset="images/work/station-bottles-wide-480.webp 480w, images/work/station-bottles-wide-960.webp 960w" sizes="(min-width: 960px) 70vw, 88vw" width="960" height="1280" loading="lazy" decoding="async" alt="تشكيلة عطور البوث على ستاندات بين النباتات والشموع"><figcaption>تفاصيل البوث</figcaption></button></div>
+    <div class="mod pair">
+      <button type="button" class="g" data-src="images/work/new-bags-couple-1440.webp"><img src="images/work/new-bags-couple-960.webp" srcset="images/work/new-bags-couple-480.webp 480w, images/work/new-bags-couple-960.webp 960w, images/work/new-bags-couple-1440.webp 1440w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="مضيف ومضيفة ماسكين أكياس توزيعات بشريطة خضرا"><figcaption>توزيعات العطور بأكياسها</figcaption></button>
+      <button type="button" class="g" data-src="images/work/new-bottles-bow-960.webp"><img src="images/work/new-bottles-bow-960.webp" srcset="images/work/new-bottles-bow-480.webp 480w, images/work/new-bottles-bow-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1137" loading="lazy" decoding="async" alt="قناني عطر 30 مل بغطا أسود وفيونكة بيضا"><figcaption>30 مل بفيونكة بيضا</figcaption></button>
+    </div>
+    <div class="mod wide">
+      <button type="button" class="g" data-src="images/work/new-tiers-hall-1440.webp"><img src="images/work/new-tiers-hall-960.webp" srcset="images/work/new-tiers-hall-480.webp 480w, images/work/new-tiers-hall-960.webp 960w, images/work/new-tiers-hall-1440.webp 1440w" sizes="(min-width: 960px) 70vw, 88vw" width="960" height="1280" loading="lazy" decoding="async" alt="مدرّج عطور 30 مل عليها تاغات بأسامي العرسان، جنب ورد ولمبة ذهبية وشموع" style="object-position:50% 62%"><figcaption>30 مل بتاغات الأسامي</figcaption></button>
+    </div>
+    <div class="mod tall">
+      <button type="button" class="g clip" data-video="videos/perfumes-hands.mp4" data-poster="images/work/clip-perfumes-hands.webp" aria-label="فيديو: قنينتين عطر بإيد معزومة"><video src="videos/perfumes-hands.mp4" poster="images/work/clip-perfumes-hands.webp" width="720" height="986" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>عطور البوث عن قرب</figcaption></button>
+    </div>
+    <div class="mod pair">
+      <button type="button" class="g" data-src="images/work/new-card-basket-960.webp"><img src="images/work/new-card-basket-960.webp" srcset="images/work/new-card-basket-480.webp 480w, images/work/new-card-basket-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1322" loading="lazy" decoding="async" alt="كرت توزيعة بعطر زهري بإيد المضيفة، وجنبها سلة كروت"><figcaption>كروت التوزيعات بالسلة</figcaption></button>
+      <button type="button" class="g" data-src="images/work/new-bags-perfumes-960.webp"><img src="images/work/new-bags-perfumes-960.webp" srcset="images/work/new-bags-perfumes-480.webp 480w, images/work/new-bags-perfumes-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="كيسين توزيعات وعطرين بإيد المضيفين جنب البركة بالليل"><figcaption>توزيعات العطور جنب البركة</figcaption></button>
+    </div>
+    <div class="mod tall">
+      <button type="button" class="g" data-src="images/work/new-hostess-trolley-1440.webp"><img src="images/work/new-hostess-trolley-960.webp" srcset="images/work/new-hostess-trolley-480.webp 480w, images/work/new-hostess-trolley-960.webp 960w, images/work/new-hostess-trolley-1440.webp 1440w" sizes="(min-width: 960px) 36vw, 72vw" width="960" height="1280" loading="lazy" decoding="async" alt="عربة عليها أكياس توزيعات، والمضيفة بتقدّم واحد، وخلفها البركة والأضواء"><figcaption>التوزيعات على العربة</figcaption></button>
+    </div>
+    <div class="mod wide">
+      <button type="button" class="g" data-src="images/work/new-trolley-station-960.webp"><img src="images/work/new-trolley-station-960.webp" srcset="images/work/new-trolley-station-480.webp 480w, images/work/new-trolley-station-960.webp 960w" sizes="(min-width: 960px) 70vw, 88vw" width="960" height="1280" loading="lazy" decoding="async" alt="عربة أكياس التوزيعات جنب بوث مضاء عليه مدرّج عطور بحديقة بالليل" style="object-position:50% 70%"><figcaption>البوث والتوزيعات بالحديقة</figcaption></button>
+    </div>
+    <div class="mod tall">
+      <button type="button" class="g clip" data-video="videos/guests-queue.mp4" data-poster="images/work/clip-guests-queue.webp" aria-label="فيديو: معازيم حوالين بوث Ambere المضاء بالحديقة"><video src="videos/guests-queue.mp4" poster="images/work/clip-guests-queue.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>على مدخل الحفلة</figcaption></button>
+    </div>
+    <div class="mod pair">
+      <button type="button" class="g" data-src="images/work/new-bottle-tag-960.webp"><img src="images/work/new-bottle-tag-960.webp" srcset="images/work/new-bottle-tag-480.webp 480w, images/work/new-bottle-tag-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="قنينة عطر 30 مل عليها تاغ بأسامي العرسان"><figcaption>تاغ بأساميكم</figcaption></button>
+      <button type="button" class="g" data-src="images/work/new-trolley-night-960.webp"><img src="images/work/new-trolley-night-960.webp" srcset="images/work/new-trolley-night-480.webp 480w, images/work/new-trolley-night-960.webp 960w" sizes="(min-width: 960px) 30vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="عربة بأربع رفوف مليانة أكياس توزيعات"><figcaption>جاهزة للمعازيم</figcaption></button>
+    </div>
+    <div class="mod tall">
+      <button type="button" class="g" data-src="images/work/new-card-black-1440.webp"><img src="images/work/new-card-black-960.webp" srcset="images/work/new-card-black-480.webp 480w, images/work/new-card-black-960.webp 960w, images/work/new-card-black-1440.webp 1440w" sizes="(min-width: 960px) 36vw, 72vw" width="960" height="1280" loading="lazy" decoding="async" alt="كرت توزيعة 10 مل بغطا أسود وعطر زهري بإيد المضيفة"><figcaption>10 مل على الكرت</figcaption></button>
+    </div>
+    <div class="mod tall">
+      <button type="button" class="g clip" data-video="videos/perfumes-sign.mp4" data-poster="images/work/clip-perfumes-sign.webp" aria-label="فيديو: تشكيلة عطور البوث قدام الشعار المضوي"><video src="videos/perfumes-sign.mp4" poster="images/work/clip-perfumes-sign.webp" width="720" height="1280" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span><figcaption>تشكيلة عطور البوث</figcaption></button>
+    </div>
   </div>
-  <p class="row-hint">اسحبوا الصور يمين وشمال، واكبسوا على أي صورة لتكبر.</p>
+  <p class="row-hint">اسحبوا يمين وشمال، واكبسوا على أي صورة أو فيديو ليكبر.</p>
 </section>
 
 <dialog class="lb" id="lb" aria-label="عرض الصورة">
   <div class="lb-in">
     <button class="x" type="button" id="lbClose" aria-label="سكّر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <button class="prev" type="button" id="lbPrev" aria-label="الصورة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
-    <img id="lbImg" src="images/work/night-card-hand-960.webp" loading="lazy" decoding="async" alt="">
+    <img id="lbImg" src="images/work/new-card-an-960.webp" loading="lazy" decoding="async" alt="">
+    <video id="lbVid" controls loop playsinline muted hidden></video>
     <p id="lbCap"></p>
     <button class="next" type="button" id="lbNext" aria-label="الصورة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
   </div>
@@ -421,9 +458,9 @@
 <!-- ================= HOW: one verb at a time ================= -->
 <section id="how">
   <div class="how-head"><h2 class="h2 r rv">كيف بنشتغل؟</h2></div>
-  <div class="verb"><img src="images/work/night-card-hand-960.webp" sizes="100vw" srcset="images/work/night-card-hand-480.webp 480w, images/work/night-card-hand-960.webp 960w" width="960" height="1280" loading="lazy" decoding="async" alt="" style="object-position:50% 40%"><p class="w r">احكولنا</p><p>ابعثولنا التاريخ والمكان والخدمة اللي بتفكروا فيها.</p></div>
-  <div class="verb"><img src="images/work/night-tiered-favors-960.webp" sizes="100vw" srcset="images/work/night-tiered-favors-480.webp 480w, images/work/night-tiered-favors-960.webp 960w" width="960" height="1280" loading="lazy" decoding="async" alt=""><p class="w r">منتفق</p><p>منراجع طلبكم وبنتواصل معكم عشان نرتّب التفاصيل المناسبة.</p></div>
-  <div class="verb"><img src="images/work/night-bags-trolley-960.webp" sizes="100vw" srcset="images/work/night-bags-trolley-480.webp 480w, images/work/night-bags-trolley-960.webp 960w" width="960" height="1280" loading="lazy" decoding="async" alt="" style="object-position:50% 60%"><p class="w r">منجهّز</p><p>بعد تأكيد التفاصيل، منرتّب التجهيزات حسب الاتفاق.</p></div>
+  <div class="verb"><img src="images/work/new-card-basket-960.webp" srcset="images/work/new-card-basket-480.webp 480w, images/work/new-card-basket-960.webp 960w" sizes="100vw" width="960" height="1322" loading="lazy" decoding="async" alt="" style="object-position:50% 80%"><p class="w r">احكولنا</p><p>ابعثولنا التاريخ والمكان والخدمة اللي بتفكروا فيها.</p></div>
+  <div class="verb"><img src="images/work/new-tiers-hall-960.webp" srcset="images/work/new-tiers-hall-480.webp 480w, images/work/new-tiers-hall-960.webp 960w, images/work/new-tiers-hall-1440.webp 1440w" sizes="100vw" width="960" height="1280" loading="lazy" decoding="async" alt="" style="object-position:50% 60%"><p class="w r">منتفق</p><p>منراجع طلبكم وبنتواصل معكم عشان نرتّب التفاصيل المناسبة.</p></div>
+  <div class="verb"><img src="images/work/new-bags-pool-960.webp" srcset="images/work/new-bags-pool-480.webp 480w, images/work/new-bags-pool-960.webp 960w, images/work/new-bags-pool-1440.webp 1440w" sizes="100vw" width="960" height="1280" loading="lazy" decoding="async" alt="" style="object-position:50% 45%"><p class="w r">منجهّز</p><p>بعد تأكيد التفاصيل، منرتّب التجهيزات حسب الاتفاق.</p></div>
 </section>
 
 <!-- ================= QUOTE: a card on a photograph ================= -->
@@ -432,7 +469,7 @@
     <h2 class="h2 r rv">اطلب عرض سعر</h2>
     <p class="lead rv d1">احكيلنا عن مناسبتك، ومنبعتلك عرض السعر على واتساب.</p>
   </div>
-  <figure class="book-photo"><img src="images/work/night-bags-pool-960.webp" srcset="images/work/night-bags-pool-480.webp 480w, images/work/night-bags-pool-960.webp 960w" sizes="100vw" width="960" height="1280" loading="lazy" decoding="async" alt=""></figure>
+  <figure class="book-photo"><img src="images/work/new-hostess-trolley-960.webp" srcset="images/work/new-hostess-trolley-480.webp 480w, images/work/new-hostess-trolley-960.webp 960w, images/work/new-hostess-trolley-1440.webp 1440w" sizes="100vw" width="960" height="1280" loading="lazy" decoding="async" alt=""></figure>
   <div class="card">
     <p class="card-t r">بطاقة الرد</p>
       <form id="form" novalidate>
@@ -462,11 +499,11 @@
           <span class="lbl" id="svcLbl">شو الخدمات اللي بدك ياها؟</span>
           <div class="pick">
             <button type="button" class="pk" id="cBooth" aria-pressed="true">
-              <img src="images/work/night-station-lit-480.webp" alt="" width="480" height="640" loading="lazy" decoding="async" style="object-position:50% 70%">
+              <img src="images/work/new-station-480.webp" alt="" width="480" height="640" loading="lazy" decoding="async" style="object-position:50% 70%">
               <span class="t"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><span><b>بوث التعطير والتبخير</b><small>على مدخل القاعة</small></span></span>
             </button>
             <button type="button" class="pk" id="cGifts" aria-pressed="false">
-              <img src="images/work/night-card-hand-480.webp" alt="" width="480" height="640" loading="lazy" decoding="async" style="object-position:50% 45%">
+              <img src="images/work/new-card-an-480.webp" alt="" width="480" height="640" loading="lazy" decoding="async" style="object-position:50% 45%">
               <span class="t"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><span><b>توزيعات العطور</b><small>5 · 10 · 30 مل</small></span></span>
             </button>
           </div>
@@ -525,6 +562,7 @@
 
   /* ================= i18n (Arabic default, English optional) ================= */
   const EN = { "من أحد أعراسنا": "From one of our weddings", "من إلنا لإلكم": "From us to you", "إحنا فريق صغير بيحب التفاصيل. منكتب أسامي العرسان وتاريخ فرحتهم على كل كرت، ومنرتّب كل توزيعة بإيدينا، لأنه ريحة الفرح بتضل بالذاكرة.": "We’re a small team that loves the details. We write the couple’s names and date on every card and arrange every favor by hand, because the scent of a happy day stays in the memory.", "— فريق Ambere": "— The Ambere team", "سلة قش فيها توزيعات عطور على كروت مكتوب عليها الأسامي": "A straw basket of perfume favors on name cards", "اطلب عرض سعر": "Get a Quote", "اطلب عرض سعر للبوث": "Get a Quote for the Station", "اطلب عرض سعر للتوزيعات": "Get a Quote for Favors", "احكيلنا عن مناسبتك، ومنبعتلك عرض السعر على واتساب.": "Tell us about your event and we’ll send you a quote on WhatsApp.", "ابعث طلب عرض السعر": "Send Quote Request", "شكراً إلكم! رح نبعتلكم عرض السعر على واتساب بأقرب وقت.": "Thank you! We’ll send you a quote on WhatsApp soon.", "Ambere | بوث عطور وتوزيعات أعراس في الأردن": "Ambere | Wedding Perfume Station & Favors in Jordan", "مع Ambere، خلّوا فرحتكم مميّزة مع بوث التعطير والتبخير وتوزيعات العطور للأعراس والمناسبات، بتفاصيل على ذوقكم.": "Make your wedding unforgettable with Ambere: a perfume and incense station for your guests, and personalized perfume favors made your way.", "بوث تعطير وتبخير للأعراس، وتوزيعات عطور بتفاصيل على ذوقكم.": "A perfume and incense station for weddings, plus personalized perfume favors.", "بوث Ambere المضاء بمدخل القاعة": "The illuminated Ambere station at a venue entrance", "انتقل لفورم الحجز": "Skip to booking form", "Ambere — الرئيسية": "Ambere — Home", "القائمة": "Menu", "القائمة الرئيسية": "Main menu", "الرئيسية": "Home", "خدماتنا": "Services", "معرض أعمالنا": "Our Work", "كيف بنشتغل": "How It Works", "الأسعار": "Prices", "احجز مناسبتك": "Book Your Event", "خلّي ريحة فرحتك تضل بذاكرة المعازيم": "Let your celebration linger in every guest’s memory", "بوث تعطير وتبخير للأعراس، وتوزيعات عطور بتفاصيل على ذوقكم، لتكون كل فرحة إلها ذكرى حلوة.": "A perfume and incense station for weddings, and perfume favors styled your way, so every celebration leaves a beautiful memory.", "شوف شغلنا": "See Our Work", "بوث تعطير وتبخير": "Perfume & incense station", "توزيعات عطور 10 و30 مل": "10 & 30 ml perfume favors", "بوث Ambere المضاء بمدخل القاعة، وعليه عطور وتوزيعات وشموع وورد": "The illuminated Ambere station at a venue entrance, with perfumes, favors, candles and flowers", "يد بقفاز دانتيل ماسكة عطر توزيعات على كرت مكتوب عليه الاسم وتاريخ المناسبة": "A lace-gloved hand holding a perfume favor on a card printed with the name and event date", "شو منقدّم إلكم؟": "What We Offer", "من البوث للتوزيعات، منرتّب التفاصيل اللي بتخلّي مناسبتكم مميّزة.": "From the station to the favors, we take care of the details that make your event special.", "بوث التعطير والتبخير": "Perfume & Incense Station", "منستقبل معازيمكم بتجربة عطرية مميّزة، بتضيف لمسة حلوة على أجواء الفرح.": "We welcome your guests with a refined fragrance experience that adds a beautiful touch to the celebration.", "تعطير وتبخير المعازيم على المدخل": "Perfume and incense for guests at the entrance", "بتقدر تجمعه مع توزيعات العطور بنفس الحجز": "Can be combined with perfume favors in the same booking", "احجز بوث العطور": "Book the Station", "توزيعات العطور": "Perfume Favors", "توزيعات عطر بتفاصيل على ذوقكم، مع أسماء وتاريخ مناسبتكم، لتضل ذكرى حلوة عند معازيمكم.": "Perfume favors styled your way, with your names and event date, a lovely keepsake for your guests.", "مل": "ml", "شوف التوزيعات": "See the Favors", "الأحجام المتوفرة": "Available sizes", "يد بقفاز دانتيل بتقدّم عطر قدام بوث Ambere، وعلى البوث شموع وعطور ومبخرة": "A lace-gloved hand presenting a perfume at the Ambere station, with candles, perfumes and an incense burner", "عطور البوث معروضة على ستاندات سودا جنب الشموع": "Station perfumes displayed on black stands beside candles", "عطر توزيعات على كرت أبيض بشريطة، مكتوب عليه الاسم وتاريخ المناسبة، وخلفه سلة توزيعات": "A perfume favor on a white card with a ribbon, printed with the name and event date, with a basket of favors behind", "سلة قش مليانة توزيعات عطور على كروت بيضا مكتوب عليها الاسم": "A woven basket full of perfume favors on white name cards", "التوزيعات والأسعار": "Favors & Prices", "توزيعات بتشبه فرحتكم": "Favors That Feel Like You", "عطور وتفاصيل على ذوقكم، بتخلّي لكل فرحة ذكرى حلوة.": "Perfumes and details made to your taste, so every celebration leaves a sweet memory.", "توزيعات عطر 10 مل": "10 ml Perfume Favors", "توزيعات عطر 30 مل": "30 ml Perfume Favors", "للحبة": "per piece", "عطر مع كرت باسم العروسين وتاريخ المناسبة، بتفاصيل بسيطة ومرتبة.": "A perfume with a card bearing the couple’s names and event date, simple and elegant.", "قنينة عطر مع تاغ مميّز عليه أسماء العروسين وتاريخ فرحتهم.": "A perfume bottle with a special tag bearing the couple’s names and their wedding date.", "بدي أطلب توزيعات": "Order Favors", "عطر توزيعات على كرت أبيض بشريطة مكتوب عليه الاسم وتاريخ المناسبة": "A perfume favor on a white card with a ribbon, printed with the name and event date", "قناني عطر توزيعات مربوط عليها تاغ معلّق مكتوب عليه أسماء العروسين وتاريخ العرس": "Perfume favor bottles with hanging tags bearing the couple’s names and wedding date", "شوفوا شغلنا": "Our Work", "كل مناسبة إلها تفاصيلها، وهي بعض الشغلات اللي جهّزناها بكل حب.": "Every event has its own details. Here are some of the setups we prepared with love.", "تصنيف الصور": "Filter photos", "كل الأعمال": "All Work", "بوث العطور": "Perfume Station", "توزيعات 10 مل": "10 ml Favors", "توزيعات 30 مل": "30 ml Favors", "توزيعات مرتّبة على البوث بكروت أسماء العروسين": "Favors arranged on the station with the couple’s name tags", "عطور البوث على الستاندات": "Station perfumes on their stands", "التوزيعات جاهزة للمعازيم على مدخل القاعة": "Favors ready for guests at the venue entrance", "توزيعات مخصصة بالاسم": "Personalized name favors", "شموع وبخور وتفاصيل الكروت": "Candles, incense and card details", "كرت مخصص بالاسم وتاريخ المناسبة": "A card personalized with the name and event date", "تقديم التوزيعات للمعازيم": "Presenting favors to guests", "تفاصيل البوث": "Station details", "اكبس على أي صورة لتشوفها أكبر": "Tap any photo to view it larger", "مدرّج توزيعات عطور بكروت أسماء العروسين، وخلفه شموع وعطور على البوث": "Tiered perfume favors with the couple’s name tags, with candles and perfumes on the station behind", "عطور معروضة على ستاندات سودا على البوث": "Perfumes displayed on black stands on the station", "ضيفة ماسكة صينية توزيعات عطور جنب بوث Ambere المضاء بالقاعة": "A guest holding a tray of perfume favors beside the illuminated Ambere station", "سلة قش مليانة توزيعات عطور على كروت بيضا بشرايط": "A woven basket full of perfume favors on white cards with ribbons", "شموع مضاءة ومبخرة سوداء جنب مدرّج عطور التوزيعات": "Lit candles and a black incense burner beside the tiered perfume favors", "يد بقفاز دانتيل ماسكة عطر توزيعات على كرت بالاسم والتاريخ": "A lace-gloved hand holding a perfume favor on a name-and-date card", "تقديم عطر توزيعات للمعازيم قدام البوث": "Presenting a perfume favor to guests in front of the station", "تشكيلة عطور البوث على ستاندات بين النباتات والشموع": "The station’s perfume selection on stands among plants and candles", "عرض الصورة": "Photo viewer", "سكّر": "Close", "الصورة السابقة": "Previous photo", "الصورة التالية": "Next photo", "كيف بنشتغل؟": "How It Works", "احكيلنا عن مناسبتك": "Tell us about your event", "ابعثولنا التاريخ والمكان والخدمة اللي بتفكروا فيها.": "Send us the date, the venue and the service you have in mind.", "بنتفق على التفاصيل": "We agree on the details", "منراجع طلبكم وبنتواصل معكم عشان نرتّب التفاصيل المناسبة.": "We review your request and get in touch to arrange the right details.", "منجهّز كل شي": "We prepare everything", "بعد تأكيد التفاصيل، منرتّب التجهيزات حسب الاتفاق.": "Once the details are confirmed, we prepare everything as agreed.", "خلّينا نرتّب فرحتكم": "Let’s Plan Your Celebration", "احكيلنا عن مناسبتكم، ومنتواصل معكم عشان نرتّب التفاصيل.": "Tell us about your event and we’ll get in touch to arrange the details.", "الاسم": "Name", "رقم الواتساب": "WhatsApp number", "تاريخ المناسبة": "Event date", "القاعة أو المدينة": "Venue or city", "(اختياري)": "(optional)", "شو الخدمات اللي بدك ياها؟": "Which services would you like?", "على مدخل القاعة": "At the venue entrance", "5 · 10 · 30 مل": "5 · 10 · 30 ml", "اكتب العدد التقريبي لكل حجم بدك ياه:": "Enter the approximate quantity for each size you need:", "حسب الطلب": "on request", "العدد تقريبي، منقدر نعدّله لما نحكي.": "Quantities are approximate. We can adjust them when we talk.", "ملاحظات": "Notes", "أي تفاصيل بتحب نعرفها": "Anything you’d like us to know", "لا تعبّي هالخانة": "Leave this field empty", "ابعث طلب الحجز": "Send Booking Request", "معلوماتك بتوصل لـ Ambere بس، وما بنشاركها مع حدا.": "Your details go only to Ambere and are never shared.", "وصلنا طلبك": "We received your request", "شكراً إلكم! هاد طلب حجز، ورح نتواصل معكم على واتساب بأقرب وقت لنأكّد التفاصيل.": "Thank you! This is a booking request. We’ll contact you on WhatsApp soon to confirm the details.", "تابع معنا على واتساب": "Continue on WhatsApp", "ابعث طلب ثاني": "Send another request", "أقل 10 مل": "Fewer 10 ml", "عدد 10 مل": "10 ml quantity", "أكثر 10 مل": "More 10 ml", "أقل 30 مل": "Fewer 30 ml", "عدد 30 مل": "30 ml quantity", "أكثر 30 مل": "More 30 ml", "أقل 5 مل": "Fewer 5 ml", "عدد 5 مل": "5 ml quantity", "أكثر 5 مل": "More 5 ml", "عندك مناسبة قريبة؟": "Have an Event Coming Up?", "احكيلنا شو ببالك، ومنساعدك تختار اللي بناسب فرحتك.": "Tell us what you have in mind, and we’ll help you choose what suits your celebration.", "يلا نحجز": "Let’s Book", "Ambere — تفاصيل عطرية بتضيف لمسة مميّزة على أفراحكم.": "Ambere — fragrant details that add a special touch to your celebrations.", "روابط": "Links", "تواصل معنا": "Contact", "إنستغرام": "Instagram", "واتساب": "WhatsApp", "جاري التأكد من التاريخ…": "Checking the date…", "هالتاريخ محجوز عنا. اختار تاريخ ثاني، أو تواصل معنا مباشرة.": "This date is already booked. Please choose another date or contact us directly.", "التاريخ متاح": "This date is available", "اكتب اسمك لو سمحت.": "Please enter your name.", "اكتب رقم واتساب صحيح، مثلاً 0791234567.": "Please enter a valid WhatsApp number, e.g. 0791234567.", "اختار تاريخ المناسبة.": "Please choose the event date.", "التاريخ لازم يكون اليوم أو بعده.": "The date must be today or later.", "اختار خدمة وحدة على الأقل.": "Please choose at least one service.", "اكتب العدد التقريبي لحجم واحد على الأقل.": "Please enter an approximate quantity for at least one size.", "العدد كبير كثير، تواصل معنا مباشرة.": "That’s a very large quantity. Please contact us directly.", "الحجز أونلاين مش متاح هلأ، تواصل معنا مباشرة.": "Online booking isn’t available right now. Please contact us directly.", "جاري الإرسال…": "Sending…", "في مشكلة بالإنترنت، جرّب كمان مرة.": "There’s a connection problem. Please try again.", "صار خطأ، جرّب كمان مرة أو تواصل معنا مباشرة.": "Something went wrong. Please try again or contact us directly.", "المكان": "Venue", "التاريخ": "Date", "الخدمات": "Services", "التوزيعات": "Favors", "بعثت طلب حجز": "I sent a booking request" };
+  Object.assign(EN, {"صور وفيديوهات من مناسباتنا، اسحبوا لتشوفوا أكثر": "Photos and videos from our events, drag to see more", "اسحبوا يمين وشمال، واكبسوا على أي صورة أو فيديو ليكبر.": "Drag left and right, and tap any photo or video to enlarge it.", "فيديو: معازيم بيجربوا العطور على بوث Ambere": "Video: guests trying perfumes at the Ambere station", "معازيم بيجربوا العطور": "Guests trying the perfumes", "مضيف ومضيفة ماسكين أكياس توزيعات بشريطة خضرا": "A host and hostess holding favor bags with green ribbon", "توزيعات العطور بأكياسها": "Perfume favors in their bags", "قناني عطر 30 مل بغطا أسود وفيونكة بيضا": "30 ml perfume bottles with black caps and white bows", "30 مل بفيونكة بيضا": "30 ml with a white bow", "مدرّج عطور 30 مل عليها تاغات بأسامي العرسان، جنب ورد ولمبة ذهبية وشموع": "Tiers of 30 ml perfumes with name tags, beside flowers, a gold lamp and candles", "30 مل بتاغات الأسامي": "30 ml with name tags", "فيديو: قنينتين عطر بإيد معزومة": "Video: a guest holding two perfume bottles", "عطور البوث عن قرب": "The station perfumes up close", "كرت توزيعة بعطر زهري بإيد المضيفة، وجنبها سلة كروت": "A hostess holding a pink perfume favor card beside a basket of cards", "كروت التوزيعات بالسلة": "Favor cards in the basket", "كيسين توزيعات وعطرين بإيد المضيفين جنب البركة بالليل": "Two favor bags and two perfumes held by the hosts beside the pool at night", "عربة أكياس التوزيعات جنب بوث مضاء عليه مدرّج عطور بحديقة بالليل": "A trolley of favor bags beside the lit station with tiers of perfume in a garden at night", "البوث والتوزيعات بالحديقة": "The station and favors in the garden", "فيديو: معازيم حوالين بوث Ambere المضاء بالحديقة": "Video: guests around the lit Ambere station in the garden", "على مدخل الحفلة": "At the entrance", "قنينة عطر 30 مل عليها تاغ بأسامي العرسان": "A 30 ml perfume bottle with the couple’s name tag", "تاغ بأساميكم": "A tag with your names", "عربة بأربع رفوف مليانة أكياس توزيعات": "A four-shelf trolley full of favor bags", "كرت توزيعة 10 مل بغطا أسود وعطر زهري بإيد المضيفة": "A hostess holding a 10 ml favor card with a black cap and pink perfume", "10 مل على الكرت": "10 ml on the card", "فيديو: تشكيلة عطور البوث قدام الشعار المضوي": "Video: the station’s perfumes in front of the lit sign", "تشكيلة عطور البوث": "The station’s perfumes", "مدرّج عطور توزيعات جنب ورد أبيض ولمبة ذهبية وشمعة على البوث بحديقة": "Tiers of perfume favors beside white flowers, a gold lamp and a candle on the station in a garden"});
   Object.assign(EN, {"8 أو 10 مل على كرت بأساميكم، أو 30 مل بقنينة زجاج ثقيل. اختاروا الحجم ولفّوها بإصبعكم.": "8 or 10 ml on a card with your names, or 30 ml in a heavy glass bottle. Pick a size and turn it with your finger.", "مجسّم توزيعة العطر بالحجم اللي اخترتوه، بتقدروا تلفّوه": "A 3D perfume favor in the size you picked, which you can turn", "حجم التوزيعة": "Favor size", "8 مل": "8 ml", "10 مل": "10 ml", "30 مل": "30 ml"});
   Object.assign(EN, {"يسعدنا نعطّر فرحتكم": "We’d be honoured to scent your wedding", "بوث تعطير وتبخير على مدخل القاعة، وتوزيعات عطر باسمكم وتاريخ فرحتكم.": "A perfume and incense station at the venue entrance, and perfume favors with your names and wedding date.", "خدمة فاخرة بسعر بيرضيكم.": "Luxury service at a price that suits you.", "بطاقة الرد": "Reply card", "تاريخ الفرح": "Wedding date", "توزيعتكم عن قرب": "Your favor, up close", "قنينة زجاج ثقيل، عطر ذهبي، وتفاصيل ذهبية. لفّوها بإصبعكم وشوفوا التفاصيل.": "A heavy glass bottle, golden perfume and gold details. Turn it with your finger and see the details.", "قنينة عطر توزيعات بغطا أسود وتفاصيل ذهبية، بتقدروا تلفّوها": "A perfume favor bottle with a black cap and gold details that you can turn", "اسحبوا لتلفّوها": "Drag to turn it", "ريحة فرحتكم بتضل": "A scent your guests remember", "بوث تعطير وتبخير على مدخل القاعة، وتوزيعات عطر باسمكم وتاريخ فرحتكم. خدمة فاخرة بسعر بيرضيكم.": "A perfume and incense station at the venue entrance, and perfume favors with your names and wedding date. Luxury service at a price that suits you.", "بوث Ambere المضاء بالليل بمدخل حفلة عرس، وعليه عطور وتوزيعات وشموع": "The lit Ambere station at the entrance of an evening wedding, with perfumes, favors and candles", "من أحد أعراسنا، على مدخل الحفلة": "From one of our weddings, at the entrance", "كل توزيعة": "Every favor", "باسمكم": "carries your names", "عشرات كروت التوزيعات، على كل كرت عطر بغطا ذهبي وفيونكة وأسماء العرسان وتاريخ الفرح": "Dozens of favor cards, each with a gold-capped perfume, a bow, the couple's names and the date", "كرت لكل معزوم، عليه أسماءكم وتاريخ فرحتكم": "A card for every guest, with your names and wedding date", "الحرفين الأولين من أساميكم على راس الكرت": "Your initials at the top of every card", "غطا ذهبي وفيونكة صغيرة على كل قنينة": "A gold cap and a small bow on every bottle", "منستقبل معازيمكم على مدخل القاعة بالعطر والبخور، ومنقدّم التوزيعات من نفس البوث، بتفاصيل على ذوقكم.": "We welcome your guests at the entrance with perfume and incense, and hand out the favors from the same station, styled your way.", "مدرّج توزيعات عطور بأغطية ذهبية جنب ورد أبيض ولمبة مضاءة على البوث": "Tiered perfume favors with gold caps beside white flowers and a lit lamp on the station", "البوث": "Station", "تعطير وتبخير": "Perfume & incense", "الكرت": "Card", "أساميكم وتاريخ الفرح": "Your names and date", "عرض السعر": "Quote", "على واتساب": "On WhatsApp", "من ليالي أعراسنا": "From our wedding nights", "صور من أعراسنا، اسحبوا لتشوفوا أكثر": "Photos from our weddings, drag to see more", "اسحبوا الصور يمين وشمال، واكبسوا على أي صورة لتكبر.": "Drag the photos sideways, and tap any photo to enlarge it.", "مضيفة بقفاز دانتيل ماسكة كرت توزيعة عليه حرفين العرسان وتاريخ الفرح": "A hostess in a lace glove holding a favor card with the couple's initials and date", "كرت التوزيعة بإيد المضيفة": "The favor card in the hostess's hand", "أكياس توزيعات بشريطة خضرا وعطور، بإيد المضيفين جنب البركة بالليل": "Favor bags with green ribbons and perfumes, held by our hosts by the pool at night", "توزيعات العطور جنب البركة": "Perfume favors by the pool", "كروت توزيعات عطر مرتبة على ستاند شفاف": "Perfume favor cards arranged on a clear stand", "كروت التوزيعات على الستاند": "Favor cards on the stand", "عطور سودا على مدرّج شفاف جنب لمبة مضاءة وورد أبيض بحديقة بالليل": "Black perfume bottles on a clear stand beside a lit lamp and white flowers in an evening garden", "عطور البوث تحت الضو": "Station perfumes under the light", "كيس توزيعة أبيض بحلقة خشب وشريطة خضرا": "A white favor bag with a wooden ring and green ribbon", "كيس التوزيعة بشريطته": "The favor bag and its ribbon", "مضيف ماسك كيس توزيعة بجنب بركة مضاءة": "A host holding a favor bag beside a lit pool", "جاهزة للمعازيم": "Ready for the guests", "عربة عليها أكياس توزيعات، والمضيفة بتقدّم واحد، وخلفها البركة والأضواء": "A trolley of favor bags, a hostess handing one out, the pool and lights behind", "التوزيعات على العربة": "Favors on the trolley", "احكولنا": "Tell us", "منتفق": "We agree", "منجهّز": "We prepare", "تفاصيل عطرية بتضيف لمسة مميّزة على أفراحكم.": "Fragrant details that add a special touch to your celebrations.", "على واتساب، بعد ما توصلنا بطاقة الرد.": "On WhatsApp, once your reply card reaches us."});
   let LANG = document.documentElement.lang === 'en' ? 'en' : 'ar';
@@ -655,6 +693,18 @@
     ['home', 'book'].forEach(id => mo.observe($(id)));
   }
 
+  /* ---------- video: silent loops that only load and play while on screen ---------- */
+  (function(){
+    const saver = reduced || (navigator.connection && navigator.connection.saveData);
+    if (saver || !('IntersectionObserver' in window)) return;          // posters stay; clips still open in the viewer
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.2 });
+    document.querySelectorAll('#gallery video').forEach(v => { v.muted = true; io.observe(v); });
+    const hv = $('heroVid'); hv.muted = true;
+    hv.addEventListener('playing', () => hv.classList.add('on'), { once: true });
+    const go = () => { hv.src = innerWidth * Math.min(devicePixelRatio || 1, 2) > 900 && innerWidth >= 700 ? 'videos/station-1080.mp4' : 'videos/station-720.mp4'; io.observe(hv); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  })();
+
   /* ---------- lightbox ---------- */
   const allItems = [...document.querySelectorAll('#gallery .g')];
   let items = allItems.slice();
@@ -662,16 +712,19 @@
   function showLb(i){
     cur = (i + items.length) % items.length;
     const it = items[cur], im = it.querySelector('img');
-    $('lbImg').src = it.dataset.src; $('lbImg').alt = im.alt;
+    const vid = $('lbVid'), clip = it.dataset.video;
+    vid.pause(); vid.hidden = !clip; $('lbImg').hidden = !!clip;
+    if (clip) { vid.poster = it.dataset.poster; vid.src = clip; vid.play().catch(() => {}); }
+    else { vid.removeAttribute('src'); $('lbImg').src = it.dataset.src; $('lbImg').alt = im.alt; }
     $('lbCap').textContent = it.querySelector('figcaption').textContent;
   }
   allItems.forEach(it => it.addEventListener('click', () => {
     showLb(items.indexOf(it));
     if (typeof lb.showModal === 'function') { lb.showModal(); document.body.style.overflow = 'hidden'; }
-    else window.open(it.dataset.src, '_blank');
+    else window.open(it.dataset.video || it.dataset.src, '_blank');
   }));
   const closeLb = () => { lb.close(); };
-  lb.addEventListener('close', () => { document.body.style.overflow = ''; items[cur].focus(); });
+  lb.addEventListener('close', () => { $('lbVid').pause(); document.body.style.overflow = ''; items[cur].focus(); });
   $('lbClose').addEventListener('click', closeLb);
   $('lbPrev').addEventListener('click', () => showLb(cur - 1));
   $('lbNext').addEventListener('click', () => showLb(cur + 1));
