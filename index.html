@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@500&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/work/night-station-lit-960.webp" imagesrcset="images/work/night-station-lit-480.webp 480w, images/work/night-station-lit-960.webp 960w" imagesizes="100vw">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>document.documentElement.classList.add('js');
@@ -578,7 +578,7 @@
     if (!ok) return;                                     // no WebGL: the still photo stays
     const io = new IntersectionObserver(es => {
       if (!es[0].isIntersecting) return; io.disconnect();
-      import('./bottle.js').then(m => { stage.bottle = m.mount(stage, { reduced }); }).catch(() => {});
+      import('./bottle.js').then(m => { return m.mount(stage, { reduced }); }).then(b => { stage.bottle = b; }).catch(() => {});
     }, { rootMargin: '400px 0px' });
     io.observe(stage);
   })();
